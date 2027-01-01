@@ -4134,6 +4134,12 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
 .sheet-tools .nav-back-btn.on{display:grid}
 .sheet-tools .nav-back-btn:active{transform:scale(.92)}
 .sheet-tools .nav-back-btn svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 左上 HUD 与左导航同一内缩/安全区，避免被刘海与圆角吃掉 */
+.hud-top{
+  padding-left:calc(12px + max(env(safe-area-inset-left), 12px)) !important;
+  padding-right:calc(10px + max(env(safe-area-inset-right), 6px)) !important;
+}
+.rail.right{right:calc(10px + max(env(safe-area-inset-right), 6px))}
 </style>
 </head>
 <body>
