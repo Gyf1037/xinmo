@@ -4159,6 +4159,36 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
 }
 .rail.right{right:calc(10px + max(env(safe-area-inset-right), 6px))}
 </style>
+<style id="xm-critfx-css">
+/* ===== 暴击显式播报：倍率标签 + 数字变色 + 金色冲击环 ===== */
+.bt-dmg.crit::before{content:none !important}
+.bt-dmg{display:flex;flex-direction:column;align-items:center}
+.bt-dmg .bt-crit-tag{display:inline-block;font-family:'Noto Serif SC',serif;font-size:13.5px;font-weight:800;letter-spacing:2px;
+  text-align:center;margin:0 0 3px;padding:2px 10px 3px;border-radius:999px;white-space:nowrap;color:#ffe0a0;
+  background:linear-gradient(180deg,rgba(46,22,6,.82),rgba(26,12,4,.72));
+  border:1px solid rgba(255,200,110,.6);box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 0 10px rgba(255,190,70,.18);
+  text-shadow:0 1px 0 rgba(40,16,0,.9),0 0 12px rgba(255,200,90,.8)}
+.bt-dmg .bt-num{display:block;text-align:center}
+.bt-dmg.crit{font-size:46px;color:#ffe9b0;
+  text-shadow:0 2px 0 rgba(70,30,0,.75),0 0 18px rgba(255,190,60,.95),0 0 44px rgba(255,150,30,.6)}
+.bt-dmg.crit.foe-crit{color:#ffbcae;
+  text-shadow:0 2px 0 rgba(80,10,0,.8),0 0 18px rgba(255,80,50,.9),0 0 40px rgba(255,60,30,.5)}
+.bt-dmg.crit.foe-crit .bt-crit-tag{color:#ff8f74;text-shadow:0 1px 0 rgba(60,0,0,.9),0 0 12px rgba(255,90,60,.9)}
+.bt-crit-ring{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  border:2px solid rgba(255,214,120,.9);box-shadow:0 0 18px rgba(255,190,70,.85);
+  animation:btCritRing .62s ease-out forwards;pointer-events:none}
+.bt-dmg.foe-crit .bt-crit-ring{border-color:rgba(255,120,90,.95);box-shadow:0 0 18px rgba(255,80,50,.8)}
+@keyframes btCritRing{0%{opacity:.9;transform:scale(.3)}70%{opacity:.5}100%{opacity:0;transform:scale(6.4)}}
+#btFxLayer .bt-dmg.crit.dmg-anim{animation:btCritIn 1.1s cubic-bezier(.18,.9,.22,1) forwards !important}
+@keyframes btCritIn{
+  0%{opacity:0;transform:translate(-50%,10px) scale(.35)}
+  14%{opacity:1;transform:translate(-50%,-6px) scale(1.38)}
+  24%{transform:translate(-50%,-4px) scale(1.05)}
+  30%{transform:translate(-50%,-5px) scale(1.16)}
+  46%{transform:translate(-50%,-8px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-64px) scale(.96)}
+}
+</style>
 </head>
 <body>
 <!-- ============ 场景层 ============ -->
@@ -6185,9 +6215,9 @@ function simulateBattle(atk, critPct, hp, mHp, mAtk, monsterId) {
     let pDmg;
     if (spirit >= 50) {
       spirit -= 50;
-      pDmg = Math.floor(pAtk * 2.0 * (Math.random() * 100 < critPct ? 2 : 1));
+      pDmg = Math.floor(pAtk * 2.0 * (Math.random() * 100 < critPct ? (window.playerCritMult ? playerCritMult() : 2) : 1));
     } else {
-      pDmg = Math.floor(pAtk * (Math.random() * 100 < critPct ? 2 : 1) * (0.9 + Math.random() * 0.2));
+      pDmg = Math.floor(pAtk * (Math.random() * 100 < critPct ? (window.playerCritMult ? playerCritMult() : 2) : 1) * (0.9 + Math.random() * 0.2));
     }
     mhp -= pDmg;
     if (mhp <= 0) return true;
@@ -10380,7 +10410,7 @@ function doAllSwordsAttack() {
     if (wk) atk = Math.floor(atk * (1 - wk.value));
     // 每把剑造成0.7倍伤害（多剑平衡）
     var crit = Math.random() * 100 < p.crit;
-    var dmg = Math.floor(atk * 0.7 * (crit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+    var dmg = Math.floor(atk * 0.7 * (crit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
     // 属性克制
     var weakness = MONSTER_WEAKNESS[m.monsterId];
     if (weakness && elem === weakness) dmg = Math.floor(dmg * 1.3);
@@ -10391,10 +10421,10 @@ function doAllSwordsAttack() {
     if (vn) dmg = Math.floor(dmg * (1 + (vn.value || 0.15)));
     totalDmg += dmg;
     m.hp = Math.max(0, m.hp - dmg);
-    showDamage('monster', dmg, crit);
+    showDamage('monster', dmg, crit, crit ? playerCritMult() : 1);
     if (elem) playElementEffect(elem);
     if (dmg > 0 && elem) applyElementEffect(elem, 'monster');
-    addLog('player', '「' + sw.name + '」出鞘，造成 ' + dmg + ' 点伤害' + (crit ? '（暴击！）' : '') + '！');
+    addLog('player', '「' + sw.name + '」出鞘，造成 ' + dmg + ' 点伤害' + (crit ? '（暴击 ×' + playerCritMult().toFixed(1) + '）' : '') + '！');
     updateHpBars();
     renderStatuses();
     swordIdx++;
@@ -10451,7 +10481,7 @@ function playerAct(type, idx) {
 
   if (type === 'basic') {
     pCrit = Math.random() * 100 < p.crit;
-    pDmg = Math.floor(atk * (pCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+    pDmg = Math.floor(atk * (pCrit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
     if (p.passives.dmgBonus > 0) pDmg = Math.floor(pDmg * (1 + p.passives.dmgBonus));
     // 普攻获得灵力
     p.spirit = Math.min(p.maxSpirit, p.spirit + 15);
@@ -10462,13 +10492,13 @@ function playerAct(type, idx) {
     if (cd > 0) {
       addLog('system', `「${sk ? sk.name : '神通'}」冷却中（剩余${cd}回合），改以挥剑攻击！`);
       pCrit = Math.random() * 100 < p.crit;
-      pDmg = Math.floor(atk * (pCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+      pDmg = Math.floor(atk * (pCrit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
       p.spirit = Math.min(p.maxSpirit, p.spirit + 15);
       updateSpiritBar();
     } else if (!sk || p.spirit < sk.cost) {
       addLog('system', `灵力不足，无法施展「${sk ? sk.name : '神通'}」，改以挥剑攻击！`);
       pCrit = Math.random() * 100 < p.crit;
-      pDmg = Math.floor(atk * (pCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+      pDmg = Math.floor(atk * (pCrit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
       p.spirit = Math.min(p.maxSpirit, p.spirit + 15);
       updateSpiritBar();
     } else {
@@ -10487,7 +10517,7 @@ function playerAct(type, idx) {
         applyStatus('player', { type:'dmgReduce', value:0.15, duration:2 });
       } else if (sk.type === 'slash') {
         pCrit = Math.random() * 100 < Math.min(p.crit + Math.min(sk.critBonus || 0, 30), 100);
-        pDmg = Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (pCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+        pDmg = Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (pCrit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
         // 破军附加破甲2回合
         applyStatus('monster', { type:'armorBreak', value:0.25, duration:2 });
       } else if (sk.type === 'multihit') {
@@ -10495,14 +10525,14 @@ function playerAct(type, idx) {
         for (let i = 0; i < Math.min(sk.hits || 2, 3); i++) {
           const c = Math.random() * 100 < p.crit;
           if (c) crits++;
-          total += Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (c ? 2 : 1) * (0.9 + Math.random() * 0.2));
+          total += Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (c ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
         }
         pDmg = total; pCrit = crits > 0;
         // 残影附加闪避2回合
         applyStatus('player', { type:'dodge', value:0.30, duration:2 });
       } else { // burst
         pCrit = Math.random() * 100 < p.crit;
-        pDmg = Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (pCrit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+        pDmg = Math.floor(atk * Math.min(sk.dmgMult, 2.5) * (pCrit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
         if (Math.min(sk.burnChance || 0, 0.30) > 0 && Math.random() < Math.min(sk.burnChance || 0, 0.30)) {
           applyStatus('monster', { type: 'burn', value: Math.max(4, Math.floor(m.maxHp * 0.03)), duration: 2 });
           addLog('crit', '神通余威化作烈焰，凶兽被点燃！');
@@ -10565,7 +10595,7 @@ function playerAct(type, idx) {
     if (ab) pDmg = Math.floor(pDmg * (1 + (ab.value || 0.25)));
     if (vn) pDmg = Math.floor(pDmg * (1 + (vn.value || 0.15)));
     m.hp = Math.max(0, m.hp - pDmg);
-    showDamage('monster', pDmg, pCrit);
+    showDamage('monster', pDmg, pCrit, pCrit ? playerCritMult() : 1);
     playElementEffect(playerElement);
     // 触发属性持续效果
     if (pDmg > 0) applyElementEffect(playerElement, 'monster');
@@ -10575,9 +10605,9 @@ function playerAct(type, idx) {
       if (pSkill.type === 'heal') {
         addLog('player', `修士施展「${pSkill.name}」，气海回涌恢复 ${healAmount} 点生命，剑气袭向 ${m.name}，造成 ${pDmg} 点伤害。`);
       } else if (pSkill.type === 'multihit') {
-        addLog('player', `修士施展「${pSkill.name}」，身化残影连斩两击，对 ${m.name} 共造成 ${pDmg} 点伤害${pCrit ? '，触发暴击！' : '！'}`);
+        addLog('player', `修士施展「${pSkill.name}」，身化残影连斩两击，对 ${m.name} 共造成 ${pDmg} 点伤害${pCrit ? '，触发暴击 ×' + playerCritMult().toFixed(1) : '！'}`);
       } else {
-        addLog('player', `修士施展「${pSkill.name}」，神通显威，对 ${m.name} 造成 ${pDmg} 点伤害${pCrit ? '（暴击！）' : ''}！`);
+        addLog('player', `修士施展「${pSkill.name}」，神通显威，对 ${m.name} 造成 ${pDmg} 点伤害${pCrit ? '（暴击 ×' + playerCritMult().toFixed(1) + '）' : ''}！`);
       }
     } else {
       const line = pCrit ? pick(PLAYER_CRIT_LINES) : pick(PLAYER_BASIC_LINES);
@@ -15313,7 +15343,7 @@ function deleteCurrentGroup() {
     return { x: r.left + r.width * fx, y: r.top + r.height * fy };
   }
   var _sd = window.showDamage;
-  window.showDamage = function(target, dmg, isCrit){
+  window.showDamage = function(target, dmg, isCrit, critMult){
     try { if(_sd) _sd(target, dmg, isCrit); } catch(e) {}
     var host = document.getElementById(target === 'player' ? 'playerCombatant' : 'monsterCombatant');
     if(host){
@@ -15323,13 +15353,29 @@ function deleteCurrentGroup() {
     var l = layer(); if(!l) return;
     /* 与弹道命中同步：等飞刀到位再跳字，反馈才准 */
     var hold = (window.FX && target !== 'player') ? 300 : 0;
-    if(hold) setTimeout(function(){ makePop(l, target, dmg, isCrit); }, hold);
-    else makePop(l, target, dmg, isCrit);
+    if(hold) setTimeout(function(){ makePop(l, target, dmg, isCrit, critMult); }, hold);
+    else makePop(l, target, dmg, isCrit, critMult);
   };
-  function makePop(l, target, dmg, isCrit){
+  function makePop(l, target, dmg, isCrit, critMult){
     var pop = document.createElement('div');
     pop.className = 'bt-dmg ' + (target === 'player' ? 'me' : 'foe') + (isCrit ? ' crit' : '') + ' dmg-anim';
-    pop.textContent = '-' + dmg;
+    if(isCrit){
+      /* 暴击显式播报：倍率标签 + 数字变色，让"运气"看得见 */
+      var mm = (typeof critMult === 'number' && critMult > 1) ? critMult : (target === 'player' ? 1.85 : 2);
+      pop.setAttribute('data-crit', mm.toFixed(1));
+      if(target === 'player') pop.classList.add('foe-crit');
+      var tag = document.createElement('span');
+      tag.className = 'bt-crit-tag';
+      tag.textContent = (target === 'player' ? '妖气暴击 ×' : '暴击 ×') + mm.toFixed(1);
+      pop.appendChild(tag);
+      var ring = document.createElement('i');
+      ring.className = 'bt-crit-ring';
+      pop.appendChild(ring);
+    }
+    var num = document.createElement('span');
+    num.className = 'bt-num';
+    num.textContent = '-' + dmg;
+    pop.appendChild(num);
     var pt = spawnPoint(target);
     pop.style.left = Math.round(pt.x) + 'px';
     pop.style.top = Math.round(pt.y) + 'px';
@@ -19292,7 +19338,7 @@ function wmInjectEntry() {
           var wk = (p.statuses || []).filter(function(s){ return s.type === 'weaken'; })[0];
           if (wk) atk = Math.floor(atk * (1 - (wk.value || 0.15)));
           crit = Math.random() * 100 < p.crit;
-          dmg = Math.floor(atk * f.mult * (crit ? 2 : 1) * (0.9 + Math.random() * 0.2));
+          dmg = Math.floor(atk * f.mult * (crit ? playerCritMult() : 1) * (0.9 + Math.random() * 0.2));
           if (p.passives && p.passives.dmgBonus > 0) dmg = Math.floor(dmg * (1 + p.passives.dmgBonus));
           if (p.affixes && p.affixes.execute > 0 && m.hp / m.maxHp <= p.affixes.execute / 100) dmg = Math.floor(dmg * 1.5);
           var weak = (typeof MONSTER_WEAKNESS !== 'undefined') ? MONSTER_WEAKNESS[m.monsterId] : null;
@@ -19302,10 +19348,10 @@ function wmInjectEntry() {
           if (ab) dmg = Math.floor(dmg * (1 + (ab.value || 0.25)));
           if (vn) dmg = Math.floor(dmg * (1 + (vn.value || 0.15)));
           m.hp = Math.max(0, m.hp - dmg);
-          showDamage('monster', dmg, crit);
+          showDamage('monster', dmg, crit, crit ? playerCritMult() : 1);
           try { applyElementEffect(el, 'monster'); } catch(e){}
           applyFormExtra(key, f, m, p);
-          addLog('player', '「' + eq.name + '」发动『' + f.name + '』，对 ' + m.name + ' 造成 ' + dmg + ' 点伤害' + (crit ? '（暴击！）' : '') + '。');
+          addLog('player', '「' + eq.name + '」发动『' + f.name + '』，对 ' + m.name + ' 造成 ' + dmg + ' 点伤害' + (crit ? '（暴击 ×' + playerCritMult().toFixed(1) + '）' : '') + '。');
         }
         /* 冷却 / 每场一次 */
         if (f.once) {
@@ -20110,13 +20156,14 @@ function wmInjectEntry() {
     try { pEl = getPlayerElement() || ''; } catch (e) {}
     var ef = elemFactor(element, pEl);
 
-    var total = 0, anyCrit = false, allMiss = true, absorbed = 0, landed = 0;
+    var total = 0, anyCrit = false, allMiss = true, absorbed = 0, landed = 0, lastCritMult = opt.critMult || 1.85;
     for (var i = 0; i < hits; i++) {
       if (Math.random() < ev) continue;
       allMiss = false;
       landed++;
       var d = base * (opt.mult || 1) * R(0.88, 1.14) * ef;
-      if (Math.random() < critC) { d *= (opt.critMult || 1.85); anyCrit = true; }
+      var _cm = opt.critMult || 1.85;
+      if (Math.random() < critC) { d *= _cm; anyCrit = true; lastCritMult = _cm; }
       d *= (1 - guard);
       var red = findStatus('player', 'dmgReduce');
       if (red) d *= (1 - clamp(red.value || 0.15, 0, 0.8));
@@ -20135,7 +20182,7 @@ function wmInjectEntry() {
         log('player', '护体反伤，' + m.name + '受到 ' + td + ' 点反噬！');
       }
     }
-    return { dmg: total, crit: anyCrit, allMiss: allMiss, absorbed: absorbed, landed: landed, ef: ef };
+    return { dmg: total, crit: anyCrit, allMiss: allMiss, absorbed: absorbed, landed: landed, ef: ef, critMult: lastCritMult };
   }
 
   function applyHitFx(res, tag) {
@@ -20147,7 +20194,7 @@ function wmInjectEntry() {
         try { showDamage('player', 0, false); } catch (e) {}
         return;
       }
-      showDamage('player', res.dmg, res.crit);
+      showDamage('player', res.dmg, res.crit, res.critMult);
       if (res.absorbed > 0) {
         BXFX.text('#7fe0c0', '灵盾 -' + res.absorbed);
         log('system', '灵盾抵下 ' + res.absorbed + ' 点伤害。');
@@ -21804,6 +21851,28 @@ function wmInjectEntry() {
   else boot();
   window.addEventListener('load', function () { try { update(); } catch (e) {} });
 })();
+</script>
+<script id="xm-critfx-js">
+/* ===== 暴击倍率：基础 ×2，装备/功法词条 critDmg 每 1 点 +1%（巨阙 +50 → ×3.0） ===== */
+function playerCritMult(){
+  var sum = 0;
+  try{
+    var eq = (typeof gameState === 'object' && gameState && gameState.equipment) ? gameState.equipment : {};
+    var ps = (typeof prepareState === 'object' && prepareState) ? prepareState : {};
+    var selP = ps.selectedPermanent || [], selS = ps.selectedSword || [], selG = ps.selectedGongfa || [];
+    function picked(list, id){ return (!list || !list.length) ? true : list.indexOf(id) >= 0; }
+    (eq.permanent||[]).forEach(function(e){
+      if(!picked(selP, e.id) && !picked(selS, e.id)) return;
+      (e.affixes||[]).forEach(function(a){ if(a.type === 'critDmg') sum += (a.value||0); });
+    });
+    (eq.gongfa||[]).forEach(function(e){
+      if(!picked(selG, e.id)) return;
+      (e.affixes||[]).forEach(function(a){ if(a.type === 'critDmg') sum += (a.value||0); });
+    });
+  }catch(e){}
+  return Math.round(2 * (1 + sum/100) * 100) / 100;
+}
+window.playerCritMult = playerCritMult;
 </script>
 </body>
 </html>
