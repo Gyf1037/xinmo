@@ -4189,6 +4189,47 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   100%{opacity:0;transform:translate(-50%,-64px) scale(.96)}
 }
 </style>
+<style id="xm-resico-css">
+/* ===== HUD 四资源位 · 真图图标（青玉·鎏金·水墨，透明底 256） ===== */
+.res .orb.rico{
+  width:30px!important;height:30px!important;
+  background-color:rgba(9,12,15,.66)!important;
+  background-repeat:no-repeat!important;
+  background-position:center 52%!important;
+  background-size:124% 124%!important;
+  color:transparent!important;font-size:0!important;text-indent:-999px;line-height:0;
+  box-shadow:inset 0 0 7px rgba(0,0,0,.55),0 0 0 1px rgba(203,167,104,.72),
+             0 2px 8px rgba(0,0,0,.5),0 0 10px rgba(232,198,122,.22)!important;
+}
+.res .orb.rico::after{content:none!important}
+.res .orb.rico-ling{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFHqbpAgQoIPlsxJtH5cm1YAn1e")!important;}
+.res .orb.rico-frag{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YRq2bGDC6oG7IFxQGhNcwjZXn2e")!important;}
+.res .orb.rico-stone{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SVQ6brFPhoAlGmxP1ghcxzbenSh")!important;}
+.res .orb.rico-min{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PnBRbXGkVoaLKexbOldcgNJbnkg")!important;}
+/* 商店 / 剑气长城 顶部钱包同款图标 */
+.shop-wallet .wal i.rico{
+  width:26px!important;height:26px!important;
+  background-repeat:no-repeat!important;background-position:center 52%!important;
+  background-size:126% 126%!important;background-color:rgba(12,14,16,.5)!important;
+  color:transparent!important;font-size:0!important;text-indent:-999px;line-height:0;
+  box-shadow:inset 0 0 6px rgba(0,0,0,.5),0 0 0 1px rgba(203,167,104,.6)!important;
+}
+.shop-wallet .wal i.rico-ling{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFHqbpAgQoIPlsxJtH5cm1YAn1e")!important;}
+.shop-wallet .wal i.rico-frag{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YRq2bGDC6oG7IFxQGhNcwjZXn2e")!important;}
+.shop-wallet .wal i.rico-stone{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SVQ6brFPhoAlGmxP1ghcxzbenSh")!important;}
+@media (max-width:600px){
+  .res .orb.rico{width:20px!important;height:20px!important;background-size:130% 130%!important}
+  .res-group{gap:5px!important}
+  .res{gap:3px!important;padding:4px 6px 4px 4px!important}
+  .res .val{min-width:0!important}
+  .res .lbl{display:none!important}
+  .res .plus{width:13px!important;height:13px!important;font-size:10px!important}
+  .res:not(:has(.plus))::after{width:13px!important;height:13px!important;font-size:10px!important}
+  /* 竖屏窄屏：资源条换到第二行，别压住头像与名号 */
+  .hud-top{flex-wrap:wrap!important;height:auto!important;row-gap:5px!important;align-items:center!important}
+  .hud-top .res-group{flex:1 1 100%!important;justify-content:flex-end!important}
+}
+</style>
 </head>
 <body>
 <!-- ============ 场景层 ============ -->
@@ -4244,23 +4285,23 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
     </div>
     <div class="res-group">
       <div class="res" onclick="openPanel('shop')">
-        <span class="orb ling">灵</span>
+        <span class="orb rico rico-ling"></span>
         <span class="val" id="hudLing">0</span>
         <span class="lbl">灵石</span>
       </div>
       <div class="res" onclick="openPanel('home')">
-        <span class="orb qing">魔</span>
+        <span class="orb rico rico-frag"></span>
         <span class="val" id="hudFrag">0</span>
         <span class="lbl">碎片</span>
         <span class="plus">+</span>
       </div>
       <div class="res" onclick="openPanel('swordwall')">
-        <span class="orb zi">石</span>
+        <span class="orb rico rico-stone"></span>
         <span class="val" id="hudStone">0</span>
         <span class="lbl">铸字</span>
       </div>
       <div class="res" onclick="openPanel('home')">
-        <span class="orb jin">修</span>
+        <span class="orb rico rico-min"></span>
         <span class="val" id="hudFocus">0</span>
         <span class="lbl">分钟</span>
       </div>
@@ -5127,38 +5168,70 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   </div>
   <!-- ========== 无尽擂台页 ========== -->
   <div id="view-arena" class="view">
-    <div class="panel" style="margin-bottom:20px;">
-      <div class="panel-title">无尽擂台</div>
-      <div class="help-section" style="margin-bottom:16px;">
-        <div class="help-toggle" onclick="toggleHelp('arenaHelp')" style="cursor:pointer;font-size:13px;color:var(--gold-light);font-weight:600;">▸ 玩法说明</div>
-        <div id="arenaHelp" class="help-content" style="display:none;font-size:12px;color:var(--text-secondary);line-height:1.9;margin-top:8px;padding:12px;background:rgba(0,0,0,0.2);border-radius:8px;">
-          <b style="color:var(--gold-light);">规则：</b>连续挑战凶兽，每轮敌人更强（血量×1.12、攻击×1.10）。连战中血量不恢复、灵力每战回满。<br>
-          <b style="color:var(--gold-light);">精英怪：</b>每3轮出现精英凶兽（血量×1.5、攻击×1.3，自带技能）。第5轮起普通凶兽也可能携带技能。<br>
-          <b style="color:var(--gold-light);">奖励：</b>每5轮胜利可获得一件随机法宝（含词条）。可随时撤退保留已获奖励。<br>
-          <b style="color:var(--gold-light);">策略：</b>合理使用调息回灵凝盾，在精英轮前保持血量；吸血/反伤/护盾词条在持久战中价值极高。
-        </div>
+    <!-- 擂台 · 榜 -->
+    <div class="shop-hero ar-hero">
+      <div class="xm-seal s60" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TXFHbzEWPoFAkOxeHwAcWmYHntb')"></div>
+      <div class="shop-hero-meta">
+        <h2>无尽擂台<span>连战不止</span></h2>
+        <p>每轮凶兽更凶 · 每三轮见精英 · 每五轮得法宝 · 撤退不失已得</p>
       </div>
-      <div class="arena-stats">
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaBest">0</div><div class="arena-stat-label">最高连胜</div></div>
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaTotal">0</div><div class="arena-stat-label">累计挑战</div></div>
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaRewards">0</div><div class="arena-stat-label">获得法宝</div></div>
-      </div>
-      <div style="text-align:center;">
-        <button class="btn btn-primary btn-lg" onclick="startArena()">登上擂台</button>
+      <div class="shop-wallet">
+        <div class="ar-chi"><b id="arenaBest">0</b><em>最高连胜</em></div>
+        <div class="ar-chi"><b id="arenaTotal">0</b><em>累计挑战</em></div>
+        <div class="ar-chi"><b id="arenaRewards">0</b><em>获得法宝</em></div>
       </div>
     </div>
-    <!-- 擂台进行中 -->
-    <div class="panel" id="arenaRunPanel" style="display:none;">
-      <div class="boss-banner" id="arenaRunBanner">第 1 轮</div>
-      <div class="arena-stats">
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaCurrentRound">1</div><div class="arena-stat-label">当前轮次</div></div>
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaCurrentHp">--</div><div class="arena-stat-label">剩余生命</div></div>
-        <div class="arena-stat"><div class="arena-stat-val" id="arenaNextEnemy">--</div><div class="arena-stat-label">下一个对手</div></div>
+
+    <!-- 台口 · 未登台 -->
+    <div class="ar-stage" id="arenaStartPanel">
+      <div class="xm-seal s76" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TXFHbzEWPoFAkOxeHwAcWmYHntb')"></div>
+      <div class="ar-stage-meta">
+        <div class="ar-stage-t">阵中无主</div>
+        <div class="ar-stage-d">台上两面旧战旗还在等下一场。登台即连战，血量不恢复、灵力每战回满；撑不住可随时撤。</div>
+        <div class="ar-stage-note"><span>首轮对手随机</span><i class="dot"></i><span>每登台一次，累计挑战 +1</span><i class="dot"></i><span>精英轮前留血</span></div>
       </div>
-      <div id="arenaRunContent" style="text-align:center;"></div>
-      <div class="arena-actions" id="arenaRunActions" style="display:none;">
-        <button class="btn btn-primary" onclick="arenaContinue()">继续挑战</button>
-        <button class="btn btn-ghost" onclick="arenaRetreat()">领取奖励撤退</button>
+      <button class="ar-start" onclick="startArena()">登上擂台</button>
+    </div>
+
+    <!-- 擂台进行中 -->
+    <div class="ar-run" id="arenaRunPanel" style="display:none;">
+      <div class="ar-banner" id="arenaRunBanner">第 1 轮</div>
+      <div class="ar-stats">
+        <div class="ar-stat"><b id="arenaCurrentRound">1</b><em>当前轮次</em></div>
+        <div class="ar-stat"><b id="arenaCurrentHp">--</b><em>剩余生命</em></div>
+        <div class="ar-stat"><b id="arenaRoundGain">0</b><em>本次已获法宝</em></div>
+      </div>
+      <div id="arenaRunContent"></div>
+      <div class="ar-actions" id="arenaRunActions">
+        <button class="ar-btn-main" onclick="arenaContinue()">继续挑战</button>
+        <button class="ar-btn-ghost" onclick="arenaRetreat()">领取奖励撤退</button>
+      </div>
+    </div>
+
+    <!-- 历战榜 -->
+    <div class="ar-board">
+      <div class="ar-board-h"><span class="t">历战榜</span><span class="c" id="arBoardCount">最近 5 场</span></div>
+      <div class="ar-board-rows" id="arenaBoard"></div>
+      <div class="ar-board-pad"></div>
+      <div class="ar-board-foot">榜记最近五场 · 撤退不入榜 · 每登台一次累计挑战 +1</div>
+    </div>
+
+    <!-- 阵规 -->
+    <div class="ar-rules-wrap">
+      <div class="ar-rules-h" onclick="arToggleRules()">阵 规<em id="arRulesTag" style="display:none">三条</em><i class="ar-caret" id="arRulesCaret" style="transform:rotate(90deg)">▸</i></div>
+      <div class="ar-rules" id="arenaHelp">
+        <div class="ar-rule">
+          <i class="ic" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QZEmbJalToQXxRxldcgcAmVrnKe')"></i>
+          <div><b>精英守轮</b><span>每 3 轮出精英：血 ×1.5、攻 ×1.3，自带技能；第 5 轮起普通兽也可能带招。</span></div>
+        </div>
+        <div class="ar-rule">
+          <i class="ic" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TXFHbzEWPoFAkOxeHwAcWmYHntb')"></i>
+          <div><b>逐轮加码</b><span>每换一轮：血 ×1.12、攻 ×1.10。连战不补血，灵力每战回满。</span></div>
+        </div>
+        <div class="ar-rule">
+          <i class="ic" style="background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JBTZbSoEpoGnpYxzXcRcUdqinBf')"></i>
+          <div><b>五轮一赏</b><span>每 5 轮胜出一件随机法宝（含词条）；撤退保留已得。</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -5890,89 +5963,161 @@ function uploadMonsterImage() {
 }
 
 // ---------- 剑气长城 ----------
+/* —— 剑气长城：青玉鎏金真图（透明底 webp） —— */
+var SW_ICON_JIAN  = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VNnkbYyJwoUeahx4eyncujrunIc';
+var SW_ICON_STONE = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SVQ6brFPhoAlGmxP1ghcxzbenSh';
+var SW_ICON_CARVE = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PDrpbc5tzo8gTYx8iPLcKxRWnvd';
+var SW_ICON_WALL  = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BP5QbTIilocaduxp79XcGrcgnyf';
+
+function swEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
 function renderSwordWall() {
   var container = document.getElementById('swordwallContent');
   if (!container) return;
   var stones = gameState.swordStones || 0;
   var inscriptions = gameState.swordInscriptions || [];
+  var atkB = gameState.inscriptionAtkBonus || 0;
+  var hpB = gameState.inscriptionHpBonus || 0;
+  var streak = Math.max(0, gameState.enlightenStreak || 0);
+  var cycle = streak % 7;
+  var done = (cycle === 0 && streak > 0) ? 7 : cycle;
+  var left = cycle === 0 ? 7 : 7 - cycle;
+  var curIdx = (streak > 0 && done < 7) ? done : -1;
   var html = '';
 
-  // 顶部面板
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
-  html += '<div class="panel-title" style="margin-bottom:0;">🏔️ 剑气长城</div>';
-  html += '<div style="text-align:right;">';
-  html += '<div style="font-size:18px;font-weight:900;color:var(--gold);font-family:Noto Serif SC,serif;">' + stones + ' 🔷</div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);">铸字石（最多3）</div>';
+  // ---- 匾额：身份 + 资源 ----
+  html += '<div class="shop-hero sw-hero">';
+  html += '<div class="xm-seal s60" style="background-image:url(\'' + SW_ICON_JIAN + '\')"></div>';
+  html += '<div class="shop-hero-meta">';
+  html += '<h2>剑气长城<span>以剑为笔</span></h2>';
+  html += '<p>连续证道七日得一枚铸字石 · 一句七言刻上城墙</p>';
+  html += '</div>';
+  html += '<div class="shop-wallet">';
+  html += '<div class="sw-res"><i class="ic" style="background-image:url(\'' + SW_ICON_STONE + '\')"></i><b>' + stones + '<i>/3</i></b><em>铸字石</em></div>';
+  html += '<div class="sw-res"><i class="ic" style="background-image:url(\'' + SW_ICON_CARVE + '\')"></i><b>攻+' + atkB + '</b><em>生命+' + hpB + '</em></div>';
   html += '</div></div>';
-  html += '<div style="font-size:12px;color:var(--text-dim);line-height:1.8;">';
-  html += '连续证道7天可获1枚铸字石，用它在长城上刻下一句诗。一句最多7字（五言/七言），点击石刻可放大观看。';
-  html += '</div>';
-  html += '</div>';
 
-  // 刻字按钮
+  // ---- 证道七日进度 ----
+  html += '<div class="sw-streak">';
+  html += '<span class="sw-sk-t">证道七日 <b>' + streak + '</b> 天</span>';
+  html += '<span class="sw-sk-d">' + (streak === 0 ? '尚未开始这一轮' : (done === 7 ? '本轮已满，石料已入囊' : '再 ' + left + ' 天可得一枚铸字石')) + '</span>';
+  html += '<span class="sw-pips">';
+  for (var i = 0; i < 7; i++) {
+    html += '<i class="sw-pip' + (i < done ? ' on' : (i === curIdx ? ' cur' : '')) + '"></i>';
+  }
+  html += '</span></div>';
+
+  // ---- 刻字主操作台 ----
+  var forgeD = '每刻一句：<b>攻击 +3</b> · <b>生命 +50</b>（永久计入战力）。一句最多 7 字，也可贴一张石刻照片。';
+  if (stones <= 0) {
+    forgeD = '石料不足 —— 再证道 <b class="hot">' + left + '</b> 天可得一枚。每刻一句：<b>攻击 +3</b> · <b>生命 +50</b>。';
+  }
+  html += '<div class="sw-forge">';
+  html += '<div class="xm-seal s44" style="background-image:url(\'' + SW_ICON_CARVE + '\')"></div>';
+  html += '<div class="sw-forge-meta"><div class="sw-forge-t">刻字入墙</div><div class="sw-forge-d">' + forgeD + '</div></div>';
   if (stones > 0) {
-    html += '<div style="text-align:center;margin-bottom:16px;">';
-    html += '<button class="btn btn-primary" onclick="showCarveForm()" style="background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dim) 100%);color:#1a1a1a;padding:10px 28px;font-size:15px;font-weight:700;">✍️ 刻字（消耗1枚铸字石）</button>';
-    html += '</div>';
+    html += '<button class="sw-carve" onclick="showCarveForm()">刻 字</button>';
+  } else {
+    html += '<button class="sw-carve off" disabled>石料不足</button>';
   }
+  html += '</div>';
 
-  // 刻字输入框（默认隐藏）
-  html += '<div class="panel" id="carveForm" style="display:none;margin-bottom:16px;padding:16px;">';
-  html += '<div class="panel-title" style="font-size:14px;margin-bottom:12px;">刻字入墙</div>';
-  html += '<div class="form-group">';
-  html += '<label class="form-label">刻下诗句（最多7字）</label>';
-  html += '<input type="text" class="form-input" id="carveText" maxlength="7" placeholder="例如：道阻且长" style="font-size:18px;text-align:center;font-family:Noto Serif SC,serif;letter-spacing:4px;">';
+  // ---- 刻字表单（默认隐藏） ----
+  html += '<div class="sw-form" id="carveForm" style="display:none;">';
+  html += '<div class="sw-form-row">';
+  html += '<div class="sw-col">';
+  html += '<div class="sw-label">刻下诗句<span class="n" id="swCount">0/7</span></div>';
+  html += '<input type="text" class="sw-input" id="carveText" maxlength="7" placeholder="道阻且长" oninput="swCarveInput()">';
+  html += '<button class="sw-upload" type="button" onclick="uploadCarveImage()"><i class="ic" style="background-image:url(\'' + SW_ICON_CARVE + '\')"></i>或贴一张石刻照片（与文字二选一）</button>';
+  html += '<div id="carveImgPreview" style="display:none;"></div>';
   html += '</div>';
-  html += '<div class="form-group">';
-  html += '<label class="form-label">或上传石刻图片（二选一）</label>';
-  html += '<div style="display:flex;gap:8px;align-items:center;">';
-  html += '<button class="btn btn-ghost btn-sm" type="button" onclick="uploadCarveImage()" style="flex:1;">📷 从相册选择图片</button>';
+  html += '<div class="sw-stone"><span class="sw-stone-txt empty" id="swPreview">待刻字</span></div>';
   html += '</div>';
-  html += '<div id="carveImgPreview" style="display:none;margin-top:8px;text-align:center;"></div>';
-  html += '</div>';
-  html += '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">';
-  html += '<button class="btn btn-ghost btn-sm" onclick="document.getElementById(\'carveForm\').style.display=\'none\'">取消</button>';
-  html += '<button class="btn btn-primary btn-sm" onclick="doCarve()">刻入石墙</button>';
+  html += '<div class="sw-form-btns">';
+  html += '<span class="sw-note">消耗 1 枚铸字石 · 刻下即永久留存</span>';
+  html += '<button class="ar-btn-ghost" onclick="hideCarveForm()">取消</button>';
+  html += '<button class="ar-btn-main" onclick="doCarve()">刻入石墙</button>';
   html += '</div></div>';
 
-  // 石墙
-  html += '<div style="background:linear-gradient(180deg,#1a1a2e 0%,#0f0f1a 100%);border:2px solid rgba(212,175,55,0.3);border-radius:12px;padding:24px 16px;min-height:200px;">';
-  html += '<div style="text-align:center;font-size:12px;color:var(--text-dim);margin-bottom:20px;letter-spacing:8px;">— 剑 气 长 城 —</div>';
-
+  // ---- 长城石墙 ----
+  html += '<div class="sw-wall">';
+  html += '<div class="sw-wall-wm" style="background-image:url(\'' + SW_ICON_WALL + '\')"></div>';
+  html += '<div class="sw-wall-h"><span class="t">剑气长城</span><span class="c">已刻 ' + inscriptions.length + ' 句</span></div>';
   if (inscriptions.length === 0) {
-    html += '<div style="text-align:center;padding:40px 20px;color:var(--text-dim);font-size:13px;line-height:2;">';
-    html += '长城之上，还无字迹。<br>连续证道7天，获铸字石一枚，<br>刻下你心中的那句诗。';
-    html += '</div>';
-  } else {
-    // 倒序显示
-    var reversed = inscriptions.slice().reverse();
-    reversed.forEach(function(ins) {
-      var d = new Date(ins.date);
-      var dateStr = d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate();
-      html += '<div style="text-align:center;margin-bottom:20px;cursor:pointer;" onclick="viewInscription(\'' + ins.id + '\')">';
-      html += '<div style="display:inline-block;padding:18px 24px;background:linear-gradient(160deg,#3a3530 0%,#2a2520 40%,#1f1c18 100%);border:2px solid #5a4f40;border-radius:4px;box-shadow:inset 0 2px 8px rgba(0,0,0,0.6),0 4px 16px rgba(0,0,0,0.5),inset 0 -1px 0 rgba(255,220,150,0.08);position:relative;">';
-      html += '<div style="position:absolute;top:-6px;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#5a4f40 0px,#5a4f40 18px,#2a2520 18px,#2a2520 24px);border-radius:2px 2px 0 0;"></div>';
-      if (ins.image) {
-        html += '<img src="' + ins.image + '" style="max-width:200px;max-height:120px;border-radius:3px;object-fit:cover;display:block;margin:0 auto;border:1px solid #5a4f40;">';
-      } else {
-        html += '<div style="font-size:22px;font-weight:900;color:var(--gold);font-family:&quot;Ma Shan Zheng&quot;,Noto Serif SC,serif;letter-spacing:6px;text-shadow:0 0 12px rgba(212,175,55,0.4),inset 0 -1px 0 rgba(0,0,0,0.8);">' + ins.text + '</div>';
-      }
-      html += '<div style="font-size:10px;color:#8a7a60;margin-top:8px;font-family:monospace;">' + dateStr + ' 刻</div>';
-      html += '</div></div>';
+    html += '<div class="sw-empty"><p>长城之上，还无字迹。<br>证道七日得一枚铸字石，<br>刻下你心里那句诗。</p>';
+    html += '<div class="hint">' + (stones > 0 ? '你手上有 ' + stones + ' 枚铸字石 —— 现在就能刻第一句。' : '还差 ' + left + ' 天证道，就能刻第一句。') + '</div></div>';
+    html += '<div class="sw-demo">';
+    html += '<div class="sw-demo-t">他人已刻 · 示例三碑（仅供看样，不可点）</div>';
+    html += '<div class="sw-tablets demo">';
+    ['道阻且长', '山高水长', '心远地自偏'].forEach(function (t) {
+      html += '<div class="sw-tablet demo"><div class="ins' + (t.length >= 7 ? ' l7' : (t.length >= 6 ? ' l6' : '')) + '">' + t + '</div></div>';
     });
+    html += '</div></div>';
+  } else {
+    html += '<div class="sw-tablets">';
+    inscriptions.slice().reverse().forEach(function (ins) {
+      var d = new Date(ins.date);
+      var dateStr = d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
+      html += '<div class="sw-tablet" onclick="viewInscription(\'' + ins.id + '\')">';
+      if (ins.image) {
+        html += '<img class="sw-tablet-img" src="' + ins.image + '" alt="">';
+      } else {
+        var tx = swEsc(ins.text);
+        var tlen = (ins.text || '').length;
+        html += '<div class="ins' + (tlen >= 7 ? ' l7' : (tlen >= 6 ? ' l6' : '')) + '">' + tx + '</div>';
+      }
+      html += '<div class="dt">' + dateStr + ' 刻</div>';
+      html += '<i class="stamp">刻</i>';
+      html += '</div>';
+    });
+    for (var s = inscriptions.length; s < 3; s++) {
+      html += '<div class="sw-slot"><span class="t">碑位待刻</span><span class="d">证道满七日可得一枚石</span></div>';
+    }
+    html += '</div>';
   }
+  html += '<div class="sw-wall-sign"><em>墙长七百丈</em>待后来者题满<em>已刻 ' + inscriptions.length + ' 句</em></div>';
   html += '</div>';
 
-  // 统计
-  html += '<div style="text-align:center;margin-top:12px;font-size:11px;color:var(--text-dim);">已刻 ' + inscriptions.length + ' 句</div>';
+  // ---- 刻字释义 ----
+  html += '<div class="sw-legend">';
+  html += '<div class="sw-legend-h"><span class="t">刻字释义</span></div>';
+  html += '<div class="sw-legend-rows">';
+  html += '<div class="sw-leg"><span class="no">一</span><div><b>一句最多 <i>七</i> 字</b><span class="txt">多一字刻不上；短句亦可，如「道阻且长」。</span></div></div>';
+  html += '<div class="sw-leg"><span class="no">二</span><div><b>每刻一句 · 永久 <i>攻 +3</i> · <i>生命 +50</i></b><span class="txt">即刻生效并计入战力，刻几句叠几层。</span></div></div>';
+  html += '<div class="sw-leg"><span class="no">三</span><div><b>铸字石来自连续证道 <i>七日</i></b><span class="txt">每连满七天得一枚，最多存 3 枚；断一日重计。</span></div></div>';
+  html += '</div></div>';
 
   container.innerHTML = html;
 }
 
+function hideCarveForm() {
+  var f = document.getElementById('carveForm');
+  if (f) f.style.display = 'none';
+}
+function swCarveInput() {
+  var el = document.getElementById('carveText');
+  if (!el) return;
+  var v = el.value.slice(0, 7);
+  if (el.value !== v) el.value = v;
+  var c = document.getElementById('swCount');
+  if (c) c.textContent = v.length + '/7';
+  var p = document.getElementById('swPreview');
+  if (p) {
+    p.textContent = v || '待刻字';
+    if (v) { p.className = 'sw-stone-txt'; } else { p.className = 'sw-stone-txt empty'; }
+  }
+}
+
 function showCarveForm() {
-  document.getElementById('carveForm').style.display = 'block';
-  document.getElementById('carveText').focus();
+  var f = document.getElementById('carveForm');
+  if (f) f.style.display = 'block';
+  var t = document.getElementById('carveText');
+  if (t) { t.value = ''; t.focus(); }
+  swCarveInput();
+  if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 
 var carveImageData = '';
@@ -6021,22 +6166,27 @@ function viewInscription(insId) {
   if (!ins) return;
   var d = new Date(ins.date);
   var dateStr = d.getFullYear() + '年' + (d.getMonth()+1) + '月' + d.getDate() + '日';
-  // 全屏大字弹窗
+  // 全屏观碑：暗场 + 青玉碑
   var overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;';
+  overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;cursor:pointer;padding:18px;' +
+    'background:radial-gradient(ellipse at 50% 6%,rgba(30,38,35,.93),rgba(7,9,8,.975));' +
+    'display:flex;flex-direction:column;align-items:center;justify-content:center;';
   overlay.onclick = function() { document.body.removeChild(overlay); };
   var middleHtml;
   if (ins.image) {
-    middleHtml = '<img src="' + ins.image + '" style="max-width:90vw;max-height:60vh;border-radius:8px;box-shadow:0 0 40px rgba(212,175,55,0.4);">' +
-      (ins.text && ins.text !== '石刻' ? '<div style="font-size:28px;font-weight:700;color:var(--gold);font-family:&quot;Ma Shan Zheng&quot;,Noto Serif SC,serif;letter-spacing:8px;margin-top:20px;text-shadow:0 0 20px rgba(212,175,55,0.5);">' + ins.text + '</div>' : '');
+    middleHtml = '<img src="' + ins.image + '" style="max-width:86vw;max-height:52vh;border-radius:5px;border:1.5px solid rgba(201,161,90,.7);box-shadow:0 0 42px rgba(201,161,90,.26);">' +
+      (ins.text && ins.text !== '石刻' ? '<div style="font-family:\'Ma Shan Zheng\',\'Noto Serif SC\',serif;font-size:30px;letter-spacing:8px;color:#f2d79a;margin-top:16px;text-shadow:0 0 22px rgba(240,208,140,.45);">' + swEsc(ins.text) + '</div>' : '');
   } else {
-    middleHtml = '<div style="font-size:64px;font-weight:900;color:var(--gold);font-family:&quot;Ma Shan Zheng&quot;,Noto Serif SC,serif;letter-spacing:12px;text-shadow:0 0 30px rgba(212,175,55,0.6);">' + ins.text + '</div>';
+    middleHtml = '<div style="padding:24px 40px;border-radius:4px;font-family:\'Ma Shan Zheng\',\'Noto Serif SC\',serif;' +
+      'font-size:64px;letter-spacing:14px;line-height:1.25;color:#f7dfa8;text-shadow:0 0 26px rgba(240,208,140,.38),0 2px 4px rgba(0,0,0,.7);' +
+      'background:linear-gradient(160deg,#3c5450,#1b2724 72%,#16211f);' +
+      'border:1.5px solid rgba(201,161,90,.62);box-shadow:0 0 46px rgba(201,161,90,.22),inset 0 2px 12px rgba(0,0,0,.55);">' + swEsc(ins.text) + '</div>';
   }
   overlay.innerHTML =
-    '<div style="font-size:14px;color:var(--text-dim);letter-spacing:6px;margin-bottom:20px;">剑 气 长 城</div>' +
+    '<div style="font-family:\'Noto Serif SC\',serif;font-size:11px;color:#c8b48a;letter-spacing:8px;margin-bottom:18px;">剑 气 长 城</div>' +
     middleHtml +
-    '<div style="font-size:12px;color:var(--text-dim);margin-top:30px;">' + dateStr + ' 刻</div>' +
-    '<div style="font-size:11px;color:var(--text-dim);margin-top:40px;">点击关闭</div>';
+    '<div style="font-size:10.5px;color:#ab9c7e;letter-spacing:1.6px;margin-top:22px;font-family:\'Noto Sans SC\',sans-serif;">' + dateStr + ' 刻</div>' +
+    '<div style="font-size:9.5px;color:#7d7159;letter-spacing:1px;margin-top:26px;">点击任意处关闭</div>';
   document.body.appendChild(overlay);
 }
 function saveMonster() {
@@ -11294,22 +11444,117 @@ function loadArenaStats() {
     var raw = localStorage.getItem('xinmo_arena');
     arenaStats = raw ? JSON.parse(raw) : { best: 0, total: 0, rewards: 0 };
   } catch (e) { arenaStats = { best: 0, total: 0, rewards: 0 }; }
+  if (!arenaStats || typeof arenaStats !== 'object') arenaStats = { best: 0, total: 0, rewards: 0 };
+  if (!Array.isArray(arenaStats.log)) arenaStats.log = [];
+}
+/* 历战榜：只记最近 12 场，展示最近 5 场 */
+function arenaLogAdd(round, name, result, elite) {
+  if (!arenaStats.log) arenaStats.log = [];
+  arenaStats.log.unshift({
+    round: round, name: (name || '凶兽').replace(/^精英[·・]/, ''),
+    result: result, elite: !!elite, t: Date.now()
+  });
+  if (arenaStats.log.length > 12) arenaStats.log.length = 12;
+  saveArenaStats();
 }
 function saveArenaStats() { localStorage.setItem('xinmo_arena', JSON.stringify(arenaStats)); }
-function renderArena() {
-  document.getElementById('arenaBest').textContent = arenaStats.best;
-  document.getElementById('arenaTotal').textContent = arenaStats.total;
-  document.getElementById('arenaRewards').textContent = arenaStats.rewards;
-  if (arenaRun) {
-    document.getElementById('arenaRunPanel').style.display = 'block';
-    document.getElementById('arenaCurrentRound').textContent = arenaRun.round;
-    document.getElementById('arenaCurrentHp').textContent = arenaRun.playerHp != null ? arenaRun.playerHp : '--';
-    var next = arenaRun.nextEnemy;
-    document.getElementById('arenaNextEnemy').textContent = next ? next.name : '--';
-    document.getElementById('arenaRunBanner').textContent = '第 ' + arenaRun.round + ' 轮' + (next && next.elite ? ' · 精英凶兽' : '');
+function arenaFoeCard(next, round) {
+  if (!next) return '';
+  var cs = null;
+  try { cs = calcMonsterStats(next, { mode: 'arena', layer: round }); } catch (e) { cs = null; }
+  var name = (next.name || '凶兽').replace(/^精英[·・]/, '');
+  var img = next.image || 'https://aka.doubaocdn.com/s/tUOlUrUx0F';
+  var h = '<div class="ar-foe' + (next.elite ? ' elite' : '') + '">';
+  h += '<div class="ar-foe-pic"><img src="' + img + '" alt=""></div>';
+  h += '<div class="ar-foe-meta">';
+  h += '<div class="ar-foe-nm"><span id="arenaNextEnemy">' + name + '</span>' + (next.elite ? '<i class="ar-elite-tag">精英守轮</i>' : '') + '</div>';
+  h += '<div class="ar-foe-stats">';
+  if (cs) {
+    h += '<span class="hp">气血<b>' + cs.maxHp + '</b></span>';
+    h += '<span class="atk">攻击<b>' + cs.attack + '</b></span>';
+    h += '<span class="tier">' + (cs.tierName || '') + ' · 约 ' + (cs.targetRounds || '--') + ' 回合</span>';
   } else {
-    document.getElementById('arenaRunPanel').style.display = 'none';
+    h += '<span class="tier">属性未测</span>';
   }
+  h += '</div>';
+  if (next.skill && next.skill.name) {
+    h += '<div class="ar-foe-skill">招式 ' + next.skill.name + '</div>';
+  }
+  h += '</div></div>';
+  return h;
+}
+function arToggleRules() {
+  var el = document.getElementById('arenaHelp');
+  if (!el) return;
+  var open = (el.style.display === 'none' || !el.style.display);
+  el.style.display = open ? 'grid' : 'none';
+  var tag = document.getElementById('arRulesTag');
+  if (tag) tag.style.display = open ? 'none' : '';
+  var c = document.getElementById('arRulesCaret');
+  if (c) c.style.transform = open ? 'rotate(90deg)' : '';
+}
+function renderArena() {
+  var el = function (id) { return document.getElementById(id); };
+  if (el('arenaBest')) el('arenaBest').textContent = arenaStats.best;
+  if (el('arenaTotal')) el('arenaTotal').textContent = arenaStats.total;
+  if (el('arenaRewards')) el('arenaRewards').textContent = arenaStats.rewards;
+  var startP = el('arenaStartPanel'), runP = el('arenaRunPanel');
+  if (arenaRun) {
+    if (startP) startP.style.display = 'none';
+    if (runP) runP.style.display = 'block';
+    var next = arenaRun.nextEnemy;
+    if (el('arenaCurrentRound')) el('arenaCurrentRound').textContent = arenaRun.round;
+    if (el('arenaCurrentHp')) el('arenaCurrentHp').textContent = arenaRun.playerHp != null ? arenaRun.playerHp : '未接战';
+    if (el('arenaRoundGain')) el('arenaRoundGain').textContent = arenaRun.rewardsThisRun || 0;
+    if (el('arenaRunBanner')) el('arenaRunBanner').textContent = '第 ' + arenaRun.round + ' 轮' + (next && next.elite ? ' · 精英守轮' : '');
+    if (el('arenaRunContent')) el('arenaRunContent').innerHTML = arenaFoeCard(next, arenaRun.round);
+    if (el('arenaRunActions')) el('arenaRunActions').style.display = 'flex';
+  } else {
+    if (startP) startP.style.display = 'flex';
+    if (runP) runP.style.display = 'none';
+  }
+  // 阵规默认展开（可手动折叠）
+  var help = el('arenaHelp');
+  if (help) help.style.display = 'grid';
+  var rTag = el('arRulesTag'); if (rTag) rTag.style.display = 'none';
+  var rCaret = el('arRulesCaret'); if (rCaret) rCaret.style.transform = 'rotate(90deg)';
+  renderArenaBoard();
+}
+
+/* 历战榜渲染：优先读擂台自身榜（arenaStats.log），老存档兜底读战绩里的擂台记录 */
+function arenaBoardRows() {
+  var rows = (arenaStats && Array.isArray(arenaStats.log)) ? arenaStats.log.slice(0, 5) : [];
+  if (rows.length === 0 && typeof gameState !== 'undefined' && gameState && Array.isArray(gameState.history)) {
+    rows = gameState.history.filter(function (h) {
+      return h && (h.context === 'arena' || h.mode === 'arena');
+    }).slice(-5).reverse().map(function (h) {
+      return { round: h.rounds || 1, name: h.monsterName || '凶兽', result: h.result === 'win' ? 'win' : 'lose', elite: false };
+    });
+  }
+  return rows;
+}
+function renderArenaBoard() {
+  var box = document.getElementById('arenaBoard');
+  if (!box) return;
+  var rows = arenaBoardRows();
+  var cnt = document.getElementById('arBoardCount');
+  if (cnt) cnt.textContent = rows.length ? '最近 ' + rows.length + ' 场' : '最近 5 场';
+  var board = box.parentNode;
+  if (board) board.classList[rows.length === 0 ? 'add' : 'remove']('is-empty');
+  if (rows.length === 0) {
+    box.innerHTML = '<div class="ar-board-empty"><div class="t1">尚未登台留名</div>' +
+      '<div class="t2">登上擂台，每一场的轮次、对手与胜负都记在这里。<br>败亦留名，撤手不入榜。</div></div>';
+    return;
+  }
+  box.innerHTML = rows.map(function (r) {
+    var nm = (r.monsterName || r.name || '凶兽').replace(/^精英[·・]/, '');
+    var res = (r.result === 'win') ? 'win' : 'lose';
+    return '<div class="ar-row">' +
+      '<i class="rd">第 ' + (r.round || 1) + ' 轮</i>' +
+      '<span class="nm">' + (typeof swEsc === 'function' ? swEsc(nm) : nm) + (r.elite ? '<em>精英</em>' : '') + '</span>' +
+      '<i class="rs ' + res + '">' + (res === 'win' ? '胜' : '败') + '</i>' +
+      '</div>';
+  }).join('');
 }
 function generateArenaEnemy(round) {
   var baseMonsters = gameState.monsters.filter(function(m) { return !m.custom; });
@@ -11349,6 +11594,7 @@ function startArenaBattle() {
   });
 }
 function onArenaBattleWin(bs) {
+  arenaLogAdd(arenaRun.round, arenaRun.nextEnemy && arenaRun.nextEnemy.name, 'win', arenaRun.nextEnemy && arenaRun.nextEnemy.elite);
   arenaRun.playerHp = bs.player.hp;
   if (arenaRun.round % 5 === 0) {
     var reward = generateArenaReward(arenaRun.round);
@@ -11380,6 +11626,7 @@ function onArenaBattleWin(bs) {
     [{ label: '继续挑战', action: 'startArenaBattle()', primary: true }, { label: '领取奖励撤退', action: 'arenaRetreat()' }]);
 }
 function onArenaBattleLose(bs) {
+  arenaLogAdd(arenaRun.round, arenaRun.nextEnemy && arenaRun.nextEnemy.name, 'lose', arenaRun.nextEnemy && arenaRun.nextEnemy.elite);
   if (arenaRun.round > arenaStats.best) {
     arenaStats.best = arenaRun.round;
     saveArenaStats();
@@ -19941,6 +20188,590 @@ function wmInjectEntry() {
 </style>
 
 <!-- ====================================================================
+     剑气长城 · 无尽擂台 —— 纸面体系统一（最后加载，靠后优先）
+     只作用于 #view-swordwall 与 #view-arena，不动其它视图
+     ==================================================================== -->
+<style id="sw-ar-css">
+/* —— 真图圆徽（60 / 76 / 44 三档；图标均为青玉鎏金透明底 webp） —— */
+.xm-seal{
+  border-radius:50%; flex:0 0 auto; background-repeat:no-repeat;
+  background-position:center 48%; background-size:122% 122%;
+  background-color:rgba(26,30,28,.62);
+  border:1.6px solid rgba(176,138,74,.92);
+  box-shadow:0 5px 14px rgba(60,40,10,.26),0 0 13px rgba(214,176,102,.32),
+             inset 0 0 14px rgba(6,8,10,.42),inset 0 1px 0 rgba(255,236,196,.3);
+}
+.xm-seal.s60{width:60px;height:60px}
+.xm-seal.s44{width:44px;height:44px;border-width:1.3px}
+.xm-seal.s76{width:76px;height:76px;border-width:2px}
+#view-swordwall .shop-hero-meta h2,#view-arena .shop-hero-meta h2{letter-spacing:5px}
+
+/* ==================== 剑气长城 ==================== */
+.sw-res{
+  display:flex; align-items:center; gap:6px; padding:3px 11px 3px 4px; border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(242,230,203,.95));
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(120,90,40,.12);
+}
+.sw-res .ic{
+  width:26px; height:26px; border-radius:50%; flex:0 0 auto;
+  background-color:rgba(38,44,40,.72); background-repeat:no-repeat;
+  background-position:center 46%; background-size:168% 168%;
+  border:1px solid rgba(201,161,90,.9);
+  box-shadow:0 1px 4px rgba(60,40,10,.28),inset 0 0 5px rgba(0,0,0,.42);
+}
+.sw-res b{
+  font-family:"Noto Serif SC",serif; font-size:14px; color:#3b3125; letter-spacing:.4px;
+  font-variant-numeric:tabular-nums; line-height:1.1;
+}
+.sw-res b i{font-style:normal;font-size:9px;color:#8a7350;margin-left:1px}
+.sw-res em{font-style:normal;font-size:9px;color:#8a7350;letter-spacing:.5px;margin-top:1px}
+
+/* 证道七日条 */
+.sw-streak{
+  display:flex; align-items:center; gap:10px; padding:8px 11px; margin-bottom:9px; border-radius:11px;
+  background:linear-gradient(180deg,#fdf9ee,#f5ead3); border:1px solid rgba(160,124,66,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px rgba(120,90,40,.1);
+}
+.sw-sk-t{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:1.6px;color:#6d5c42;white-space:nowrap}
+.sw-sk-t b{color:#a8382f;font-size:13.5px;font-variant-numeric:tabular-nums;margin:0 1px}
+.sw-sk-d{font-size:10px;color:#8a7350;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-pips{display:flex;gap:4px;flex:0 0 auto;margin-left:auto}
+.sw-pip{
+  width:19px;height:9px;border-radius:2.5px;background:#ece1c6;
+  border:1px solid rgba(160,124,66,.3);
+  box-shadow:inset 0 1px 2px rgba(120,90,40,.14);
+}
+.sw-pip.on{background:linear-gradient(180deg,#d3ab63,#a87c34);border-color:#8d6a2c;box-shadow:0 1px 4px rgba(168,124,52,.36)}
+.sw-pip.cur{background:linear-gradient(180deg,#d97a68,#a8382f);border-color:#8d2c25}
+
+/* 刻字主操作台 */
+.sw-forge{
+  display:flex; align-items:center; gap:11px; padding:10px 12px; margin-bottom:10px; border-radius:12px;
+  background:
+    radial-gradient(ellipse at 6% -24%,rgba(255,246,220,.96),rgba(255,246,220,0) 62%),
+    linear-gradient(176deg,#fdf7e6,#f0e3c4);
+  border:1.2px solid rgba(160,124,66,.55);
+  box-shadow:0 4px 14px rgba(120,90,40,.14),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.sw-forge-meta{flex:1 1 auto;min-width:0}
+.sw-forge-t{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:2.5px;color:#3b3125;line-height:1.2}
+.sw-forge-d{font-size:10.5px;color:#7d6b4e;line-height:1.5;margin-top:3px;letter-spacing:.3px}
+.sw-forge-d b{color:#2f5248;font-weight:700}
+.sw-forge-d b.hot{color:#a8382f}
+.sw-carve{
+  flex:0 0 auto; min-height:46px; padding:10px 20px; border-radius:11px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:14px; letter-spacing:3px; color:#fff6e6;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #8d5b2c;
+  box-shadow:0 4px 12px rgba(141,44,37,.34),inset 0 1px 0 rgba(255,200,180,.4);
+  transition:transform .14s ease,filter .16s ease;
+}
+.sw-carve:active{transform:translateY(1px);filter:brightness(.97)}
+.sw-carve.off{
+  background:linear-gradient(180deg,#cfc4ae,#b3a68d); border-color:#a8997f;
+  color:#fffaf0; box-shadow:none; cursor:not-allowed; letter-spacing:2px;
+}
+
+/* 刻字表单 */
+.sw-form{
+  padding:11px 13px; margin-bottom:10px; border-radius:12px;
+  background:linear-gradient(180deg,#fdf9ee,#f6ecd7); border:1px solid rgba(160,124,66,.5);
+  box-shadow:0 3px 10px rgba(120,90,40,.12),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.sw-form-row{display:flex;gap:11px;align-items:flex-start;margin-bottom:9px}
+.sw-col{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px}
+.sw-label{display:flex;align-items:center;gap:6px;font-size:11px;color:#6d5c42;letter-spacing:1px}
+.sw-label .n{
+  margin-left:auto;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;color:#a87c34;
+  font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+.sw-input{
+  width:100%; padding:8px 12px; border-radius:9px; outline:none;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:21px; letter-spacing:9px;
+  text-align:center; color:#3b3125; background:rgba(255,255,255,.66);
+  border:1px solid rgba(160,124,66,.55);
+  box-shadow:inset 0 1px 0 #fff;
+}
+.sw-input:focus{box-shadow:0 0 0 2px rgba(201,161,90,.3),inset 0 1px 0 #fff}
+.sw-input::placeholder{color:#b8a888;letter-spacing:6px}
+.sw-upload{
+  display:flex; align-items:center; gap:7px; width:100%; min-height:42px; padding:7px 10px; border-radius:9px; cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(242,230,203,.7));
+  border:1px dashed rgba(160,124,66,.6); color:#6d5c42;
+  font-family:"Noto Serif SC",serif; font-size:11px; letter-spacing:1px; text-align:left;
+}
+.sw-upload .ic{
+  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  background:center 46%/150% 150% no-repeat, rgba(26,30,28,.55);
+  border:1px solid rgba(201,161,90,.8);
+}
+.sw-upload:active{transform:translateY(1px)}
+.sw-note{font-size:9.5px;color:#9a8562;line-height:1.5}
+/* 预览青玉碑 */
+.sw-stone{
+  flex:0 0 232px; height:106px; border-radius:5px; display:grid; place-items:center;
+  background:
+    radial-gradient(ellipse at 30% 6%,rgba(255,240,200,.18),rgba(0,0,0,0) 64%),
+    linear-gradient(160deg,#415a55,#1d2b28 68%,#16211f);
+  border:1.5px solid rgba(201,161,90,.55);
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,226,170,.16),0 3px 10px rgba(60,40,10,.22);
+  position:relative; overflow:hidden;
+}
+.sw-stone::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:repeating-linear-gradient(96deg,rgba(255,255,255,.05) 0 1px,transparent 1px 13px);
+}
+.sw-stone-txt{
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:27px; letter-spacing:8px;
+  color:#f2d79a; text-shadow:0 0 12px rgba(240,208,140,.5),0 1px 2px rgba(0,0,0,.7);
+  white-space:nowrap; line-height:1.2; position:relative; z-index:1;
+}
+.sw-stone-txt.empty{font-size:15px;letter-spacing:3px;color:#7f8f88;text-shadow:none;font-family:"Noto Serif SC",serif}
+.sw-form-btns{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+#carveImgPreview{margin-top:2px}
+#carveImgPreview img{max-height:70px;border-radius:5px;border:1px solid rgba(201,161,90,.8)}
+
+/* 长城石墙 */
+.sw-wall{
+  position:relative; padding:12px 13px; border-radius:12px; overflow:hidden;
+  background:linear-gradient(180deg,#fdf9ee,#f5ebd6);
+  border:1.2px solid rgba(160,124,66,.5);
+  box-shadow:0 3px 10px rgba(120,90,40,.12),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.sw-wall::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.55;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(160,124,66,.13) 0 1px,transparent 1px 30px),
+    repeating-linear-gradient(90deg,rgba(160,124,66,.09) 0 1px,transparent 1px 62px);
+}
+.sw-wall-wm{
+  position:absolute; right:-26px; top:-20px; width:176px; height:176px; pointer-events:none;
+  background:center/contain no-repeat; opacity:.12; filter:sepia(.25) saturate(.8);
+  mix-blend-mode:multiply;
+}
+.sw-wall-h{display:flex;align-items:center;gap:8px;margin-bottom:9px;position:relative;z-index:1}
+.sw-wall-h .t{
+  display:flex;align-items:center;gap:7px;
+  font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;letter-spacing:3px;color:#3b3125;
+}
+.sw-wall-h .t::before{
+  content:'';width:6px;height:6px;transform:rotate(45deg);flex:0 0 auto;
+  background:linear-gradient(135deg,#e9cd93,#a87c34);
+}
+.sw-wall-h .c{margin-left:auto;font-size:10px;color:#8a7350;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+.sw-tablets{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}
+.sw-tablet{
+  position:relative; width:218px; min-height:92px; padding:11px 20px 10px 14px; border-radius:2px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  cursor:pointer; box-sizing:border-box;
+  background:linear-gradient(168deg,#fffdf6,#f4e7ca 58%,#ecdcbb);
+  border:1px solid rgba(160,124,66,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 3px rgba(201,161,90,.2),
+             0 3px 10px rgba(120,90,40,.16);
+  transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease;
+}
+.sw-tablet:active{transform:translateY(1px) scale(.996)}
+@media (hover:hover){
+  .sw-tablet:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 3px rgba(201,161,90,.3),0 6px 16px rgba(120,90,40,.22)}
+}
+.sw-tablet .ins{
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:26px; letter-spacing:7px;
+  color:#7a3a2c; line-height:1.2; white-space:nowrap;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
+}
+.sw-tablet .dt{font-size:9.5px;color:#8a7350;letter-spacing:1.2px;font-variant-numeric:tabular-nums}
+.sw-tablet .stamp{
+  position:absolute; right:6px; bottom:6px; width:17px; height:17px; border-radius:2px;
+  display:grid; place-items:center; font-family:"Noto Serif SC",serif; font-size:8.5px;
+  color:#fff3ea; background:linear-gradient(180deg,#b9483e,#8d2c25);
+  border:1px solid #7c241d; opacity:.88;
+}
+.sw-tablet-img{max-width:100%;max-height:66px;border-radius:3px;object-fit:contain;display:block}
+.sw-empty{
+  position:relative; z-index:1; text-align:center; padding:22px 16px; border-radius:10px;
+  border:1px dashed rgba(160,124,66,.45); background:rgba(255,255,255,.34);
+}
+.sw-empty p{
+  margin:0; font-family:"Noto Serif SC",serif; font-size:12.5px; line-height:1.95;
+  color:#7d6b4e; letter-spacing:1.6px;
+}
+.sw-empty .hint{margin-top:6px;font-size:10.5px;color:#a8382f;letter-spacing:.4px;font-family:"Noto Sans SC",sans-serif}
+
+/* ==================== 无尽擂台 ==================== */
+.ar-chi{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:3px 11px; min-width:72px; border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(242,230,203,.95));
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(120,90,40,.12);
+}
+.ar-chi b{
+  font-family:"Noto Serif SC",serif; font-size:16px; color:#8a6220; line-height:1.1;
+  letter-spacing:.4px; font-variant-numeric:tabular-nums;
+}
+.ar-chi em{font-style:normal;font-size:9px;color:#8a7350;letter-spacing:.6px;margin-top:1px}
+
+/* 登台台口 */
+.ar-stage{
+  display:flex; align-items:center; gap:13px; padding:11px 13px; margin-bottom:10px; border-radius:12px;
+  background:
+    radial-gradient(ellipse at 92% 118%,rgba(168,56,47,.1),rgba(168,56,47,0) 58%),
+    radial-gradient(ellipse at 4% -22%,rgba(255,246,220,.96),rgba(255,246,220,0) 60%),
+    linear-gradient(176deg,#fdf7e6,#f0e3c4);
+  border:1.2px solid rgba(160,124,66,.55);
+  box-shadow:0 4px 14px rgba(120,90,40,.14),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-stage-meta{flex:1 1 auto;min-width:0}
+.ar-stage-t{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;letter-spacing:4px;color:#3b3125;line-height:1.2}
+.ar-stage-d{font-size:10.5px;color:#7d6b4e;line-height:1.55;margin-top:3px;letter-spacing:.3px}
+.ar-stage-note{
+  margin-top:6px; font-size:10px; color:#8a7350; letter-spacing:.3px;
+  display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.ar-stage-note b{color:#a8382f;font-family:"Noto Serif SC",serif}
+.ar-stage-note .dot{width:3px;height:3px;border-radius:50%;background:#c9a15a;flex:0 0 auto}
+.ar-start{
+  flex:0 0 auto; min-height:46px; padding:11px 22px; border-radius:12px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:14.5px; letter-spacing:4px; color:#fff6e6;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #8d5b2c;
+  box-shadow:0 4px 12px rgba(141,44,37,.34),inset 0 1px 0 rgba(255,200,180,.4);
+}
+.ar-start:active{transform:translateY(1px);filter:brightness(.97)}
+
+/* 进行中 */
+.ar-run{
+  padding:11px 13px; margin-bottom:10px; border-radius:12px;
+  background:linear-gradient(180deg,#fdf9ee,#f6ecd7);
+  border:1px solid rgba(160,124,66,.5);
+  box-shadow:0 3px 10px rgba(120,90,40,.12),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-banner{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:5px; margin-bottom:9px; border-radius:10px;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; letter-spacing:3.5px; color:#fff3ea;
+  background:linear-gradient(90deg,#8d2c25,#b9483e 46%,#8d2c25);
+  border:1px solid #7c241d;
+  box-shadow:inset 0 1px 0 rgba(255,190,170,.35),0 3px 10px rgba(140,45,35,.26);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.ar-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px}
+.ar-stat{
+  padding:7px 8px; text-align:center; border-radius:10px;
+  background:rgba(255,255,255,.55); border:1px solid rgba(160,124,66,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-stat b{
+  display:block; font-family:"Noto Serif SC",serif; font-size:17px; font-weight:700;
+  color:#8a6220; line-height:1.15; letter-spacing:.5px; font-variant-numeric:tabular-nums;
+  padding:0 2px; white-space:nowrap;
+}
+.ar-stat b.nm{font-size:12.5px;letter-spacing:.5px;color:#a8382f;overflow:hidden;text-overflow:ellipsis}
+.ar-stat em{font-style:normal;display:block;font-size:9.5px;color:#8a7350;letter-spacing:.8px;margin-top:2px}
+
+/* 对手情报卡 */
+.ar-foe{
+  position:relative; display:flex; gap:11px; align-items:center; overflow:hidden;
+  padding:9px 12px 9px 14px; border-radius:11px;
+  background:linear-gradient(180deg,#fdf9ee,#f5ead3);
+  border:1px solid rgba(160,124,66,.4);
+  box-shadow:0 2px 8px rgba(120,90,40,.1),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-foe::before{
+  content:''; position:absolute; left:0; top:7px; bottom:7px; width:3px; border-radius:3px;
+  background:linear-gradient(#f0d59c,#a87c34);
+}
+.ar-foe.elite::before{background:linear-gradient(#d06a5b,#8d2c25)}
+.ar-foe-pic{
+  width:54px; height:54px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+  border:1.4px solid rgba(201,161,90,.82); background:rgba(26,30,28,.6);
+  box-shadow:0 2px 8px rgba(60,40,10,.24),inset 0 0 8px rgba(0,0,0,.4);
+}
+.ar-foe-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.ar-foe-meta{flex:1 1 auto;min-width:0}
+.ar-foe-nm{
+  display:flex; align-items:center; gap:6px;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; font-weight:700;
+  letter-spacing:1.5px; color:#3b3125; line-height:1.2;
+}
+.ar-foe-nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-elite-tag{
+  flex:0 0 auto; font-size:8.5px; letter-spacing:1px; color:#fff3ea; padding:1px 5px; border-radius:4px;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #7c241d;
+}
+.ar-foe-stats{display:flex;gap:11px;margin-top:4px;font-size:10px;color:#8a7350;letter-spacing:.3px;flex-wrap:wrap}
+.ar-foe-stats b{font-size:12.5px;font-family:"Noto Serif SC",serif;font-variant-numeric:tabular-nums;margin-left:2px}
+.ar-foe-stats .hp b{color:#a8382f}
+.ar-foe-stats .atk b{color:#8d5b2c}
+.ar-foe-stats .tier{color:#2f5248}
+.ar-foe-skill{
+  margin-top:4px; font-size:9.5px; color:#a8382f; letter-spacing:.5px;
+  display:flex; align-items:center; gap:5px;
+}
+.ar-foe-skill::before{
+  content:''; width:3px; height:3px; border-radius:50%; background:#a8382f; flex:0 0 auto;
+}
+
+.ar-actions{display:flex;gap:8px;justify-content:center;margin-top:9px}
+.ar-btn-main,.ar-btn-ghost{
+  font-family:"Noto Serif SC",serif; cursor:pointer; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:transform .14s ease,filter .16s ease;
+}
+.ar-btn-main{
+  padding:9px 22px; border-radius:10px; font-size:13px; letter-spacing:3px; color:#fff6e6;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #8d5b2c;
+  box-shadow:0 3px 10px rgba(141,44,37,.32),inset 0 1px 0 rgba(255,200,180,.4);
+}
+.ar-btn-ghost{
+  padding:9px 18px; border-radius:10px; font-size:12px; letter-spacing:2px; color:#6d5c42;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(240,227,200,.6));
+  border:1px solid rgba(160,124,66,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-btn-main:active,.ar-btn-ghost:active{transform:translateY(1px);filter:brightness(.97)}
+
+/* 阵规 */
+.ar-rules-wrap{
+  padding:9px 12px; border-radius:12px;
+  background:linear-gradient(180deg,#fdf9ee,#f6ecd7);
+  border:1px solid rgba(160,124,66,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.ar-rules-h{
+  display:flex; align-items:center; gap:7px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:11.5px; letter-spacing:3px; color:#5b4a33;
+}
+.ar-rules-h::before{
+  content:'';width:6px;height:6px;transform:rotate(45deg);flex:0 0 auto;
+  background:linear-gradient(135deg,#e9cd93,#a87c34);
+}
+.ar-rules-h em{
+  margin-left:auto; font-style:normal; font-size:9.5px; color:#a8997f;
+  letter-spacing:0; font-family:"Noto Sans SC",sans-serif;
+}
+.ar-caret{
+  flex:0 0 auto; font-size:10px; color:#a8997f; letter-spacing:0;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.ar-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.ar-rule{
+  display:flex; gap:8px; align-items:flex-start; padding:8px 9px; border-radius:10px;
+  background:rgba(255,255,255,.52); border:1px solid rgba(160,124,66,.32);
+}
+.ar-rule .ic{
+  width:28px;height:28px;border-radius:50%;flex:0 0 auto;margin-top:1px;
+  background-color:rgba(38,44,40,.72);background-repeat:no-repeat;
+  background-position:center 46%;background-size:168% 168%;
+  border:1px solid rgba(201,161,90,.9);
+  box-shadow:0 1px 4px rgba(60,40,10,.26),inset 0 0 5px rgba(0,0,0,.42);
+}
+.ar-rule b{
+  display:block;font-family:"Noto Serif SC",serif;font-size:11px;color:#3b3125;
+  letter-spacing:.8px;line-height:1.3;
+}
+.ar-rule span{display:block;font-size:9.5px;color:#8a7350;line-height:1.5;margin-top:2px}
+
+/* 玩法说明折叠条（两页统一） */
+#view-swordwall .help-toggle,#view-arena .help-toggle{
+  display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:16px;
+  background:rgba(255,255,255,.62); border:1px solid rgba(160,124,66,.42);
+  font-size:11px !important; font-weight:400 !important; color:#6d5c42 !important;
+  letter-spacing:1.4px; box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+#view-swordwall .help-content,#view-arena .help-content{
+  background:rgba(255,255,255,.5) !important; border:1px dashed rgba(160,124,66,.4) !important;
+  border-radius:9px !important; color:#6d5c42 !important; font-size:11px !important; line-height:1.85 !important;
+}
+#view-swordwall .help-content b,#view-arena .help-content b{color:#a8382f !important}
+
+/* 短屏压缩 */
+@media (max-height:430px){
+  .xm-seal.s76{width:60px;height:60px}
+  .xm-seal.s60{width:50px;height:50px}
+  .shop-hero-meta h2{font-size:15.5px !important}
+  .ar-stage{padding:9px 11px}
+  .ar-stage-d{display:none}
+  .sw-forge{padding:8px 10px}
+  .sw-stone{flex:0 0 176px;height:82px}
+  .sw-tablet{width:196px;min-height:84px}
+  .sw-tablet .ins{font-size:23px}
+}
+@media (max-width:520px){
+  .sw-sk-d{display:none}
+  .sw-form-row{flex-wrap:wrap}
+  .sw-stone{flex:1 1 100%;height:96px}
+  .sw-tablet{width:100%}
+  .ar-rules{grid-template-columns:minmax(0,1fr)}
+  .ar-stage{flex-wrap:wrap}
+  .ar-stage .ar-start{width:100%;text-align:center}
+}
+
+
+/* ==================== 两页纵向铺排（填满卷轴，不留死白） ==================== */
+#view-arena.active,
+#view-swordwall.active{display:flex;flex-direction:column;min-height:100%}
+#view-swordwall.active #swordwallContent{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+#view-arena .ar-board,
+#view-swordwall .sw-demo,
+#view-swordwall .sw-wall{flex:1 1 auto;min-height:0}
+#view-swordwall .sw-wall{display:flex;flex-direction:column}
+#view-swordwall .sw-tablets{flex:1 1 auto;align-content:flex-start}
+.ar-board.is-empty .ar-board-rows{flex:1 1 auto;display:flex;flex-direction:column}
+.sw-wall-sign{
+  margin-top:auto; position:relative; z-index:1; display:flex; align-items:center; gap:10px;
+  padding-top:8px; border-top:1px dashed rgba(160,124,66,.28);
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif; font-size:14px; letter-spacing:4px; color:#a89070;
+}
+.sw-wall-sign::before,.sw-wall-sign::after{
+  content:''; flex:1 1 auto; height:1px;
+  background:linear-gradient(90deg,rgba(160,124,66,0),rgba(160,124,66,.3),rgba(160,124,66,0));
+}
+.sw-wall-sign em{font-style:normal;font-family:"Noto Sans SC",sans-serif;font-size:9.5px;
+  letter-spacing:.6px;color:#b8a888;white-space:nowrap}
+.sw-tablet .ins.l6{font-size:22px;letter-spacing:5px}
+.sw-tablet .ins.l7{font-size:19px;letter-spacing:4px}
+.sw-slot{
+  position:relative; width:218px; min-height:92px; box-sizing:border-box; border-radius:2px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  border:1px dashed rgba(160,124,66,.38);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.32) 0 6px,rgba(255,255,255,0) 6px 12px);
+  color:#b8a888;
+}
+.sw-slot .t{font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:3px}
+.sw-slot .d{font-family:"Noto Sans SC",sans-serif;font-size:9px;letter-spacing:.6px;color:#bfb096}
+.ar-board.is-empty .ar-board-pad{display:none}
+#view-swordwall .sw-empty{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* 视觉顺序：匾额 → 台口/进行中 → 阵规 → 历战榜（榜贴底） */
+#view-arena.active .ar-hero{order:1}
+#view-arena.active .ar-stage,#view-arena.active .ar-run{order:2}
+#view-arena.active .ar-rules-wrap{order:3}
+#view-arena.active .ar-board{order:4}
+
+/* —— 历战榜（擂台） —— */
+.ar-board{
+  position:relative; display:flex; flex-direction:column;
+  padding:10px 12px 8px; border-radius:12px; overflow:hidden;
+  background:
+    radial-gradient(ellipse at 6% -20%,rgba(255,246,220,.9),rgba(255,246,220,0) 62%),
+    linear-gradient(180deg,#fdf9ee,#f6ecd7);
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 3px 10px rgba(120,90,40,.1);
+}
+.ar-board-h{display:flex;align-items:center;gap:8px;margin-bottom:4px;position:relative;z-index:1}
+.ar-board-h .t{
+  display:flex;align-items:center;gap:7px;
+  font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;letter-spacing:3px;color:#3b3125;
+}
+.ar-board-h .t::before{
+  content:'';width:6px;height:6px;transform:rotate(45deg);flex:0 0 auto;
+  background:linear-gradient(135deg,#e9cd93,#a87c34);
+}
+.ar-board-h .c{margin-left:auto;font-size:10px;color:#8a7350;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+.ar-board-rows{display:flex;flex-direction:column;position:relative;z-index:1}
+.ar-row{
+  display:flex;align-items:center;gap:9px;padding:6px 2px;
+  border-bottom:1px dashed rgba(160,124,66,.3);
+}
+.ar-row .rd{
+  flex:0 0 auto; min-width:50px; font-family:"Noto Serif SC",serif; font-size:10.5px;
+  color:#8a7350; letter-spacing:.4px; font-variant-numeric:tabular-nums;
+}
+.ar-row .nm{
+  flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:5px;
+  font-family:"Noto Serif SC",serif; font-size:12.5px; color:#3b3125; letter-spacing:1px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.ar-row .nm em{
+  flex:0 0 auto; font-style:normal; font-size:8.5px; letter-spacing:.8px; color:#fff3ea;
+  padding:0 4px; border-radius:3px;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #7c241d;
+}
+.ar-row .rs{
+  flex:0 0 auto; font-style:normal; font-size:9.5px; letter-spacing:1.2px;
+  padding:1px 8px 2px; border-radius:4px; color:#fff6e6;
+}
+.ar-row .rs.win{background:linear-gradient(180deg,#3d7060,#2f5248);border:1px solid #24443b}
+.ar-row .rs.lose{background:linear-gradient(180deg,#b9483e,#8d2c25);border:1px solid #7c241d}
+.ar-board-pad{
+  flex:1 1 auto; min-height:20px; margin-top:2px; position:relative; z-index:0;
+  background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(160,124,66,.14) 25px 26px);
+}
+.ar-board-empty{
+  flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; padding:16px 12px; border-radius:9px; text-align:center;
+  border:1px dashed rgba(160,124,66,.42);
+  background:
+    repeating-linear-gradient(180deg,transparent 0 31px,rgba(160,124,66,.1) 31px 32px),
+    rgba(255,255,255,.34);
+}
+.ar-board-empty .t1{font-family:"Noto Serif SC",serif;font-size:12px;color:#7d6b4e;letter-spacing:2.5px}
+.ar-board-empty .t2{font-size:10px;color:#8a7350;letter-spacing:.5px;line-height:1.6}
+.ar-board-foot{
+  margin-top:6px; font-size:9.5px; color:#9a8562; letter-spacing:.5px; text-align:right;
+  position:relative; z-index:1;
+}
+
+/* —— 示例碑 / 刻字释义（剑气长城） —— */
+.sw-demo{display:flex;flex-direction:column;gap:6px;margin-top:10px;position:relative;z-index:1}
+.sw-demo-t{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;color:#a8997f;letter-spacing:1.4px;
+}
+.sw-demo-t::before,.sw-demo-t::after{
+  content:'';flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(160,124,66,0),rgba(160,124,66,.32),rgba(160,124,66,0));
+}
+.sw-tablets.demo{gap:9px}
+.sw-tablet.demo{
+  cursor:default; opacity:.66; filter:grayscale(.34);
+  background:linear-gradient(168deg,#f8f3e8,#eee4cf 58%,#e7dcc4);
+  border-color:rgba(160,124,66,.3);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.sw-tablet.demo .ins{color:#7f6c52;text-shadow:none}
+.sw-tablet.demo::after{
+  content:'示例'; position:absolute; right:6px; top:5px;
+  font-family:"Noto Sans SC",sans-serif; font-size:8px; letter-spacing:1px; color:#a8997f;
+  padding:0 3px; border:1px solid rgba(160,124,66,.35); border-radius:3px;
+}
+.sw-legend{
+  position:relative; margin-top:10px; padding:9px 12px 10px; border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(246,236,215,.92));
+  border:1px dashed rgba(160,124,66,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.sw-legend-h{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.sw-legend-h .t{
+  display:flex;align-items:center;gap:7px;
+  font-family:"Noto Serif SC",serif;font-size:11.5px;letter-spacing:2.5px;color:#5b4a33;
+}
+.sw-legend-h .t::before{
+  content:'';width:6px;height:6px;transform:rotate(45deg);flex:0 0 auto;
+  background:linear-gradient(135deg,#e9cd93,#a87c34);
+}
+.sw-legend-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw-leg{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border-radius:9px;
+  background:rgba(255,255,255,.52);border:1px solid rgba(160,124,66,.28)}
+.sw-leg .no{
+  flex:0 0 auto; width:17px; height:17px; border-radius:50%; display:grid; place-items:center;
+  font-family:"Noto Serif SC",serif; font-size:9.5px; color:#fff6e6; margin-top:1px;
+  background:linear-gradient(180deg,#c9a15a,#a87c34); border:1px solid #8d6a2c;
+  box-shadow:inset 0 1px 0 rgba(255,240,210,.5);
+}
+.sw-leg b{display:block;font-family:"Noto Serif SC",serif;font-size:11px;color:#3b3125;letter-spacing:.8px;line-height:1.3}
+.sw-leg b i{font-style:normal;color:#a8382f;font-variant-numeric:tabular-nums}
+.sw-leg span.txt{display:block;font-size:9.5px;color:#8a7350;line-height:1.5;margin-top:2px}
+
+@media (max-width:520px){
+  .sw-legend-rows{grid-template-columns:minmax(0,1fr)}
+  .ar-board-empty{padding:12px 10px}
+  .sw-tablets.demo .sw-tablet{width:calc(50% - 5px);min-height:76px;padding:9px 12px}
+  .sw-tablets.demo .sw-tablet .ins{font-size:19px;letter-spacing:3px}
+  .sw-wall-sign{font-size:12px;letter-spacing:2px}
+}
+
+</style>
+
+<!-- ====================================================================
      战斗强化模块 · 敌人技能池 / 意图预警 / 打击提速 / 剑气特效重制
      仅作用于战斗界面，不触碰地图·副本·宗门等其它模块
      ==================================================================== -->
@@ -21458,6 +22289,52 @@ function wmInjectEntry() {
     { id:'f_top',   seal:'剑', name:'顶级法宝',     price:300, desc:'高攻高暴 + 3 条词条：诛仙剑 / 混元珠 / 东皇钟 / 太极图。', fn:'craftTopEquip' }
   ];
 
+  /* ---------------- 自定义货架：内置 + 自定义 + 覆写 + 下架 ---------------- */
+  function shopEnsure(){
+    if (typeof gameState === 'undefined' || !gameState) return null;
+    if (!Array.isArray(gameState.shopCustom)) gameState.shopCustom = [];
+    if (!gameState.shopPatch || typeof gameState.shopPatch !== 'object') gameState.shopPatch = {};
+    if (!Array.isArray(gameState.shopHidden)) gameState.shopHidden = [];
+    if (!Array.isArray(gameState.shopCats)) gameState.shopCats = [];
+    return gameState;
+  }
+  function shopIsHidden(id){
+    var g = shopEnsure();
+    return !!(g && g.shopHidden && g.shopHidden.indexOf(id) >= 0);
+  }
+  function statText(it){
+    var bits = [];
+    if (it.power) bits.push('攻击 +' + it.power);
+    if (it.crit) bits.push('暴击 +' + it.crit + '%');
+    (it.affixes || []).forEach(function(a){
+      var t = (typeof AFFIX_TYPES !== 'undefined') ? AFFIX_TYPES[a.type] : null;
+      if (t) bits.push(t.desc.replace('{v}', a.value));
+      else bits.push(a.type + ' +' + a.value);
+    });
+    return bits.join(' · ');
+  }
+  window.shopAllItems = function(){
+    var g = shopEnsure();
+    var out = [];
+    ITEMS.forEach(function(base){
+      if (shopIsHidden(base.id)) return;
+      var patch = (g && g.shopPatch && g.shopPatch[base.id]) ? g.shopPatch[base.id] : null;
+      var it = Object.assign({}, base, patch || {});
+      it._base = true;
+      out.push(it);
+    });
+    (g ? g.shopCustom : []).forEach(function(c){
+      if (shopIsHidden(c.id)) return;
+      var it = Object.assign({ seal:(c.name || '货').slice(0,1), rar:3, rarName:'上品',
+                                limit:1, cur:'ling', cat:'qiwu', kind:'permanent' }, c);
+      it._base = false;
+      if (!it.effect) { var st = statText(it); if (st) it.effect = st; }
+      out.push(it);
+    });
+    return out;
+  };
+  window.shopBuiltinItems = function(){ return ITEMS.map(function(i){ return Object.assign({}, i); }); };
+
   /* ---------------- 每日补给状态 ---------------- */
   var SHOP_KEY = 'xinmo_shop_daily';
   var shopTab = 'all';
@@ -21500,17 +22377,18 @@ function wmInjectEntry() {
 
   /* ---------------- 买入 / 卖出 ---------------- */
   function findItem(id){
-    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
+    var list = window.shopAllItems();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
   function grant(it){
-    if (it.kind === 'consumable' || it.kind === 'permanent') {
+    if (it.kind === 'consumable' || it.kind === 'permanent' || it.kind === 'gongfa') {
       if (!gameState.equipment) gameState.equipment = { gongfa:[], permanent:[], consumable:[] };
       if (!gameState.equipment[it.kind]) gameState.equipment[it.kind] = [];
       gameState.equipment[it.kind].push({
-        id: genId(), name: it.name, type: it.kind, categoryId: '',
-        power: it.power || 0, crit: it.crit || 0, effect: it.desc,
-        affixes: JSON.parse(JSON.stringify(it.affixes || [])), image: '', createdAt: Date.now()
+        id: genId(), name: it.name, type: it.kind, categoryId: it.categoryId || '',
+        power: it.power || 0, crit: it.crit || 0, effect: it.desc || it.effect || '',
+        affixes: JSON.parse(JSON.stringify(it.affixes || [])), image: it.img || '', createdAt: Date.now()
       });
     } else if (it.kind === 'focus') {
       gameState.bonusFocus = (gameState.bonusFocus || 0) + (it.amount || 0);
@@ -21531,13 +22409,26 @@ function wmInjectEntry() {
     if (!it) return;
     refreshShopDaily();
     var bought = shopDaily.bought[id] || 0;
-    if (bought >= it.limit) { showToast('今日已售罄，明日补货', 'error'); return; }
-    if (ling() < it.price) { showToast('灵石不足，需 ' + it.price + ' 灵石（现有 ' + ling() + '）', 'error'); return; }
-    gameState.spiritStones = ling() - it.price;
+    var limit = it.limit || 1;
+    if (bought >= limit) { showToast('今日已售罄，明日补货', 'error'); return; }
+    var cur = it.cur || 'ling';
+    var curName = (cur === 'frag') ? '碎片' : ((cur === 'stone') ? '铸字石' : '灵石');
+    var own = (cur === 'frag') ? frags() : ((cur === 'stone') ? stones() : ling());
+    if (own < it.price) { showToast(curName + '不足，需 ' + it.price + '（现有 ' + own + '）', 'error'); return; }
+    if (cur === 'frag') {
+      if (typeof dailyState === 'undefined' || !dailyState) { showToast('碎片账本未就绪', 'error'); return; }
+      dailyState.fragments = Math.max(0, (dailyState.fragments || 0) - it.price);
+      if (typeof renderDailyTasks === 'function') renderDailyTasks();
+    } else if (cur === 'stone') {
+      gameState.swordStones = Math.max(0, stones() - it.price);
+    } else {
+      gameState.spiritStones = ling() - it.price;
+    }
     grant(it);
     shopDaily.bought[id] = bought + 1;
     saveShopDaily();
-    showToast('购入「' + it.name + '」 -' + it.price + ' 灵石', 'success');
+    if (typeof saveGame === 'function') saveGame();
+    showToast('购入「' + it.name + '」 -' + it.price + ' ' + curName, 'success');
     renderShop();
   };
 
@@ -21596,26 +22487,54 @@ function wmInjectEntry() {
 
   /* ---------------- 渲染 ---------------- */
   function walletHtml(){
-    return '<div class="wal"><i class="l">灵</i><b id="shopSpirit">' + fmt(ling()) + '</b><em>灵石</em></div>' +
-           '<div class="wal"><i class="m">魔</i><b>' + fmt(frags()) + '</b><em>碎片</em></div>' +
-           '<div class="wal"><i class="s">石</i><b>' + fmt(stones()) + '</b><em>铸字石</em></div>';
+    return '<div class="wal"><i class="rico rico-ling"></i><b id="shopSpirit">' + fmt(ling()) + '</b><em>灵石</em></div>' +
+           '<div class="wal"><i class="rico rico-frag"></i><b>' + fmt(frags()) + '</b><em>碎片</em></div>' +
+           '<div class="wal"><i class="rico rico-stone"></i><b>' + fmt(stones()) + '</b><em>铸字石</em></div>';
   }
 
   function cardHtml(it){
     var bought = shopDaily.bought[it.id] || 0;
-    var sold = bought >= it.limit;
-    var icon = (it.cur === 'ling') ? '<i>灵</i>' : '<i class="m">魔</i>';
-    return '<article class="shop-card r' + it.rar + (sold ? ' sold' : '') + '">' +
-      '<div class="sc-seal">' + it.seal + '</div>' +
+    var limit = it.limit || 1;
+    var sold = bought >= limit;
+    var cur = it.cur || 'ling';
+    var icon = (cur === 'frag') ? '<i class="m">魔</i>' : ((cur === 'stone') ? '<i>石</i>' : '<i>灵</i>');
+    var seal = it.img
+      ? '<div class="sc-seal sc-seal-img" style="background-image:url(\'' + it.img + '\')"></div>'
+      : '<div class="sc-seal">' + (it.seal || (it.name || '货').slice(0, 1)) + '</div>';
+    return '<article class="shop-card r' + (it.rar || 2) + (sold ? ' sold' : '') + '">' +
+      seal +
       '<div class="sc-main">' +
-        '<div class="sc-name">' + it.name + '<span class="sc-rar">' + it.rarName + '</span>' + (sold ? '<span class="sc-sold-chip">售罄</span>' : '') + '</div>' +
-        '<div class="sc-desc">' + it.desc + '</div>' +
-        '<div class="sc-effect">' + it.effect + '</div>' +
+        '<div class="sc-name">' + (it.name || '无号货') + '<span class="sc-rar">' + (it.rarName || '良品') + '</span>' + (sold ? '<span class="sc-sold-chip">售罄</span>' : '') + '</div>' +
+        '<div class="sc-desc">' + (it.desc || '') + '</div>' +
+        '<div class="sc-effect">' + (it.effect || '') + '</div>' +
       '</div>' +
       '<div class="sc-buy">' +
         '<div class="sc-price">' + icon + it.price + '</div>' +
         '<button class="sc-btn' + (sold ? ' off' : '') + '"' + (sold ? ' disabled' : ' onclick="shopBuy(\'' + it.id + '\')"') + '>' + (sold ? '售罄' : '购入') + '</button>' +
-        '<div class="sc-stock">今日 ' + bought + '/' + it.limit + '</div>' +
+        '<div class="sc-stock">今日 ' + bought + '/' + limit + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function customFragCard(it){
+    var bought = shopDaily.bought[it.id] || 0;
+    var limit = it.limit || 0;
+    var sold = limit > 0 && bought >= limit;
+    var can = !sold && frags() >= it.price;
+    var seal = it.img
+      ? '<div class="sc-seal sc-seal-img" style="background-image:url(\'' + it.img + '\')"></div>'
+      : '<div class="sc-seal">' + (it.seal || (it.name || '货').slice(0, 1)) + '</div>';
+    return '<article class="shop-card r' + (it.rar || 3) + (sold ? ' sold' : '') + '">' +
+      seal +
+      '<div class="sc-main">' +
+        '<div class="sc-name">' + (it.name || '无号货') + '<span class="sc-rar">' + (it.rarName || '上品') + '</span></div>' +
+        '<div class="sc-desc">' + (it.desc || '') + '</div>' +
+        '<div class="sc-effect">' + (it.effect || '') + '</div>' +
+      '</div>' +
+      '<div class="sc-buy">' +
+        '<div class="sc-price"><i class="m">魔</i>' + it.price + '</div>' +
+        '<button class="sc-btn' + (can ? '' : ' off') + '"' + (can ? ' onclick="shopBuy(\'' + it.id + '\')"' : ' disabled') + '>' + (sold ? '售罄' : (can ? '兑换' : '缺碎片')) + '</button>' +
+        (limit > 0 ? '<div class="sc-stock">今日 ' + bought + '/' + limit + '</div>' : '') +
       '</div>' +
     '</article>';
   }
@@ -21685,17 +22604,28 @@ function wmInjectEntry() {
       '<button class="shop-grant-btn' + (salDone ? ' done' : '') + '"' + (salDone ? ' disabled' : ' onclick="shopClaimSalary()"') + '>领掌柜俸禄 <small>' + (salDone ? '今日已领' : '+' + sal + ' 灵石') + '</small></button>' +
       '<button class="shop-grant-btn' + (warLeft <= 0 ? ' done' : '') + '"' + (warLeft <= 0 ? ' disabled' : ' onclick="shopClaimWar()"') + '>战绩结赏 <small>' + (warLeft > 0 ? '今日 ' + warLeft + ' 胜 · +' + warLeft * 4 + ' 灵石' : '暂无可结之赏') + '</small></button>' +
       '<button class="shop-grant-btn" onclick="openPanel(\'inventory\')">去背包装配 <small>买到的东西在这儿</small></button>' +
+      '<button class="shop-grant-btn" onclick="openShopEditor()">编排货架 <small>加货 · 改价 · 换图 · 分类</small></button>' +
     '</div>';
 
-    var TABS = [['all','全部'],['dan','丹药'],['fu','符箓'],['cai','材料'],['zhen','珍匣'],['frag','心魔当铺'],['sell','典当处']];
+    var ALL = window.shopAllItems();
+    var catIds = [];
+    ALL.forEach(function(i){
+      if ((i.cur || 'ling') !== 'frag' && catIds.indexOf(i.cat) < 0) catIds.push(i.cat);
+    });
+    var catName = (typeof window.shopCatName === 'function') ? window.shopCatName : function(c){ return c; };
+    var TABS = [['all','全部']].concat(catIds.map(function(c){ return [c, catName(c)]; }))
+                .concat([['frag','心魔当铺'],['sell','典当处']]);
+    var tabValid = TABS.some(function(t){ return t[0] === shopTab; });
+    if (!tabValid) shopTab = 'all';
     h += '<div class="shop-tabs">' + TABS.map(function(t){
       return '<div class="shop-tab' + (shopTab === t[0] ? ' active' : '') + '" onclick="shopTabTo(\'' + t[0] + '\')">' + t[1] + '</div>';
     }).join('') + '</div>';
 
     if (shopTab === 'frag') {
+      var fragCustom = ALL.filter(function(i){ return (i.cur || 'ling') === 'frag'; });
       h += '<div class="shop-zone-t"><b>心魔当铺</b><small>只收碎片 · 不占灵石</small></div>';
       h += '<div class="frag-note">碎片来自「每日三事」与试炼赏赐；兑换价与原先修炼台上完全一致，只是搬到了店里。</div>';
-      h += '<div class="shop-frag-grid">' + FRAG_ITEMS.map(fragCard).join('') + '</div>';
+      h += '<div class="shop-frag-grid">' + FRAG_ITEMS.map(fragCard).join('') + fragCustom.map(customFragCard).join('') + '</div>';
     } else if (shopTab === 'sell') {
       h += sellSection();
     } else {
@@ -21705,10 +22635,13 @@ function wmInjectEntry() {
         cai:  ['材料', '熔入法宝，永久加身'],
         zhen: ['珍匣', '赌一把运气']
       };
-      var cats = (shopTab === 'all') ? ['dan','fu','cai','zhen'] : [shopTab];
+      var cats = (shopTab === 'all') ? catIds : [shopTab];
       cats.forEach(function(c){
-        h += '<div class="shop-zone-t"><b>' + META[c][0] + '</b><small>' + META[c][1] + '</small></div>';
-        h += '<div class="shop-grid">' + ITEMS.filter(function(i){ return i.cat === c; }).map(cardHtml).join('') + '</div>';
+        var items = ALL.filter(function(i){ return i.cat === c; });
+        if (!items.length) return;
+        var mm = META[c] || [catName(c), ''];
+        h += '<div class="shop-zone-t"><b>' + mm[0] + '</b><small>' + mm[1] + '</small></div>';
+        h += '<div class="shop-grid">' + items.map(cardHtml).join('') + '</div>';
       });
       if (shopTab === 'all') {
         h += '<div class="frag-note" style="margin-top:12px;">心魔碎片另有当铺专区（碎片计价），点上方「心魔当铺」查看。</div>';
@@ -21873,6 +22806,386 @@ function playerCritMult(){
   return Math.round(2 * (1 + sum/100) * 100) / 100;
 }
 window.playerCritMult = playerCritMult;
+</script>
+<style id="xm-shopx-css">
+/* ===== 仙市商铺 · 自定义货架（编排弹层） ===== */
+.sc-seal.sc-seal-img{
+  background-color:#2a2419!important;background-size:132% 132%!important;
+  background-position:center 46%!important;background-repeat:no-repeat!important;
+  color:transparent!important;font-size:0!important;text-indent:-999px!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,236,196,.22)!important;
+}
+.shopx-mask{position:fixed;inset:0;z-index:132;background:rgba(10,7,4,.66);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:12px;}
+.shopx-panel{
+  width:min(680px,96vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:16px;border:1.5px solid rgba(201,161,90,.85);
+  background:
+    radial-gradient(ellipse at 50% -8%,rgba(255,255,255,.92),rgba(255,255,255,0) 55%),
+    linear-gradient(178deg,#faf3e2 0%,#f2e6c9 46%,#ecdcbb 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.5);
+  color:#3b3125;font-family:"Noto Sans SC",system-ui,sans-serif;
+}
+.shopx-head{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;border-bottom:1px solid rgba(168,124,52,.28);}
+.shopx-head h3{margin:0;font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:1px;color:#2f2418;font-weight:700}
+.shopx-head h3 span{font-family:"Noto Sans SC",sans-serif;font-size:10.5px;color:#8a7350;letter-spacing:0;margin-left:8px;font-weight:400}
+.shopx-head .sp{flex:1}
+.shopx-x{width:30px;height:30px;border-radius:50%;border:1px solid rgba(168,124,52,.6);background:rgba(255,250,238,.7);
+  color:#7a5a24;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.shopx-body{padding:10px 14px 14px;overflow:auto;-webkit-overflow-scrolling:touch}
+.shopx-list{max-height:188px;overflow:auto;padding-right:2px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.shopx-sect-t{font-family:"Noto Serif SC",serif;font-size:12.5px;color:#8d2c25;letter-spacing:1px;margin:10px 0 6px;font-weight:700}
+.shopx-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid rgba(168,124,52,.28);
+  background:rgba(255,252,244,.72);margin-bottom:6px}
+.shopx-row.off{opacity:.55;filter:grayscale(.5)}
+.shopx-row .ic{width:30px;height:30px;border-radius:50%;flex:0 0 auto;background-color:#3f6b5b;background-size:130% 130%;
+  background-position:center;background-repeat:no-repeat;border:1px solid rgba(201,161,90,.8);color:#fdf3dd;
+  font-family:"Noto Serif SC",serif;font-size:12.5px;display:grid;place-items:center;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.shopx-row .nm{flex:1;min-width:0;font-size:12.5px;color:#3b3125;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shopx-row .nm em{font-style:normal;color:#8a7350;font-size:10.5px;margin-left:6px}
+.shopx-row .pr{font-size:11.5px;color:#8d2c25;flex:0 0 auto}
+.shopx-mini{border:1px solid rgba(168,124,52,.6);background:rgba(255,250,238,.9);color:#6b5222;border-radius:8px;
+  font-size:11px;padding:4px 8px;cursor:pointer;line-height:1.4;font-family:inherit}
+.shopx-mini.danger{color:#a8382f;border-color:rgba(168,56,47,.55)}
+.shopx-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:8px}
+.shopx-form .full{grid-column:1 / -1}
+.shopx-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.shopx-fld label{font-size:10.5px;color:#8a7350;letter-spacing:.5px}
+.shopx-fld input,.shopx-fld select,.shopx-fld textarea{
+  width:100%;box-sizing:border-box;border:1px solid rgba(168,124,52,.45);border-radius:8px;
+  background:rgba(255,253,247,.94);color:#3b3125;font-size:12.5px;font-family:inherit;padding:6px 8px;outline:none}
+.shopx-fld textarea{min-height:52px;resize:vertical}
+.shopx-fld input:focus,.shopx-fld select:focus,.shopx-fld textarea:focus{border-color:#a8382f;box-shadow:0 0 0 2px rgba(168,56,47,.12)}
+.shopx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.shopx-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#2f5248;border:1px solid rgba(47,82,72,.45);
+  background:rgba(47,82,72,.09);border-radius:999px;padding:3px 8px}
+.shopx-chip b{font-weight:700}
+.shopx-chip i{font-style:normal;cursor:pointer;color:#a8382f;font-weight:700}
+.shopx-affixline{display:grid;grid-template-columns:1.1fr .8fr auto;gap:6px;align-items:end;margin-top:6px}
+.shopx-imgbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.shopx-imgbox .prev{width:56px;height:56px;border-radius:12px;border:1px dashed rgba(168,124,52,.6);
+  background:rgba(255,253,247,.9) center/contain no-repeat;display:grid;place-items:center;font-size:10px;color:#a08a63}
+.shopx-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.shopx-btn{border-radius:999px;border:1px solid rgba(168,124,52,.7);background:rgba(255,250,238,.9);color:#6b5222;
+  font-size:12.5px;padding:7px 16px;cursor:pointer;font-family:"Noto Serif SC",serif;letter-spacing:1px}
+.shopx-btn.main{background:linear-gradient(180deg,#b8443a,#8f2b24);color:#fdf3dd;border-color:#8f2b24;
+  box-shadow:0 4px 14px rgba(143,43,36,.35)}
+.shopx-note{font-size:10.5px;color:#8a7350;line-height:1.55;margin:2px 0 6px}
+@media (max-width:600px){
+  .shopx-panel{width:100%;max-height:92vh}
+  .shopx-list{max-height:150px}
+  .shopx-form{grid-template-columns:1fr}
+  .shopx-fld.full{grid-column:1}
+  .shopx-affixline{grid-template-columns:1fr 1fr auto}
+}
+</style>
+<script id="xm-shopx-js">
+/* ===== 仙市商铺 · 自定义货架（新增/编辑/下架/分类/换图/改价） ===== */
+(function(){
+  var FORM_TYPES = [
+    ['permanent','永久法宝'],['consumable','一次性法宝'],['gongfa','功法'],
+    ['focus','修为（+分钟）'],['random','随机法宝'],['stone','铸字石']
+  ];
+  var RARS = [['1','凡品'],['2','良品'],['3','上品'],['4','极品']];
+  var editingId = null;
+  var editingBase = false;
+  var formImg = '';
+  var formAffixes = [];
+
+  function gs(){ return (typeof gameState !== 'undefined') ? gameState : null; }
+  function ensure(){
+    var g = gs(); if (!g) return null;
+    if (!Array.isArray(g.shopCustom)) g.shopCustom = [];
+    if (!g.shopPatch || typeof g.shopPatch !== 'object') g.shopPatch = {};
+    if (!Array.isArray(g.shopHidden)) g.shopHidden = [];
+    if (!Array.isArray(g.shopCats)) g.shopCats = [];
+    return g;
+  }
+  var BASE_CATS = [['dan','丹药'],['fu','符箓'],['cai','材料'],['zhen','珍匣'],
+                   ['yihuo','异火'],['jian','剑'],['jianjue','剑诀'],['gongfa','功法'],
+                   ['qiwu','奇物'],['xinxiang','心相']];
+  window.shopCatList = function(){
+    var g = ensure(); var out = BASE_CATS.slice();
+    (g ? g.shopCats : []).forEach(function(c){
+      if (!out.some(function(b){ return b[0] === c.id; })) out.push([c.id, c.name]);
+    });
+    return out;
+  };
+  window.shopCatName = function(id){
+    var l = window.shopCatList();
+    for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i][1];
+    return id || '未分类';
+  };
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+  function save(){ if (typeof saveGame === 'function') saveGame(); }
+  function toast(msg, kind){ if (typeof showToast === 'function') showToast(msg, kind || 'success'); }
+
+  function host(){
+    var m = document.getElementById('shopxMask');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'shopxMask';
+    m.className = 'shopx-mask';
+    m.addEventListener('click', function(e){ if (e.target === m) closeEditor(); });
+    document.body.appendChild(m);
+    return m;
+  }
+  window.closeShopEditor = function(){
+    var m = document.getElementById('shopxMask');
+    if (m) m.parentNode.removeChild(m);
+    editingId = null; formImg = ''; formAffixes = [];
+  };
+  function currentItem(id){
+    var all = (window.shopAllItems ? window.shopAllItems() : []);
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    var g = ensure();
+    var c = (g.shopCustom || []).filter(function(x){ return x.id === id; })[0];
+    if (c) return c;
+    var b = (window.shopBuiltinItems ? window.shopBuiltinItems() : []).filter(function(x){ return x.id === id; })[0];
+    if (b) return Object.assign({}, b, (g.shopPatch[id] || {}));
+    return null;
+  }
+  window.openShopEditor = function(id){
+    var g = ensure(); if (!g) return;
+    if (id) {
+      editingId = id;
+      editingBase = !!(window.shopBuiltinItems && window.shopBuiltinItems().some(function(b){ return b.id === id; }));
+    } else {
+      editingId = null; editingBase = false; formImg = ''; formAffixes = [];
+    }
+    var edit = editingId ? currentItem(editingId) : null;
+    if (edit) { formImg = edit.img || ''; formAffixes = JSON.parse(JSON.stringify(edit.affixes || [])); }
+    renderEditor(edit);
+  };
+
+  function fld(label, inner, full){
+    return '<div class="shopx-fld' + (full ? ' full' : '') + '"><label>' + label + '</label>' + inner + '</div>';
+  }
+  function rowHtml(it, isBase, hidden){
+    var curTxt = (it.cur === 'frag') ? '碎' : ((it.cur === 'stone') ? '石' : '灵');
+    var ic = it.img
+      ? '<span class="ic" style="background-image:url(\'' + it.img + '\')"></span>'
+      : '<span class="ic">' + esc((it.seal || it.name || '货').slice(0, 1)) + '</span>';
+    return '<div class="shopx-row' + (hidden ? ' off' : '') + '">' + ic +
+      '<span class="nm">' + esc(it.name || '无号货') + '<em>' + esc(window.shopCatName(it.cat)) + ' · ' + (isBase ? '内置' : '自定义') + (hidden ? ' · 已下架' : '') + '</em></span>' +
+      '<span class="pr">' + curTxt + (it.price || 0) + '</span>' +
+      '<button class="shopx-mini" onclick="openShopEditor(\'' + it.id + '\')">改</button>' +
+      (hidden
+        ? '<button class="shopx-mini" onclick="shopxUnhide(\'' + it.id + '\')">上架</button>'
+        : '<button class="shopx-mini danger" onclick="shopxHide(\'' + it.id + '\')">下架</button>') +
+      (isBase ? '' : '<button class="shopx-mini danger" onclick="shopxDel(\'' + it.id + '\')">删</button>') +
+    '</div>';
+  }
+  function renderChips(){
+    var box = document.getElementById('sxAffixChips');
+    if (!box) return;
+    if (!formAffixes.length) { box.innerHTML = '<span class="shopx-note">暂无词条</span>'; return; }
+    box.innerHTML = formAffixes.map(function(a, i){
+      var t = (typeof AFFIX_TYPES !== 'undefined') ? AFFIX_TYPES[a.type] : null;
+      var label = t ? t.desc.replace('{v}', a.value) : (a.type + ' +' + a.value);
+      return '<span class="shopx-chip"><b>' + esc(label) + '</b><i onclick="shopxDelAffix(' + i + ')">×</i></span>';
+    }).join('');
+  }
+  function renderEditor(edit){
+    var g = ensure();
+    var m = host();
+    var e = edit || null;
+    var catOpts = window.shopCatList().map(function(c){
+      return '<option value="' + c[0] + '"' + ((e && e.cat === c[0]) ? ' selected' : '') + '>' + c[1] + '</option>';
+    }).join('');
+    var typeOpts = FORM_TYPES.map(function(t){
+      return '<option value="' + t[0] + '"' + ((e && (e.kind || 'permanent') === t[0]) ? ' selected' : '') + '>' + t[1] + '</option>';
+    }).join('');
+    var curOpts = [['ling','灵石'],['frag','碎片'],['stone','铸字石']].map(function(c){
+      return '<option value="' + c[0] + '"' + ((e && (e.cur || 'ling') === c[0]) ? ' selected' : '') + '>' + c[1] + '</option>';
+    }).join('');
+    var rarOpts = RARS.map(function(r){
+      return '<option value="' + r[0] + '"' + ((e ? String(e.rar || 2) === r[0] : r[0] === '2') ? ' selected' : '') + '>' + r[1] + '</option>';
+    }).join('');
+    var affixOpts = '';
+    if (typeof AFFIX_TYPES !== 'undefined') {
+      Object.keys(AFFIX_TYPES).forEach(function(k){ affixOpts += '<option value="' + k + '">' + AFFIX_TYPES[k].name + '</option>'; });
+    }
+
+    var builtin = (window.shopBuiltinItems ? window.shopBuiltinItems() : []);
+    var all = (window.shopAllItems ? window.shopAllItems() : []);
+    var rows = '';
+    builtin.forEach(function(b){
+      var it = all.filter(function(x){ return x.id === b.id; })[0] || Object.assign({}, b);
+      rows += rowHtml(it, true, (g.shopHidden || []).indexOf(b.id) >= 0);
+    });
+    (g.shopCustom || []).forEach(function(c){
+      rows += rowHtml(c, false, (g.shopHidden || []).indexOf(c.id) >= 0);
+    });
+
+    m.innerHTML =
+      '<div class="shopx-panel" onclick="event.stopPropagation()">' +
+        '<div class="shopx-head"><h3>编排货架<span>加货 · 改价 · 换图 · 分类，随你定</span></h3><div class="sp"></div>' +
+          '<button class="shopx-x" onclick="closeShopEditor()">✕</button></div>' +
+        '<div class="shopx-body">' +
+          '<div class="shopx-note">「下架」的商品暂不出现；内置商品也能改名、改价、换图、换分类（改动存进你的存档），随时可改回。</div>' +
+          '<div class="shopx-sect-t">现有货架</div><div class="shopx-list">' + rows + '</div>' +
+          '<div class="shopx-sect-t">' + (editingId ? '编辑商品' : '新增商品') + '</div>' +
+          '<div class="shopx-form">' +
+            fld('名称', '<input id="sxName" maxlength="14" value="' + esc(e ? e.name : '') + '" placeholder="如：青莲地心火">', true) +
+            fld('分类', '<select id="sxCat">' + catOpts + '</select>') +
+            fld('新建分类', '<input id="sxNewCat" maxlength="6" placeholder="如 异火"><button class="shopx-mini" type="button" onclick="shopxAddCat()">加分类</button>') +
+            fld('类型', '<select id="sxKind">' + typeOpts + '</select>') +
+            fld('货币 / 价格', '<div style="display:flex;gap:6px"><select id="sxCur" style="flex:0 0 46%">' + curOpts + '</select><input id="sxPrice" type="number" min="0" step="1" value="' + (e ? (e.price || 0) : 20) + '" style="flex:1" placeholder="价格"></div>') +
+            fld('每日限购', '<input id="sxLimit" type="number" min="1" step="1" value="' + (e ? (e.limit || 1) : 1) + '">') +
+            fld('稀有度', '<select id="sxRar">' + rarOpts + '</select>') +
+            fld('描述', '<input id="sxDesc" maxlength="40" value="' + esc(e ? (e.desc || '') : '') + '" placeholder="一句话说明">', true) +
+            fld('效果文案', '<input id="sxEffect" maxlength="40" value="' + esc(e ? (e.effect || '') : '') + '" placeholder="留空则按数值自动生成">', true) +
+            fld('攻击', '<input id="sxPower" type="number" step="1" value="' + (e ? (e.power || 0) : 0) + '">') +
+            fld('暴击 %', '<input id="sxCrit" type="number" step="1" value="' + (e ? (e.crit || 0) : 0) + '">') +
+            fld('修为分钟（类型选「修为」时生效）', '<input id="sxAmount" type="number" step="10" value="' + (e ? (e.amount || 400) : 400) + '">', true) +
+            '<div class="shopx-fld full"><label>词条（永久 / 一次性 / 功法会随货带进背包生效）</label>' +
+              '<div class="shopx-affixline">' +
+                '<select id="sxAffixType">' + affixOpts + '</select>' +
+                '<input id="sxAffixVal" type="number" step="1" value="10" placeholder="数值">' +
+                '<button class="shopx-mini" type="button" onclick="shopxAddAffix()">加词条</button>' +
+              '</div>' +
+              '<div class="shopx-chips" id="sxAffixChips"></div>' +
+            '</div>' +
+            '<div class="shopx-fld full"><label>商品图片（圆形印章位；不上图就用名称首字）</label>' +
+              '<div class="shopx-imgbox">' +
+                '<div class="prev" id="sxImgPrev"></div>' +
+                '<button class="shopx-mini" type="button" onclick="shopxPickImg()">上传图片</button>' +
+                '<button class="shopx-mini danger" type="button" onclick="shopxClearImg()">清除</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="shopx-acts">' +
+            (editingId ? '<button class="shopx-btn" onclick="openShopEditor()">取消编辑</button>' : '') +
+            '<button class="shopx-btn main" onclick="shopxSave()">' + (editingId ? '保存修改' : '上架新货') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    renderChips();
+    var prev = document.getElementById('sxImgPrev');
+    if (prev) {
+      if (formImg) { prev.style.backgroundImage = 'url(\'' + formImg + '\')'; prev.textContent = ''; }
+      else { prev.style.backgroundImage = 'none'; prev.textContent = '无图'; }
+    }
+  }
+
+  window.shopxAddCat = function(){
+    var inp = document.getElementById('sxNewCat');
+    if (!inp) return;
+    var v = (inp.value || '').trim();
+    if (!v) { toast('先写个分类名', 'error'); return; }
+    var g = ensure();
+    var id = 'cat_' + Date.now().toString(36);
+    g.shopCats.push({ id: id, name: v });
+    save();
+    var e = editingId ? currentItem(editingId) : null;
+    renderEditor(e);
+    var sel = document.getElementById('sxCat');
+    if (sel) sel.value = id;
+    toast('分类「' + v + '」已加入');
+  };
+  window.shopxAddAffix = function(){
+    var tEl = document.getElementById('sxAffixType'), vEl = document.getElementById('sxAffixVal');
+    if (!tEl || !vEl) return;
+    var t = tEl.value, v = parseInt(vEl.value, 10) || 0;
+    if (!t || !v) { toast('词条要选类型并填数值', 'error'); return; }
+    formAffixes.push({ type: t, value: v });
+    renderChips();
+  };
+  window.shopxDelAffix = function(i){ formAffixes.splice(i, 1); renderChips(); };
+  window.shopxPickImg = function(){
+    var input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/*';
+    input.onchange = function(ev){
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (typeof compressImage !== 'function') return;
+      compressImage(f, function(dataUrl){
+        formImg = dataUrl || '';
+        var prev = document.getElementById('sxImgPrev');
+        if (prev) { prev.style.backgroundImage = formImg ? 'url(\'' + formImg + '\')' : 'none'; prev.textContent = formImg ? '' : '无图'; }
+      });
+    };
+    input.click();
+  };
+  window.shopxClearImg = function(){
+    formImg = '';
+    var prev = document.getElementById('sxImgPrev');
+    if (prev) { prev.style.backgroundImage = 'none'; prev.textContent = '无图'; }
+  };
+  window.shopxHide = function(id){
+    var g = ensure();
+    if (g.shopHidden.indexOf(id) < 0) g.shopHidden.push(id);
+    save();
+    if (typeof renderShop === 'function') renderShop();
+    renderEditor(editingId ? currentItem(editingId) : null);
+  };
+  window.shopxUnhide = function(id){
+    var g = ensure();
+    g.shopHidden = g.shopHidden.filter(function(x){ return x !== id; });
+    save();
+    if (typeof renderShop === 'function') renderShop();
+    renderEditor(editingId ? currentItem(editingId) : null);
+  };
+  window.shopxDel = function(id){
+    var g = ensure();
+    if (!confirm('确定删除这件自建商品？删除后货架上就没有了。')) return;
+    g.shopCustom = (g.shopCustom || []).filter(function(x){ return x.id !== id; });
+    g.shopHidden = (g.shopHidden || []).filter(function(x){ return x !== id; });
+    if (editingId === id) editingId = null;
+    save();
+    if (typeof renderShop === 'function') renderShop();
+    renderEditor(null);
+  };
+  window.shopxSave = function(){
+    var g = ensure();
+    var v = function(id){ var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
+    var n = function(id, d){ var el = document.getElementById(id); var x = el ? parseInt(el.value, 10) : NaN; return isNaN(x) ? d : x; };
+    var name = v('sxName');
+    if (!name) { toast('商品得有个名号', 'error'); return; }
+    var rarSel = document.getElementById('sxRar');
+    var rarVal = rarSel ? rarSel.value : '2';
+    var rarName = (RARS.filter(function(r){ return r[0] === rarVal; })[0] || ['', '良品'])[1];
+    var payload = {
+      name: name,
+      cat: (document.getElementById('sxCat') || {}).value || 'qiwu',
+      kind: (document.getElementById('sxKind') || {}).value || 'permanent',
+      cur: (document.getElementById('sxCur') || {}).value || 'ling',
+      price: Math.max(0, n('sxPrice', 0)),
+      limit: Math.max(1, n('sxLimit', 1)),
+      rar: parseInt(rarVal, 10) || 2,
+      rarName: rarName,
+      desc: v('sxDesc'),
+      effect: v('sxEffect'),
+      power: n('sxPower', 0), crit: n('sxCrit', 0),
+      amount: Math.max(0, n('sxAmount', 0)),
+      affixes: JSON.parse(JSON.stringify(formAffixes)),
+      img: formImg || ''
+    };
+    if (editingId) {
+      if (editingBase) {
+        g.shopPatch[editingId] = Object.assign({}, g.shopPatch[editingId] || {}, payload);
+      } else {
+        var idx = -1;
+        for (var i = 0; i < g.shopCustom.length; i++) if (g.shopCustom[i].id === editingId) idx = i;
+        if (idx >= 0) g.shopCustom[idx] = Object.assign({ id: editingId }, payload);
+      }
+      toast('「' + name + '」已更新');
+    } else {
+      payload.id = 'c_' + Date.now().toString(36);
+      g.shopCustom.push(payload);
+      toast('「' + name + '」已上架');
+    }
+    save();
+    editingId = null; formAffixes = []; formImg = '';
+    if (typeof renderShop === 'function') renderShop();
+    renderEditor(null);
+  };
+})();
 </script>
 </body>
 </html>
