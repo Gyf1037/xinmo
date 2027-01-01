@@ -22593,8 +22593,9 @@ function wmInjectEntry() {
     h += '<div class="shop-hero">' +
       '<div class="shop-crest" style="background-image:url(\'' + SHOP_ICON + '\')"></div>' +
       '<div class="shop-hero-meta"><h2>仙市商铺<span>掌柜姓周</span></h2>' +
-        '<p>灵石为币 · 丹药符箓 · 每日限购三件，售罄次日补货</p></div>' +
+        '<p>灵石为币 · 丹药符箓 · 每日限购三件，售罄次日补货 · <b style="color:#A8382F">货架可自定义</b></p></div>' +
       '<div class="shop-wallet">' + walletHtml() + '</div>' +
+      '<button class="shop-hero-edit" onclick="openShopEditor()" title="加货 / 改价 / 换图 / 分类">编排货架</button>' +
     '</div>';
 
     var sal = salaryAmount(),
@@ -22808,6 +22809,25 @@ function playerCritMult(){
 window.playerCritMult = playerCritMult;
 </script>
 <style id="xm-shopx-css">
+/* 店招内的“编排货架”主入口（朱砂实心，页内最显眼） */
+.shop-hero .shop-hero-edit{
+  flex:0 0 auto; margin-left:auto; padding:0 18px; height:40px;
+  border:1px solid rgba(120,26,20,.85); border-radius:999px; cursor:pointer;
+  background:linear-gradient(178deg,#B5402F,#8E2419); color:#FFF4DE;
+  font:600 15px/40px "Noto Sans SC","PingFang SC",sans-serif; letter-spacing:.08em;
+  box-shadow:0 3px 9px rgba(120,30,24,.28),inset 0 1px 0 rgba(255,220,190,.4);
+  text-shadow:0 1px 2px rgba(0,0,0,.25); white-space:nowrap;
+}
+.shop-hero .shop-hero-edit:hover{ background:linear-gradient(178deg,#C44B38,#9A2A1D); }
+.shop-hero .shop-hero-edit:active{ transform:translateY(1px); }
+@media (max-width:600px){
+  .shop-hero .shop-hero-edit{ margin-left:0; width:100%; height:44px; line-height:44px; font-size:15px; }
+  .shop-hero .shop-wallet{ order:3; }
+}
+@media (max-height:520px){
+  .shop-hero .shop-hero-edit{ height:34px; line-height:34px; font-size:14px; padding:0 14px; }
+}
+
 /* ===== 仙市商铺 · 自定义货架（编排弹层） ===== */
 .sc-seal.sc-seal-img{
   background-color:#2a2419!important;background-size:132% 132%!important;
