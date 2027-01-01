@@ -1574,6 +1574,24 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 .bt-mon-glyph{font-size:78px;right:52px;bottom:14px}
 .bt-foe-bars{position:relative;z-index:3}
 #monsterCombatant{justify-content:flex-end}
+/* —— 敌人血条最终归位：压过名牌/头像，自成一块不透明底，数字不许被盖 —— */
+#view-battle .bt-side.foe{max-width:calc(100% - 96px);min-width:0}
+#view-battle .bt-side.foe .bt-plate{flex:1 1 auto;min-width:0;max-width:320px;overflow:hidden}
+#view-battle #monsterRealm{display:-webkit-box;max-width:100%;white-space:normal;line-height:1.35;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+#view-battle .bt-side.foe .bt-plate b{display:-webkit-box;max-width:100%;white-space:normal;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#view-battle #monsterCombatant .bt-foe-bars{
+  position:relative;z-index:9;flex:0 0 auto;align-self:flex-end;width:204px;min-width:204px;box-sizing:border-box;margin-top:4px;
+  background:linear-gradient(180deg,rgba(8,14,20,.86),rgba(8,14,20,.92));
+  border:1px solid rgba(192,85,63,.55);border-radius:10px;
+  padding:3px 7px 4px;box-shadow:0 3px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+}
+#view-battle #monsterCombatant .bt-foe-bars .hp-bar-container{width:100%;height:13px}
+#view-battle #monsterCombatant .bt-foe-bars .hp-text{font-size:10px;letter-spacing:.5px}
+#view-battle .bt-hud{position:relative;z-index:7;flex-wrap:wrap;row-gap:4px}
+@media (max-width:520px){
+  #view-battle #monsterRealm{font-size:10px;line-height:1.3;-webkit-line-clamp:3;letter-spacing:0}
+  #view-battle .bt-side.foe .bt-plate b{font-size:14px}
+}
 @media (max-height:400px){
   #view-battle .combatant-char.bt-card{width:66px!important;height:88px!important}
   #view-battle .combatant-char.bt-foe-wrap{width:190px!important;height:110px!important}
@@ -2172,7 +2190,7 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   text-shadow:0 1px 3px rgba(30,10,40,.75) !important;
 }
 #enlightenBtn{background-color:#7d5b9e !important}
-#letGoBtn{background-color:#b06a1c !important}
+#letGoBtn{background-color:#b06a1c !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;letter-spacing:0 !important;font-size:11.5px !important;padding:5px 8px !important;min-width:0 !important}
 #bloodCharBtn{background-color:#7a1c1c !important}
 
 /* ---------- 3. 不可用态：灰青低饱和，花枝一并褪色 ---------- */
@@ -4362,7 +4380,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
             </div>
           </div>
           <div style="display:flex;gap:8px;margin-top:9px;align-items:center;justify-content:space-between;">
-            <button class="btn btn-sm" id="letGoBtn" onclick="letGo()" style="background:linear-gradient(180deg,#d18a34,#a05a16);border-color:#8d5b2c;color:#fff6e6;font-weight:700;flex:1;">放下</button>
+            <button class="btn btn-sm" id="letGoBtn" onclick="letGo()" style="background:linear-gradient(180deg,#d18a34,#a05a16);border-color:#8d5b2c;color:#fff6e6;font-weight:700;flex:1;">放过自己</button>
             <button class="btn btn-sm" id="bloodCharBtn" onclick="bloodChar()" style="background:linear-gradient(180deg,#8b2020,#4a0f0f);border-color:#8d5b2c;color:#ffe4dd;font-weight:700;flex:1;">血字</button>
           </div>
           <div id="letGoStatus" style="font-size:10.5px;color:#857255;margin-top:5px;"></div>
@@ -5198,6 +5216,8 @@ function reqFocusFor(monster, opts) {
       return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 1.25);
     case 'world':
       return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 0.8);
+    case 'boss':
+      return TIER_REQ[10] || 360;
     case 'bookBoss':
       return Math.max(60, opts.readReq || 60);
     default:
@@ -5215,15 +5235,15 @@ function calcMonsterStats(monster, opts) {
   var tier = monster.tier || 3;
   var R = reqFocusFor(monster, opts);
   var p = resolvePlayerCombat(R);
-  var rounds = TIER_ROUNDS[tier] || TIER_ROUNDS[3];
+  var rounds = opts.rounds || TIER_ROUNDS[tier] || TIER_ROUNDS[3];
   var key = monster.id || monster.name;
   var dHp = 0.92 + 0.20 * dailySeed('hp', key);
   var dAtk = 0.92 + 0.16 * dailySeed('atk', key);
   var zhoumu = 1 + ((gameState.season?.zhoumu || 1) - 1) * 0.15;
   var diffMult = (opts.diffMult != null) ? opts.diffMult : difficultyMult;
-  var maxHp = Math.floor(p.atk * (1 + Math.min(p.crit, 100) / 200) * rounds * dHp * zhoumu * diffMult);
+  var maxHp = Math.floor(p.atk * (1 + Math.min(p.crit, 100) / 200) * rounds * dHp * zhoumu * diffMult * (opts.hpMult || 1));
   var atkF = opts.atkF || 1;
-  var attack = Math.max(8, Math.floor(p.maxHp * (0.85 / rounds) * dAtk * zhoumu * Math.sqrt(diffMult) * atkF));
+  var attack = Math.max(8, Math.floor(p.maxHp * (0.85 / rounds) * dAtk * zhoumu * Math.sqrt(diffMult) * atkF * (opts.atkMult || 1)));
   var tierCfg = getTierConfig(tier);
   return { maxHp: maxHp, attack: attack, tierName: tierCfg ? tierCfg.name : '', targetRounds: rounds };
 }
@@ -6821,12 +6841,12 @@ function updateLetGoUI() {
     var remain = Math.ceil((600 - elapsed) / 60);
     btn.disabled = true;
     btn.style.opacity = '0.5';
-    btn.textContent = '🧘 冷却中 ' + remain + 'min';
+    btn.textContent = '冷却 ' + remain + ' 分';
     status.innerHTML = '已放下 <b style="color:var(--gold-light);">' + count + '</b>/5 次（灵魂宝石进度）';
   } else {
     btn.disabled = false;
     btn.style.opacity = '1';
-    btn.textContent = '🧘 觉察内耗？点此放下';
+    btn.textContent = '放过自己';
     status.innerHTML = '已放下 <b style="color:var(--gold-light);">' + count + '</b>/5 次（灵魂宝石进度）';
   }
 }
@@ -7282,6 +7302,19 @@ function resetTimer() {
   // 重置时记录本次专注时长（两种模式都记录）
   if (totalSec > 0) {
     var mins = Math.max(1, Math.round(totalSec / 60));
+    /* 中途中断判定：倒计时未达目标八成；正计时不足 25 分钟 */
+    var abandoned = false;
+    if (timerState.mode === 'countdown' && timerState.targetSeconds > 0) {
+      if (totalSec < timerState.targetSeconds * 0.8) abandoned = true;
+    } else {
+      if (mins < 25) abandoned = true;
+    }
+    if (abandoned) {
+      var todayA = getTodayStr();
+      var curA = (gameState.focusAbandon && gameState.focusAbandon.date === todayA) ? (gameState.focusAbandon.n || 0) : 0;
+      gameState.focusAbandon = { date: todayA, n: curA + 1 };
+      if (typeof saveGame === 'function') saveGame();
+    }
     recordFocusSession(mins);
     showToast('已记录专注 ' + mins + ' 分钟（今日共' + getTodayFocus() + '分钟）', 'success');
   }
@@ -8832,7 +8865,8 @@ function startBattle(monsterInput, opts) {
   var statsMode = opts.mode || opts.context || 'normal';
   var dynStats = calcMonsterStats(monster, {
     mode: statsMode, layer: opts.layer, reqFocus: opts.reqFocus, readReq: opts.readReq,
-    diffMult: opts.diffMult, atkF: opts.atkF
+    diffMult: opts.diffMult, atkF: opts.atkF, rounds: opts.rounds,
+    hpMult: opts.hpMult, atkMult: opts.atkMult
   });
   monster.maxHp = dynStats.maxHp;
   monster.attack = dynStats.attack;
@@ -8873,6 +8907,24 @@ function startBattle(monsterInput, opts) {
   initBattleUI();
 }
 
+/* 敌人血条让位：名牌/头像多行变高时，把战场内容整体下移，避免血条被压住 */
+function layoutFoeBars() {
+  try {
+    var plate = document.querySelector('#view-battle .bt-side.foe .bt-plate');
+    var ava = document.querySelector('#view-battle .bt-ava.foe');
+    var bars = document.querySelector('#view-battle #monsterCombatant .bt-foe-bars');
+    var field = document.querySelector('#view-battle .bt-field');
+    if (!field || !bars) return;
+    if (plate || ava) {
+      field.style.paddingTop = '';
+      var bottom = Math.max(plate ? plate.getBoundingClientRect().bottom : 0, ava ? ava.getBoundingClientRect().bottom : 0);
+      var top = bars.getBoundingClientRect().top;
+      var need = Math.ceil(bottom + 8 - top);
+      if (need > 0) field.style.paddingTop = need + 'px';
+    }
+  } catch (e) {}
+}
+window.addEventListener('resize', function () { setTimeout(layoutFoeBars, 60); });
 function initBattleUI() {
   battleRunning = true;
   document.getElementById('battleOverlay').style.display = 'none';
@@ -8912,6 +8964,8 @@ function initBattleUI() {
   battleState.round = 1;
   battleState.awaitingAction = false;
   setActionsEnabled(true);
+  layoutFoeBars();
+  requestAnimationFrame(layoutFoeBars);
 }
 function updateHpBars() {
   const p = battleState.player, m = battleState.monster;
@@ -8919,6 +8973,7 @@ function updateHpBars() {
   document.getElementById('playerHpText').textContent = `${Math.max(0, Math.ceil(p.hp))}/${p.maxHp}`;
   document.getElementById('monsterHpBar').style.width = Math.max(0, m.hp / m.maxHp * 100) + '%';
   document.getElementById('monsterHpText').textContent = `${Math.max(0, Math.ceil(m.hp))}/${m.maxHp}`;
+  if (typeof layoutFoeBars === 'function') layoutFoeBars();
 }
 function addLog(type, text) {
   battleState.log.push({ type, text });
@@ -15284,6 +15339,650 @@ function deleteCurrentGroup() {
 })();
 </script>
 <!-- ===== WM-MAP-MODULE-START ===== -->
+<script>
+window.WORLD_EVENTS_CONTENT = {
+
+tianxuan: {
+  events: [
+    { id:'tx1', tier:1, weight:3, type:'plain', title:'石阶扫尘',
+      text:'你顺着云海拾级而上，青石阶上落满松针与霜壳。道旁持帚的洒扫弟子抬眼看你，并不出声，只把竹帚往石阶尽头挪了挪。你弯腰替他扫净半段，扫帚归处，露出台阶底下刻着的半截道纹。',
+      frag:4, pct:1 },
+    { id:'tx2', tier:2, weight:3, type:'choice', title:'山门外听经',
+      text:'山门外的白玉坪上，长老静坐讲玄经，道童捧着经卷往来。日头偏西时，坪边一道小门虚掩着，门内风声隐隐，像是后山小径。你站在坪中，耳里听着经句，脚下却有些迟疑。',
+      options:[
+        { label:'留在坪上听经 · 稳得道韵', kind:'safe', frag:5, pct:1 },
+        { label:'溜进小门探后山 · 得碎片 恐走岔道', kind:'gamble', frag:15, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'后山小径绕回原处，道韵散了大半' } } ] },
+    { id:'tx3', tier:2, weight:3, type:'plain', title:'仙鹤拦路',
+      text:'一只丹顶仙鹤立在岔路口，翎羽如雪，长喙朝你一勾。它不扑不啄，只把翅膀半张，挡住通往玄天峰的那条窄道。你从袖中摸出半块干粮递过去，仙鹤偏头嗅了嗅，终于侧身让开半步，翅尖扫落一根白羽。',
+      frag:5, pct:1 },
+    { id:'tx4', tier:3, weight:4, type:'choice', title:'与鹤较技',
+      text:'坪上那只仙鹤忽然振翅低旋，唳声清亮，引着几名传法弟子围拢过来。它落在石坪中央，朝你屈了屈颈，分明是邀你上前交手。旁边弟子低声道，胜者可得长老留意，败者自回山下。',
+      options:[
+        { label:'拱手退让 · 保全颜面', kind:'safe', frag:6, pct:1 },
+        { label:'上前斗鹤 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'tx5', tier:3, weight:4, type:'plain', title:'雷兽余威',
+      text:'紫霄洞天方向滚过一声闷雷，林梢齐齐一低。先前盘踞在洞口的紫霄雷兽已经退去，只余石面焦黑一片，空气里还留着臭氧般的辛辣气。你沿焦痕往前寻了半里，在树根下捡到一枚被雷火劈裂的玉片。',
+      frag:6, pct:1 },
+    { id:'tx6', tier:4, weight:5, type:'choice', title:'老祖残魂问心',
+      text:'峰顶云雾忽然凝聚成一张苍老面孔，俯视着你。它不问你修为深浅，只问你登峰所求为何。话音落下时，你背心发凉，识海里像是有一只手要翻你的根底。答得合它心意，云开路显；答得心虚，便要被云雾送下山去。',
+      options:[
+        { label:'如实答问道骨本心 · 稳妥过关', kind:'safe', frag:7, pct:1 },
+        { label:'虚饰一番讨它欢心 · 碎片多 恐被看破', kind:'gamble', frag:20, pct:1, risk:0.35,
+          bad:{ pct:-1, frag:-8, note:'残魂识破虚词，一道云气把你卷下山阶' } } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'石阶求道骨',
+        text:'你循着云海攀上天玄山，天玄宗的山门立在千级石阶尽头。守门弟子横剑一拦，说此地只收有道骨根器之人，外人不得登阶。你立在风里，抬头望见门楣上玄光流转，进退两难。',
+        choice:[
+          { label:'递上名帖求见 · 等待引见', kind:'safe', note:'门下收帖通报，路走得稳妥' },
+          { label:'不等通传强登石阶 · 直接闯门', kind:'gamble', note:'山门守卫即刻出手' } ] },
+      { at:50, title:'扫阶第一考',
+        text:'长老赐下第一道考核：把这千级石阶从底扫到顶，一片落叶也不得留。竹帚沉手，石阶上霜壳厚重，日头移过半山，你只扫了三成。旁侧道童持帚立着，眼神往你这边瞟，像在等你用旁门法子。',
+        choice:[
+          { label:'一帚一帚扫净 · 稳过考核', kind:'safe', note:'扫到阶顶，长老颔首' },
+          { label:'借术法扫阶 · 取巧快过 恐被识破', kind:'gamble', note:'术法若被长老看穿，反受训斥' } ] },
+      { at:75, title:'听讲与斗鹤',
+        text:'第二考是听讲玄经，第三考是与坪中仙鹤较技。经义绵长，仙鹤却步步紧逼，两事都摆在眼前。你听经时记下了几句口诀，斗鹤时却连它翅风都避得勉强。长老坐在高台上，看着你如何取舍。',
+        choice:[
+          { label:'沉心听完玄经 · 取道韵为上', kind:'safe', note:'经句入心，根器被记下一笔' },
+          { label:'下场与仙鹤较技 · 争锋出头', kind:'gamble', note:'胜则扬名，败则退回山门' } ] },
+      { at:100, title:'老祖试心性',
+        text:'云雾散尽，老祖残魂悬在殿心，亲自试你心性。它伸来一缕仙气，引你入洗骨池洗去凡骨，只须去掉一件法宝换通行；不愿受洗，也可硬闯山门，自闯一条路。残魂目光沉沉，等你开口，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'天玄老祖残魂', tier:5, skill:'confuse' },
+        choice:[
+          { label:'受洗骨 · 去一件法宝换通行', kind:'safe', note:'法宝离场，道骨改换，安稳入宗' },
+          { label:'不受洗骨 · 硬闯山门', kind:'gamble', note:'残魂出手相试，胜负由你本心' } ] }
+    ],
+    side: [
+      { id:'tx_s1', title:'守炉童子托雷',
+        text:'紫霄洞天的守炉童子守不住炉口，一道走雷顺着炉沿乱窜，劈得殿瓦乱响。他急得满脸通红，托你出手把走雷收回炉心。你按他所指按住雷符，指尖麻得发颤，终于把那道乱窜的雷压回丹炉之中，童子塞给你一包道韵碎屑道谢。',
+        reward:{ frag:10, stone:0 } },
+      { id:'tx_s2', title:'道骨碎玉',
+        text:'山道背风处躺着半枚碎玉，玉色温润，凑近能听见里面极轻的叩响。你想起山门外弟子说过，道骨碎玉落在凡人手，须寻回主峰安养。你把碎玉收进袖中，沿石阶送回观前玉匣，管匣弟子点头记下你的名字。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+lingshou: {
+  events: [
+    { id:'ls1', tier:1, weight:3, type:'plain', title:'林间角鹿',
+      text:'古木蔽日，林间薄雾贴着地皮游走。一只生枝角的白鹿从树后探出头，耳尖微动，衔着一茎灵草。它不怕人，只在你脚边蹲下来，把灵草往前推了推，又抬眼望你，像是在等你把草收下。',
+      frag:4, pct:1 },
+    { id:'ls2', tier:2, weight:3, type:'choice', title:'瀑下灵蟒',
+      text:'白练似的瀑布砸进深潭，潭边盘着一条灵蟒，鳞片映水光，信子一吐一收。它守着潭口，脖颈微微弓起，潭水被它带起一圈细漩。你若绕路，潭边青石上还留着别人遗下的东西；若上前，便要与它正面相对。',
+      options:[
+        { label:'绕潭而行 · 不惊灵蟒', kind:'safe', frag:5, pct:1 },
+        { label:'上前试探 · 得鳞片 恐被咬伤', kind:'gamble', frag:16, pct:1, risk:0.32,
+          bad:{ pct:-1, frag:-6, note:'蟒尾扫来，你跌进潭边泥里，灵草散落' } } ] },
+    { id:'ls3', tier:2, weight:3, type:'plain', title:'图腾残片',
+      text:'林心兽骨图腾少了半幅，骨缝里塞着一片脱落的骨甲。周围蹄印杂乱，有凶兽往来踩过，也有异兽绕行。你蹲下身把骨甲捡起，骨片上刻着山形纹路，触手温热，像是刚刚从图腾上脱下来不久。',
+      frag:5, pct:1 },
+    { id:'ls4', tier:3, weight:4, type:'choice', title:'图腾守卫对峙',
+      text:'两尊兽骨图腾守卫从树影里走出，骨节咯吱作响，把去路一截一截封住。它们不先发难，只竖着头骨朝你低吼，喉音震得落叶打旋。你能看见它们肋下骨缝已经松动，再硬撑片刻便要散架。',
+      options:[
+        { label:'缓步退让 · 不与对峙', kind:'safe', frag:6, pct:1 },
+        { label:'逼上前去 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'ls5', tier:3, weight:4, type:'plain', title:'群兽低语',
+      text:'夜色压下来，林中各色眼亮次第亮起。群兽伏在树后低声呜咽，像是在商量什么。你屏住呼吸贴着树干听了片刻，听出它们在说图腾遗失之事，山主已经动怒，满山兽类都在等骨甲归位。',
+      frag:6, pct:1 },
+    { id:'ls6', tier:4, weight:5, type:'choice', title:'盗骨线索',
+      text:'妖兽森林边缘留着一串半截蹄印，径直通往密林深处。蹄印边沾着图腾骨粉，旁边散落几根兽毛。寻下去，或许能找到盗骨者；可密林里本就凶兽成群，这条线索背后藏着什么，谁也说不准。',
+      options:[
+        { label:'记下蹄印先归报 · 稳妥行事', kind:'safe', frag:7, pct:1 },
+        { label:'循蹄印直入密林 · 线索多 恐遭埋伏', kind:'gamble', frag:20, pct:1, risk:0.38,
+          bad:{ pct:-1, frag:-8, note:'密林中伏兽窜出，你被赶离蹄印' } } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'兽骨图腾失窃',
+        text:'你踏入灵兽域，林心的兽骨图腾被人撬开一角，骨甲散了一地。守山异兽围着图腾打转，鬃毛倒竖，见人便龇牙。山风穿过骨孔，吹出呜呜的低响，整座万兽山都透着不安。',
+        choice:[
+          { label:'先安抚群兽 · 稳住山林', kind:'safe', note:'群兽暂歇，听你回话' },
+          { label:'直接追踪盗骨踪迹 · 抢先入林', kind:'gamble', note:'踪迹未明，容易扑空' } ] },
+      { at:50, title:'追查盗骨者',
+        text:'你顺着骨粉与蹄印一路追查，穿过灵兽谷，逼近妖兽森林。林间朽木歪斜，枝桠间挂着残破兽皮。蹄印到一片乱石滩上忽然杂乱起来，分不清是兽走还是人踏，盗骨者的去向成了一团迷雾。',
+        choice:[
+          { label:'沿乱石慢慢辨迹 · 稳妥追循', kind:'safe', note:'辨出主蹄方向，往深处去' },
+          { label:'乱踪中抢路直追 · 追得快 恐入错路', kind:'gamble', note:'追错方向会被林中凶兽缠住' } ] },
+      { at:75, title:'山主被反控',
+        text:'森林深处雾气浓重，万兽山主盘踞在古木之下，周身缠着断裂的图腾骨带。它眼神涣散，喉间低吼一声比一声闷，分明是被残碎图腾反控了神智。四周群兽跪伏，不敢近前，骨带每收一分，山主气息便乱一分。',
+        choice:[
+          { label:'先解骨带困束 · 缓手相救', kind:'safe', note:'骨带松一寸，山主清明一分' },
+          { label:'趁乱取图腾残片 · 得利为先', kind:'gamble', note:'残片离手，山主狂意更盛' } ] },
+      { at:100, title:'万兽山主',
+        text:'骨带散尽，万兽山主缓缓立起，胸前兽骨图腾整幅压在它身上。它既是被反控的山主，也是守着图腾的最后一关。你手里攥着寻回的骨甲，群兽目光一齐落在你身上，等你决定图腾归谁，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'万兽山主', tier:5, skill:'heavy' },
+        choice:[
+          { label:'归还图腾 · 声望加 神兽好感', kind:'safe', note:'图腾归位，群兽俯首，山主记你人情' },
+          { label:'据为己有 · 得法宝 山主狂化', kind:'gamble', note:'法宝入手，山主神智彻底失控' } ] }
+    ],
+    side: [
+      { id:'ls_s1', title:'灵蟒护卵',
+        text:'瀑下深潭边，那条灵蟒腹下排着一串白玉卵，鳞片外翻，显然刚产过卵，脱力伏地。林中夜兽已在远处徘徊，窥伺卵窝。灵蟒抬眼看你，喉部低吼，求你护卵一夜。你守在潭边石上，驱走近处夜兽，直到天色泛白。',
+        reward:{ frag:10, stone:0 } },
+      { id:'ls_s2', title:'幼兽引路归群',
+        text:'林中一只毛茸茸的幼兽迷了路，蹲在树根下发抖，绒毛被雨水打湿成一绺一绺。它不识路，只跟着你的脚印打转。你循着蹄声找到山坳里的兽群，把幼兽送回母兽身侧，母兽低头蹭了蹭你的手背，留下一枚暖骨片。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+beihuang: {
+  events: [
+    { id:'bh1', tier:1, weight:3, type:'plain', title:'风沙磨碑',
+      text:'北荒古原上立着半截断碑，碑面刻满古拙纹路，风裹着沙一层层扑上去，把边角磨得发白。你伸手拂去沙粒，碑文在掌心下显露出几道深痕，只是笔画已经断续，再记不得完整意思。',
+      frag:4, pct:1 },
+    { id:'bh2', tier:2, weight:3, type:'choice', title:'拓片相争',
+      text:'背风处摊着一块羊皮，上面压着半块碑文拓片，墨迹未干。旁边一名行旅蹲在地上，眼睛盯着拓片不肯挪开，手已经按在刀鞘上。拓片被风掀动一角，看得人心里发痒，谁先伸手，谁就先起冲突。',
+      options:[
+        { label:'让出行旅先取 · 稳妥避让', kind:'safe', frag:5, pct:1 },
+        { label:'上前争拓片 · 得拓片 恐结怨', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'行旅拔刀相向，你只得退走，拓片落入风里' } } ] },
+    { id:'bh3', tier:2, weight:3, type:'plain', title:'沙行蝎',
+      text:'沙丘影子里，沙行蝎贴着沙面爬过，尾钩翘起，沙粒在它步足下分开细沟。它不追人，只在沙窝边转了两圈，钻回自己的洞口。你等它走远，在沙窝旁捡到半枚锈铁箭头，箭杆早已朽成土色。',
+      frag:5, pct:1 },
+    { id:'bh4', tier:3, weight:4, type:'choice', title:'尸狼围夜',
+      text:'入夜荒原变冷，荒原尸狼从沙脊后一只接一只露头，眼白泛青，把你宿夜的枯木围在当中。它们绕圈收束，喉间呜呜作响，獠牙在鬼火下泛着灰光。枯木旁只剩一条背风沙沟可以退避。',
+      options:[
+        { label:'退守沙沟 · 稳住阵脚', kind:'safe', frag:6, pct:1 },
+        { label:'挺身冲散狼群 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'bh5', tier:3, weight:4, type:'plain', title:'残塔灯火',
+      text:'荒古世家的残塔立在荒原尽头，塔窗里透出一点昏黄油灯。风沙把塔墙剥去一层，砖石缝里塞着干枯草根。你推门入内，木梯吱呀作响，塔顶守塔老人的影子投在墙上，一动不动，已经望了很多年。',
+      frag:6, pct:1 },
+    { id:'bh6', tier:4, weight:5, type:'choice', title:'断碑怨灵',
+      text:'断碑阴影里浮起一缕断碑怨灵，披散着灰发，嘴唇翕动，像是在重复碑上旧咒。它伸手来抓你腕子，所过之处寒气入骨。碑面残文被它气息牵动，簌簌往下掉沙，眼看下一刻就要整块崩裂。',
+      options:[
+        { label:'退后敛息 · 避开怨灵', kind:'safe', frag:7, pct:1 },
+        { label:'上前镇住怨灵 · 直接开战', kind:'gamble', frag:20, pct:1, fight:true } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'一纪封印',
+        text:'断碑上刻着上一纪留下的封印纹路，字迹盘曲，沿碑身一路埋进沙土。狂风一过，新沙覆上旧刻，最浅的几笔已经被磨平。你按住碑面，感觉到石下隐隐有震动，像有什么东西在封印底下翻身。',
+        choice:[
+          { label:'先拓下残文 · 留存印记', kind:'safe', note:'拓片在手，封印底细慢慢理清' },
+          { label:'探手贴近碑缝 · 直探封印', kind:'gamble', note:'碑下气息反涌，可能被震开' } ] },
+      { at:50, title:'集三块拓片',
+        text:'碑文分散在三块断石上：一块在沙脊，一块在枯木坑，一块埋在残塔阶下。你须把三处拓片凑齐，拼出完整封印。沙脊风大，坑中石硬，阶下又有守塔人阻拦，三块拓片各有各的难处。',
+        choice:[
+          { label:'逐处稳取拓片 · 三块集齐', kind:'safe', note:'拼合封印纹路，脉络清晰' },
+          { label:'抢时间速取 · 快齐 恐损拓片', kind:'gamble', note:'匆忙之中拓文残缺，封印难补全' } ] },
+      { at:75, title:'封印松动',
+        text:'三块拓片刚拼合，断碑忽然一震，沙层下传出沉闷兽吼。封印裂纹顺着碑身爬开，石屑簌簌往下落。远处沙脊隆起一道长影，荒古巨猿隔着沙地撞向封印，每撞一下，碑上裂纹就深一分，古原上空尘雾翻卷。',
+        choice:[
+          { label:'压住裂纹 · 加固封印', kind:'safe', note:'裂纹暂缓，巨猿吼声沉下去' },
+          { label:'凑近碑缝听兽吼 · 探其底细', kind:'gamble', note:'封印一松，兽气直扑面门' } ] },
+      { at:100, title:'荒古巨猿',
+        text:'封印半开，荒古巨猿自沙下站起，灰毛结沙壳，双拳捶胸，震得断碑又崩去一角。它守在封印缺口，既是被镇之物，也是北荒最后一关。拓片在你掌心，补封还是放它出来，全在一念之间，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'荒古巨猿', tier:6, skill:'heavy' },
+        choice:[
+          { label:'补全封印 · 耗剑石封镇', kind:'safe', note:'剑石填入碑缝，封印归位，古原重宁' },
+          { label:'放它出来 · 得古法（本域凶险 +1 星）', kind:'gamble', note:'巨猿出山，古法到手，本域凶险再升一星' } ] }
+    ],
+    side: [
+      { id:'bh_s1', title:'老人寻断剑',
+        text:'残塔守塔老人颤着脚对你说，孙儿生前的断剑失在沙丘之间，剑柄上缠着旧布穗。老人下不得塔，托你去寻。你按他指的方位在沙窝里翻出断剑，剑刃缺了两截，穗子还在。你把剑送回塔上，老人抱剑坐了很久。',
+        reward:{ frag:10, stone:0 } },
+      { id:'bh_s2', title:'荒古残卷',
+        text:'沙丘背风面埋着半卷羊皮残卷，边角被沙蚀成须状，展开还能看见几行荒古法诀。卷边压着一块扁石，像是有人刻意藏下。你把残卷卷起收好，拍去沙土送回残塔藏书阁，阁中老者用镇纸把卷压平，记你一笔。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+zhongzhou: {
+  events: [
+    { id:'zz1', tier:1, weight:3, type:'plain', title:'天机推云',
+      text:'中州金顶城池层叠向上，天机阁高踞云间。阁前推演池云雾翻涌，盘面星子明灭不定。一名阁中弟子执幡掠过，幡角扫过你肩头，他回头看了你一眼，神色古怪，像是认出了什么，又没说出口。',
+      frag:4, pct:1 },
+    { id:'zz2', tier:2, weight:3, type:'choice', title:'城门盘问',
+      text:'万法城门口，执法者持戟排成两行，逐一查验入城修士的名帖。轮到你时，执法者翻帖的手顿了一下，抬眼把你上下打量一遍。队尾还有人催着往前挪，盘问停在你身上，迟迟没有放行。',
+      options:[
+        { label:'递帖答话 · 循规入城', kind:'safe', frag:5, pct:1 },
+        { label:'绕过盘问 · 抢先入城 恐被盯上', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'执法者记下面目，街角有人尾随你' } } ] },
+    { id:'zz3', tier:2, weight:3, type:'plain', title:'金甲巡街',
+      text:'塔楼金甲卫沿长街缓步巡过，甲叶相撞清脆作响，手中长戈平端。沿街修士纷纷贴墙避让，谁也不敢挡在戈尖前头。你随人群退到铺面檐下，看着金甲卫走远，才从袖中取出方才掖好的半枚城纹铜牌。',
+      frag:5, pct:1 },
+    { id:'zz4', tier:3, weight:4, type:'choice', title:'黑市传闻',
+      text:'万法城后巷黑市灯笼昏黄，摊主压低声音兜售来路不明的物件。有人凑到你耳边说，天机阁推演盘昨夜异动，盘上落了一枚无名星，应在入城之人身上。话刚说完，四周棚布一静，几双眼睛转过来。',
+      options:[
+        { label:'不听传闻 · 抽身离开', kind:'safe', frag:6, pct:1 },
+        { label:'追问黑市 · 多探消息', kind:'gamble', frag:18, pct:1, risk:0.35,
+          bad:{ pct:-1, frag:-7, note:'消息未探全，你的脸被黑市人记住' } } ] },
+    { id:'zz5', tier:3, weight:4, type:'plain', title:'推演盘微光',
+      text:'天机阁下层廊柱之间，推演盘半隐在帷幔里，盘面浮起一层微光，纹路正朝着你所站方向缓缓偏转。值守弟子背对着你打盹，扇炉里炭火忽明忽暗。你凑近看了一眼，盘上那枚无名星又亮了一分。',
+      frag:6, pct:1 },
+    { id:'zz6', tier:4, weight:5, type:'choice', title:'傀儡拦路',
+      text:'廊下两尊天机傀儡忽然转身，关节齿轮咬合作响，掌心机括张开。它们不喊不喝，只把你前后退路一并封死。推演池里雾气上涌，池中星子一颗接一颗沉下去，像是阁中已经下了拘人之令。',
+      options:[
+        { label:'贴墙绕行 · 不触傀儡', kind:'safe', frag:7, pct:1 },
+        { label:'冲破傀儡 · 直接开战', kind:'gamble', frag:20, pct:1, fight:true } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'你是变数',
+        text:'天机阁推演盘一夜偏转，盘上显出新星，阁中卦辞推演下来，竟应在你身上。执事弟子捧着卦帖走遍长街，把你的形貌画进通缉图里。你站在人群边缘，听见满城都在说那个变数，后背渐渐发凉。',
+        choice:[
+          { label:'收敛行迹 · 暂避风头', kind:'safe', note:'扮作寻常行旅，街巷间慢慢走' },
+          { label:'直奔阁前辩理 · 正面相争', kind:'gamble', note:'登门即被拦下，不容分说' } ] },
+      { at:50, title:'第一场追捕',
+        text:'城中执法者结成小队沿街搜捕，长戈扫过铺面檐角，金甲卫封锁通往塔楼的各条长阶。你在巷弄间穿行，身后脚步声时远时近，坊门一扇接一扇关上。通缉图贴在街口墙面上，画像旁的卦辞已经被人抄走了几遍。',
+        choice:[
+          { label:'钻巷脱身 · 稳妥避开', kind:'safe', note:'甩掉尾随，寻到僻静处暂歇' },
+          { label:'夺路穿街 · 抢先突围', kind:'gamble', note:'街面守卫密布，突围容易被围' } ] },
+      { at:75, title:'三捕之后',
+        text:'三场追捕过后，街巷守卫渐疏，可你刚松一口气，塔楼深处钟声连响。天机傀儡自阁中鱼贯而出，沿路排成两行，直把你引向最高那座金顶。推演池的雾漫过石阶，池中星子排成一线，指向阁主端坐的高台。',
+        choice:[
+          { label:'随傀儡上塔 · 从容受问', kind:'safe', note:'步步向上，阁中规矩由它先讲' },
+          { label:'半路绕去侧廊 · 另寻出路', kind:'gamble', note:'侧廊机关重重，走错便是死路' } ] },
+      { at:100, title:'天机阁主',
+        text:'高台上，天机阁主袖手而立，身后推演盘悬在半空，盘面纹路尽数朝你聚拢。阁主说你是推演出的变数，录入天机可安，毁盘则本域大乱。盘边碎星浮动，等你落笔或抬手，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'天机阁主', tier:6, skill:'confuse' },
+        choice:[
+          { label:'接受录入天机 · 奖励减半（本域安稳）', kind:'safe', note:'名姓入册，棋局落定，本域凶兽不再寻你' },
+          { label:'毁推演盘 · 得大量碎片（本域凶兽 +1 档，本域凶险 +1 星）', kind:'gamble', note:'盘面碎裂，卦象失控，本域凶兽升档，碎片落满衣袖' } ] }
+    ],
+    side: [
+      { id:'zz_s1', title:'黑市代拍赝品',
+        text:'后巷黑市棚下，一名商贩托你代为拍下一件物件，低声说那只是赝品，原物早被人换走。竞买人围坐成圈，出价声此起彼伏，你按所托举牌抬价，把赝品拍到手交回，商贩塞给你一包碎玉碎屑，叮嘱勿要声张。',
+        reward:{ frag:10, stone:0 } },
+      { id:'zz_s2', title:'寻回玉佩',
+        text:'城中一名失主蹲在阶前哭寻，说祖传玉佩在长街挤散时丢了，玉佩绳上系着半枚铜钱。你沿路问了两三家铺面，在茶铺伙计手里寻回玉佩。失主千恩万谢，把一枚城纹铜牌相赠，说可通行塔楼下层。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+shenjian: {
+  events: [
+    { id:'sj1', tier:1, weight:3, type:'plain', title:'残剑夜鸣',
+      text:'断崖之上插满无名残剑，入夜风过，剑刃齐齐发出低鸣，像有许多人在压低声音说话。你沿石坡走过，身侧残剑鸣声忽高忽低，最矮的一柄剑身微微震颤，剑穗上的旧布已经被风撕成细条。',
+      frag:4, pct:1 },
+    { id:'sj2', tier:2, weight:3, type:'choice', title:'断桥拾剑',
+      text:'断崖石桥尽头，一柄断剑斜插石缝，半截剑身映着冷月，剑柄缠布发黑。桥下剑冢深不见底，风从底下往上卷，带着锈铁气。旁边石碑上刻着旧规：冢中残剑，认主方可拔，不认主者拔剑，反受剑祟。',
+      options:[
+        { label:'按碑规不动 · 绕行而过', kind:'safe', frag:5, pct:1 },
+        { label:'伸手试拔断剑 · 得剑 恐受剑祟', kind:'gamble', frag:16, pct:1, risk:0.32,
+          bad:{ pct:-1, frag:-6, note:'残剑不认主，一道剑风劈回，你退过石桥' } } ] },
+    { id:'sj3', tier:2, weight:3, type:'plain', title:'剑冢傀',
+      text:'冢边浮起一具剑冢傀，骨节由断剑拼成，眼眶里两点冷光。它拖着一柄缺口长剑沿冢垄慢走，脚下踢起锈铁屑。你伏在残剑林后看了片刻，待它转过土坡，才从藏身处出来，在垄边捡到一枚磨亮的剑锷。',
+      frag:5, pct:1 },
+    { id:'sj4', tier:3, weight:4, type:'choice', title:'游魂索名',
+      text:'残剑游魂自土堆后飘出，披一袭旧剑修袍，发间插着断剑残片。它悬在你面前，伸出虚手要你报上名号。幽魂喉间呜咽，说无名无姓的剑修，死后剑债无人替还；你若应声，便等于接了它这桩旧事。',
+      options:[
+        { label:'闭口不应 · 退开避开', kind:'safe', frag:6, pct:1 },
+        { label:'应声受名 · 得剑名 恐背旧债', kind:'gamble', frag:18, pct:1, risk:0.35,
+          bad:{ pct:-1, frag:-7, note:'旧债牵上身，你连退三步才稳住气息' } } ] },
+    { id:'sj5', tier:3, weight:4, type:'plain', title:'守剑人灯火',
+      text:'剑冢口搭着一间矮棚，棚中守剑人独坐，面前一盏油灯，百年未曾合眼。他面前案上摞着剑谱残页，页角翻得起毛。听见脚步声，守剑人眼皮动了动，把灯芯拨亮一分，目光在你身上停了一停，又落回冢中。',
+      frag:6, pct:1 },
+    { id:'sj6', tier:4, weight:5, type:'choice', title:'冢心残剑',
+      text:'冢心深处三柄残剑并排插在石台上，剑鸣压过风声，剑身上各有一道旧血槽。台后阴影里浮着残念，气息一日比一日重。拔剑者可得一锋，可冢中规矩也写明：剑债随身，往后日日都要在剑上用功，不得荒废。',
+      options:[
+        { label:'不碰冢心剑 · 转身退去', kind:'safe', frag:7, pct:1 },
+        { label:'直入冢心 · 直接开战', kind:'gamble', frag:20, pct:1, fight:true } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'夜鸣唤人',
+        text:'你在剑冢外留宿，夜半残剑齐鸣，最响的几柄朝你所卧方向倾斜，像是冢中有人在唤你入内。天光未亮，守剑人推开棚门，说冢里残剑向来不扰人，既然唤你，便是与你有旧缘。',
+        choice:[
+          { label:'随守剑人入冢 · 循序相看', kind:'safe', note:'先过外垄，再入深处，规矩先明' },
+          { label:'独自摸进冢心 · 抢先寻剑', kind:'gamble', note:'冢道不熟，容易误触剑祟' } ] },
+      { at:50, title:'三剑寻主',
+        text:'冢中三柄残剑各自显出旧主残影：一柄断于比剑，一柄沉于护道，一柄锈于半途。残影绕剑三匝，向你伸手试探剑意。三剑心性不一，有的刚猛，有的沉郁，须由你走近其中一柄，接它递来的那一缕锋意。',
+        choice:[
+          { label:'缓步近前 · 静接剑意', kind:'safe', note:'剑意相合，残剑微鸣示好' },
+          { label:'三剑前争胜 · 同时相试', kind:'gamble', note:'三股剑意相冲，受者先伤' } ] },
+      { at:75, title:'剑无极残念',
+        text:'冢道尽头，剑无极残念披发悬于石台上方，周身缠绕数十道断剑虚影。他是上一纪的剑修，败后残念不散，把自己的剑埋在冢底。虚影目光扫过你，冢中残剑齐齐低伏，石台上那柄主剑微微抬离石缝。',
+        choice:[
+          { label:'按剑而立 · 守礼相迎', kind:'safe', note:'残念点头，剑影缓收几分' },
+          { label:'先出剑相试 · 夺其先机', kind:'gamble', note:'剑影齐出，冢中剑气大乱' } ] },
+      { at:100, title:'拔剑或封剑',
+        text:'石台主剑悬在半空，剑鸣震得冢土簌簌落。残念开口，说此剑可归你，只是拔了便立剑债：剑债未偿，本域攻伐折损一成二，离域即解；不愿背债，也可封剑入冢，得大量剑石，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'剑无极残念', tier:7, skill:'enrage' },
+        choice:[
+          { label:'拔剑 · 得剑 立剑债（本域攻 -12%，离域即解）', kind:'gamble', note:'剑债未偿，本域攻伐折损一成二，离域即解' },
+          { label:'封剑 · 得大量剑石', kind:'safe', note:'残剑归冢，剑石入袖，两不相欠' } ] }
+    ],
+    side: [
+      { id:'sj_s1', title:'替守一夜剑冢',
+        text:'守剑人百年未眠，眼窝深陷，鬓边霜发结着尘土。他说今日实在撑不住，托你替他在冢口守一夜，看住外垄残剑，勿让游魂走散。你坐到油灯下，听着冢中剑鸣此起彼伏，巡了三趟垄道，天亮时老人接过灯盏，拱手道谢。',
+        reward:{ frag:10, stone:0 } },
+      { id:'sj_s2', title:'断崖剑穗',
+        text:'断崖石桥石缝间挂着一枚旧剑穗，朱红色褪成灰白，穗头缠着细铜环。你攀着桥栏把它摘下，穗子编法是早年剑修旧式，应是某位过路剑修遗落。你把穗送到万剑山庄遗物架上，执事登记入册，给你一块剑石压穗。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+xuanbing: {
+  events: [
+    { id:'xb1', tier:1, weight:3, type:'plain', title:'风雪入山',
+      text:'雪岭上风雪卷地而来，雪粒打在脸上如细砂。山道两旁冰棱垂挂，冰层里封着早年落枝。你拢紧衣袍往前蹚，脚踩过积雪，发出咯吱咯吱的声响。风停处，前面露出一截冰封石阶，台阶结着薄冰。',
+      frag:4, pct:1 },
+    { id:'xb2', tier:2, weight:3, type:'choice', title:'冰湖裂冰',
+      text:'玄冰湖面封着厚冰，冰面下暗流涌动，裂纹从湖心一路爬到岸边。湖心有处冰眼，隐约可见水底沉着物件，只是冰面裂缝交错，踩错一块便会塌落。岸旁积雪被风堆成一道矮埂，可作落脚处。',
+      options:[
+        { label:'沿埂观冰 · 不上冰面', kind:'safe', frag:5, pct:1 },
+        { label:'踏冰探冰眼 · 得湖物 恐坠冰窟', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'冰面碎裂，你跌回岸边，衣袍冻硬' } } ] },
+    { id:'xb3', tier:2, weight:3, type:'plain', title:'雪岭冰狼',
+      text:'雪岭冰狼从雪丘后绕出，白毛与雪色融成一片，只露两点蓝眼。它压低身子沿你外侧兜圈，爪下雪粉扬起，喉咙里滚出低嗥。你贴着岩壁站住，狼转了两圈，终究没扑上来，叼起雪地里一块冻肉，遁回雪丘之后。',
+      frag:5, pct:1 },
+    { id:'xb4', tier:3, weight:4, type:'choice', title:'冰晶蛟息',
+      text:'冰层裂隙中游出一条冰晶蛟，鳞甲透明，吐息在半空结成细碎冰花。它盘在冰柱之间，尾尖扫落冰棱，整面冰壁簌簌掉冰碴。蛟目盯着来人，颈后鳍膜张开，气息里带着彻骨寒意，近一步便冷一分。',
+      options:[
+        { label:'敛息退避 · 不触蛟怒', kind:'safe', frag:6, pct:1 },
+        { label:'上前缠斗 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'xb5', tier:3, weight:4, type:'plain', title:'极光开阁',
+      text:'夜空极光垂落，绿紫光带横贯雪岭，山腹玄冰宫的冰晶宫殿逐一点亮。宫门冰棱自两侧分开，门内寒气扑面。守阁弟子立于阶前，说极光一次只开一炷香，入阁者须先受一场风雪考验，撑不住的自己退回去。',
+      frag:6, pct:1 },
+    { id:'xb6', tier:4, weight:5, type:'choice', title:'侍女引路',
+      text:'玄冰侍女捧着冰灯立在岔道，裙裾结着霜花，引路前方正是阁中禁地。她嘴角带笑，眼底却没有温度，说贵客随她来，冰心就在殿心藏着。两条岔道，一条通向客院，一条通向冰殿，灯影在你脚下晃了一晃。',
+      options:[
+        { label:'随客院道走 · 暂不进殿', kind:'safe', frag:7, pct:1 },
+        { label:'随侍女入冰殿 · 直探冰心', kind:'gamble', frag:20, pct:1, risk:0.38,
+          bad:{ pct:-1, frag:-8, note:'冰殿寒气攻心，你被送出殿门，舌尖发木' } } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'风雪入阁',
+        text:'冰湖宫殿每逢极光才开一次，入阁规矩写明：先受一场风雪，风雪过关才算有资格。雪岭罡风卷着冰碴扑面而来，你立在阶下，衣袍被风掀起，耳边全是呼啸。身后雪丘上冰狼趴伏观望，谁先退一步，谁就留在岭外。',
+        choice:[
+          { label:'站稳受风雪 · 循序过关', kind:'safe', note:'风雪渐弱，石阶在脚下显出' },
+          { label:'趁风间隙抢上 · 快步入阁', kind:'gamble', note:'罡风正猛，抢路容易被吹退' } ] },
+      { at:50, title:'连踏冰阶',
+        text:'入阁之路是一长串冰阶，每踏一级，风雪便重一分，须接连过关才算数。冰面溜滑，阶旁冰柱滴水成冰，稍一缓神寒气就顺着鞋缝往上爬。阁中有人在高处看着，风雪节奏全由殿内法度催动，由不得你挑时候。',
+        choice:[
+          { label:'逐级踏稳 · 连续过关', kind:'safe', note:'一步一阶，寒气渐被身周挡住' },
+          { label:'连跳数级 · 加速登阶', kind:'gamble', note:'冰阶打滑，失足便摔下长阶' } ] },
+      { at:75, title:'冰棱成阵',
+        text:'阁中冰棱自四面浮起，结成冰阵，殿心藏着一枚冰心，光晕在阵后一明一暗。冰晶蛟绕阵游走，侍女立于阵角，冰灯映出冰墙纹路。阵眼在最高那根冰柱底下，要近冰心，须先穿过这一片往复开合的冰棱。',
+        choice:[
+          { label:'观阵眼再入 · 稳步行进', kind:'safe', note:'冰棱开合看清，穿阵而过' },
+          { label:'硬闯冰阵 · 直取冰心', kind:'gamble', note:'冰棱封合，被困阵中受寒气' } ] },
+      { at:100, title:'阁主冰皇',
+        text:'阵后冰殿，冰皇端坐冰座，霜气凝成冕旒，冰心悬在掌中。她守此冰心多年，入阁修士可取可还：取冰心气血大增，只是本域火系伤势加重两成；还冰心，全属性小幅增益。冰皇抬眼等你伸手，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'阁主·冰皇', tier:7, skill:'weaken' },
+        choice:[
+          { label:'取冰心 · 气血大增（本域火伤 +20%）', kind:'gamble', note:'冰心入手，气血充盈，本域火伤加重' },
+          { label:'还冰心 · 全属性小幅提升', kind:'safe', note:'冰心归座，寒霜缓散，诸身增益均匀' } ] }
+    ],
+    side: [
+      { id:'xb_s1', title:'寻回发簪',
+        text:'翠冰宫一名侍女站在风口，眼眶发红，说插发的玉簪被一阵风卷下冰坡，簪子是她母亲留下的旧物。你沿雪坡一路寻，在冰棱缝隙间看见簪头微光，攀着冰壁把簪子取下。侍女接过簪子，重新挽好发髻，分你一包冰屑碎屑道谢。',
+        reward:{ frag:10, stone:0 } },
+      { id:'xb_s2', title:'冰下古玉',
+        text:'冰湖冰层里冻着一枚古玉，玉色青润，被封在一块透明冰坨正中。你按岸边老修士指点，用掌心温气慢慢化开冰壳，古玉完好取出，玉上刻着玄冰旧纹。你把玉送回翠冰宫藏匣，管匣女修士记你名字，赠剑石一枚。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+dandao: {
+  events: [
+    { id:'dd1', tier:1, weight:3, type:'plain', title:'炸炉丹烟',
+      text:'炼丹峰上一口丹炉刚炸过火，炉盖斜歪，丹毒青烟贴着地面蔓延。炉边药灰扫成小堆，炭火暗红未熄，空气里又苦又辣。你用袖口掩住口鼻绕过炉角，在灰堆边捡到半粒崩裂的丹丸，丹衣上还带着炉温。',
+      frag:4, pct:1 },
+    { id:'dd2', tier:2, weight:3, type:'choice', title:'药田采草',
+      text:'百草园药田沿山脊排开，畦中灵草带露，叶尖卷着药香。田埂边药蜂成团嗡嗡盘旋，蜇人尾针泛光。采下畦边那株紫叶草可入药引，只是蜂群护着草畦，手伸进去便要惊动它们，畦垄另一头还有老农蹲着拔草。',
+      options:[
+        { label:'等蜂群散开再采 · 稳妥取草', kind:'safe', frag:5, pct:1 },
+        { label:'俯身采草 · 得药引 恐被蜂蜇', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'蜂群扑面，你退回田埂，紫叶草落进泥里' } } ] },
+    { id:'dd3', tier:2, weight:3, type:'plain', title:'炉边残灰',
+      text:'丹炉旁堆积着历次炸炉留下的残灰，灰里混着丹衣碎片与焦草根。你拨弄灰堆，翻出一枚完好的丹丸壳，壳内还留着一层药香。炉边老药童端着簸箕过来，见你翻灰，指了指屋后晾药架，说正经药材都在架上收着。',
+      frag:5, pct:1 },
+    { id:'dd4', tier:3, weight:4, type:'choice', title:'丹雾迷道',
+      text:'山腰丹雾弥漫，红黄相间，遮住了回峰的山道。雾中隐约传来药铃响动，辨不出方向。丹雾吸入几口，心头微微发飘，脚步也有些虚。路旁竖着一块旧药碑，碑面刻着出雾方位，只是被雾气裹得字迹模糊。',
+      options:[
+        { label:'依碑辨向 · 稳步出雾', kind:'safe', frag:6, pct:1 },
+        { label:'循铃声乱走 · 抢先出雾', kind:'gamble', frag:18, pct:1, risk:0.35,
+          bad:{ pct:-1, frag:-7, note:'铃声引你绕进雾深，半晌才摸回原路' } } ] },
+    { id:'dd5', tier:3, weight:4, type:'plain', title:'百草生香',
+      text:'山脊风过，百草园百草香气一齐涌来，苦甘相杂。畦中各色药草长势正好，红藤绿叶，露珠顺着叶边滴落。老农坐在田埂上抽旱烟，见你路过，指着枯田叹气，说那几畦地土性已干，浇不进水去，草都黄了半截。',
+      frag:6, pct:1 },
+    { id:'dd6', tier:4, weight:5, type:'choice', title:'未成丹药',
+      text:'炉心托着一炉未成丹药，丹体半红半黑，表面灵光时明时暗，炉口咕嘟轻响。丹霞宗弟子守在炉边，说此丹未成，吞下去半数可能修为大涨，半数可能气血上限折损一成半。炉边药童把药碗推过来，又收回去，等你定夺。',
+      options:[
+        { label:'不吞此丹 · 避开险药', kind:'safe', frag:7, pct:1 },
+        { label:'凑近丹炉 · 直接开战', kind:'gamble', frag:20, pct:1, fight:true } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'九转炸炉',
+        text:'丹霞宗九转丹一炉炸到半空，丹毒青烟漫过炼丹峰，沿路药草被熏得发蔫。炉盖崩在墙角，药童们提着水盆来回救火，咳声不断。丹毒不散，峰上修士面色发白，须先寻入药引压下毒性，才敢近炉收拾残局。',
+        choice:[
+          { label:'帮着压丹毒 · 稳妥善后', kind:'safe', note:'青烟渐退，炉边人缓过一口气' },
+          { label:'直闯炸炉处 · 抢先取丹残', kind:'gamble', note:'丹毒未散，近炉先受熏蒸' } ] },
+      { at:50, title:'三味药引',
+        text:'要补这一炉，须采三味药引入炉：山涧紫叶草，畦中红藤根，崖畔白露花。三味分在三处，涧边湿滑，田畦有蜂，崖畔风大。药童把药篓递到你手里，丹炉火口已经重新亮起，等药引下锅。',
+        choice:[
+          { label:'逐味采齐 · 稳步入炉', kind:'safe', note:'三味齐备，药香重新压住丹毒' },
+          { label:'贪快抢采 · 三手齐下', kind:'gamble', note:'忙中错采，药引药性相冲' } ] },
+      { at:75, title:'炉中异变',
+        text:'药引入炉，丹火却越烧越偏，炉体鼓起鳞片状凸起，炉口传出兽类低吼。一团丹形在炉中翻滚，红黑交错，渐渐有了爪牙轮廓。丹霞炉守持杖围炉而立，说丹兽正在成形，须趁它未出炉前压回去，否则满峰药田都要遭殃。',
+        choice:[
+          { label:'围炉压制 · 稳控火势', kind:'safe', note:'丹火回落，兽形蜷回炉中' },
+          { label:'掀炉逼兽 · 抢先出手', kind:'gamble', note:'炉盖掀翻，丹兽提前扑出' } ] },
+      { at:100, title:'丹霞丹兽',
+        text:'炉盖崩落，丹兽踏火而出，周身裹着未化丹衣，口中喷吐丹火。它既是炸炉所化，也是丹道域最后一关。案上一炉未成丹药咕嘟作响，旁边封着几枚成丹，吞与封由你选定，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'炼丹峰丹兽', tier:7, skill:'burn' },
+        choice:[
+          { label:'吞下未成的丹 · 半数修为大涨（本域气血上限 -15%）', kind:'gamble', note:'丹药入腹，修为与气血在本域各走极端' },
+          { label:'封炉 · 得丹药数枚', kind:'safe', note:'炉口封死，成丹入袖，药性平和' } ] }
+    ],
+    side: [
+      { id:'dd_s1', title:'枯田浇灌',
+        text:'百草园老农的几畦枯田土性干裂，草叶枯黄，寻常井水浇不进去。老农说这田须用修行时沉静下来的专注时长去浇灌，急不得。你分三日守在田边，沉心按老农法子引灵入土，干裂的畦土渐渐润开，枯草返青一截。',
+        reward:{ frag:10, stone:0 } },
+      { id:'dd_s2', title:'涧边灵草',
+        text:'山涧石缝间长着一枝灵草，茎细叶圆，叶背凝着银粉。你蹲在涧边把它采下，根须完好，药香不散。路过药铺时，掌柜认出这是一味上好辅药，作价收下半株，另半株由你带回丹霞宗药架。药架执事记下你的名字，赠剑石一枚。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+youming: {
+  events: [
+    { id:'ym1', tier:1, weight:3, type:'plain', title:'心跳记名',
+      text:'幽冥域紫雾压着崖顶，你刚踏入，便听见自己心跳一声接一声，像被人拿笔在簿上记下。雾里鬼火浮沉，照不亮几步之外。崖下黄泉海水声隐隐传来，每一下潮响，都跟你的心跳合上拍子。',
+      frag:4, pct:1 },
+    { id:'ym2', tier:2, weight:3, type:'choice', title:'渡口摆渡',
+      text:'黄泉渡口泊着一艘旧木船，船篷发黑，摆渡人披蓑衣立在船尾，竹篙点水。对岸雾里有灯火点点，近处却有几个幽魂蹲在渡口不肯上船。船板狭长，载客不多，挤上去要靠往前凑，排队的幽魂已经排成一行。',
+      options:[
+        { label:'排队候渡 · 安稳上船', kind:'safe', frag:5, pct:1 },
+        { label:'挤到船头 · 抢先过渡', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'船身一晃，你跌回渡口石阶，湿了半身' } } ] },
+    { id:'ym3', tier:2, weight:3, type:'plain', title:'鬼火千灯',
+      text:'崖下千盏鬼火浮沉明灭，灯影拖着长舌，沿悬桥一路飘向残塔。灯与灯之间紫雾游走，桥板朽了几块，踩上去发软。你扶着桥栏前行，一盏鬼火贴着你手背飘过，凉意透骨，火光里隐约有张旧脸，一晃就散。',
+      frag:5, pct:1 },
+    { id:'ym4', tier:3, weight:4, type:'choice', title:'厉鬼拦路',
+      text:'阴煞厉鬼自残塔阴影里穿出，黑发遮面，指甲乌长，挡在悬桥正中。它喉间漏风，呜呜作响，衣袖下摆滴着黑水。桥侧就是深崖，鬼火在崖底排成一圈。厉鬼往后退半步，又立刻扑前，不给旁人绕路的空隙。',
+      options:[
+        { label:'贴桥避让 · 缓行通过', kind:'safe', frag:6, pct:1 },
+        { label:'正面驱鬼 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'ym5', tier:3, weight:4, type:'plain', title:'黄泉水声',
+      text:'黄泉海在崖下无声翻涌，水面漆黑，浪头拍岸没有声响，只泛着一圈圈磷光。渡者的影子在岸边一站一坐，蓑衣滴水。你靠崖边听了一会儿水声，听见潮声底下夹着翻簿声，纸页一页页翻过，像在核对名姓。',
+      frag:6, pct:1 },
+    { id:'ym6', tier:4, weight:5, type:'choice', title:'簿上残影',
+        text:'鬼帝城前悬着一卷生死簿残影，纸页半透明，上面字迹时隐时现。簿边阴煞绕着打转，守簿鬼差靠在门柱上打盹。残影翻到你这一页，墨迹将干未干，你能看见自己名姓浮在纸面上，指尖刚要触到簿边，鬼差眼皮已经抬起。',
+        options:[
+          { label:'收手退开 · 不碰簿册', kind:'safe', frag:7, pct:1 },
+          { label:'上前翻簿 · 直探生死', kind:'gamble', frag:20, pct:1, risk:0.38,
+            bad:{ pct:-1, frag:-8, note:'鬼差惊醒拦阻，你被赶出簿前地界' } } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'心跳被记名',
+        text:'入域之后，你的心跳被簿上记了名，一声一下，传进鬼帝城方向。紫雾里引魂鬼差提着灯远远照你一眼，灯影记下形貌。你站在悬桥头，感觉自己名姓正被人一笔笔写进去，可身后回程路已经被雾合上。',
+        choice:[
+          { label:'随雾前行 · 循路入幽', kind:'safe', note:'一步步走，桥板在雾中显出' },
+          { label:'转身找退路 · 抢先脱身', kind:'gamble', note:'归路已封，雾中打转耗神' } ] },
+      { at:50, title:'三渡黄泉',
+        text:'黄泉三渡：头渡过水，二渡过雾，三渡过灯。每一渡都有幽魂拦在渡头，引魂鬼差押队经过。水面黑浪拍船，雾中辨不出方向，灯影里名姓一个个勾去。你握着船板，跟着渡者一列列往前，第一渡的水声已经在身后退远。',
+        choice:[
+          { label:'逐渡安稳行 · 三渡循序过', kind:'safe', note:'渡过一渡，雾退一层' },
+          { label:'逐渡抢前 · 快步闯过', kind:'gamble', note:'渡头鬼魂拥挤，抢路易落水' } ] },
+      { at:75, title:'名姓将勾',
+        text:'三渡尽头，生死簿摊开在高案上，你那一页墨迹将干，勾笔悬在名姓上方。黄泉渡者列在案下，阴煞绕案游走。鬼帝城城门在簿后缓缓敞开，城中阴风一卷，吹得纸页哗哗翻动，勾笔又沉了一分。',
+        choice:[
+          { label:'案前静候 · 守礼陈情', kind:'safe', note:'簿册翻页，勾笔暂悬不落' },
+          { label:'抢上前夺笔 · 先动干戈', kind:'gamble', note:'阴煞齐上，案前起一场恶斗' } ] },
+      { at:100, title:'鬼帝',
+        text:'鬼帝出城，黑袍拖地，掌托生死簿，簿上名姓应你心跳。他说簿上有名，可由你落笔：划掉自己名字，得一次性复活；划掉陌生人的，得海量修为，名下有名，本域心魔加重一成二。鬼帝递笔，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'鬼帝', tier:7, skill:'enrage' },
+        choice:[
+          { label:'划掉自己名字 · 得一次性复活', kind:'safe', note:'名姓自簿消去，留一条还魂后路' },
+          { label:'划掉陌生人名字 · 得海量修为（名下有名，本域心魔 +12%）', kind:'gamble', note:'他人命数入你身，修为暴增，本域心魔加重一成二' } ] }
+    ],
+    side: [
+      { id:'ym_s1', title:'不肯走的小童',
+        text:'引魂鬼差押着一个不肯走的小童，小童蹲在渡口哭，攥着桥栏不肯松手，说要等娘亲来。鬼差催了几回，灯影晃得着急。你蹲下身问明小童挂念的旧物，替他把桥头那只布老虎寻来，小童抱牢物件，才跟着鬼差慢慢上船。',
+        reward:{ frag:10, stone:0 } },
+      { id:'ym_s2', title:'崖下余灯',
+        text:'崖边一盏余灯落在石缝里，灯焰幽绿，灯座刻着旧姓。你捡起来拭去灯灰，灯焰稳了几分，不再被风扯散。按渡口规矩，无主余灯须送回灯架归位。你捧着灯回到残塔灯架，守灯老鬼差把灯挂上，记你一笔，赠剑石一枚。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+taixu: {
+  events: [
+    { id:'txu1', tier:1, weight:3, type:'plain', title:'时辰错乱',
+      text:'太虚域浮空岛悬在星海之上，星辰塔的光环一圈圈推开波纹。你踏上一座浮岛，日影刚移过一角，忽又退回原处，眼前天色重复了一遍。岛边星砂被风卷起，绕着足踝打转，时辰错乱的气息像水波一样荡开。',
+      frag:4, pct:1 },
+    { id:'txu2', tier:2, weight:3, type:'choice', title:'浮岛坠落',
+      text:'前方一座浮空岛边缘开裂，碎石正往虚空之海坠去，岛心卧着一枚星砂囊。裂面越来越宽，岛身缓缓倾斜，要取星砂囊须踏上裂边，脚下石板一块接一块松脱。后方另一座小岛尚有石桥相连，可退一步便拿不到星砂。',
+      options:[
+        { label:'退回石桥 · 不踏裂岛', kind:'safe', frag:5, pct:1 },
+        { label:'踏裂岛取囊 · 得星砂 恐坠虚空', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'裂岛翻沉，你跌回石桥，星砂落入虚空' } } ] },
+    { id:'txu3', tier:2, weight:3, type:'plain', title:'星海游鱼',
+      text:'星海游鱼通体半透，在浮岛间游过，鱼尾扫出一串星点。它口里鼓鼓囊囊，像吞了什么东西，游过处星光暗了一截。你坐在岛边石上看它绕了两圈，游鱼吐出一粒细星砂，落在你膝边，摆摆尾往星海深处去了。',
+      frag:5, pct:1 },
+    { id:'txu4', tier:3, weight:4, type:'choice', title:'虚空影随行',
+      text:'虚空影自你踏上浮岛起便跟在身后，影子比你慢半拍，你停它也停，你走它也走。它贴着岛面拉长身形，边缘磨出毛边。前方塔守卫的环光扫过岛面，影子趁机往你脚下缠来，若不甩开，一路会被它牵着手般拖行。',
+      options:[
+        { label:'止步敛息 · 甩开随行影', kind:'safe', frag:6, pct:1 },
+        { label:'直面虚影 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'txu5', tier:3, weight:4, type:'plain', title:'塔环微光',
+      text:'星辰塔光环层层转动，环光里浮着时辰刻度，此刻指针倒错，刻度首尾相衔。塔阶由星光凝成，一级一级浮在半空。值守修士沿环道绕行，手持星盘核对时辰，见你望塔，抬手示意塔下不可擅入，环光又转了一圈。',
+      frag:6, pct:1 },
+    { id:'txu6', tier:4, weight:5, type:'choice', title:'守卫盘问',
+      text:'星辰塔守卫立于塔阶两侧，甲胄由星石拼成，手中长戟垂着星穗。它开口盘问你来塔中所为何事，环光在你脸上来回扫。塔门半开，门内钟摆倒转之声一下接一下，守卫身后的星盘上，时辰仍在错位走动。',
+      options:[
+        { label:'据实答话 · 等候通传', kind:'safe', frag:7, pct:1 },
+        { label:'趁隙推门 · 直入塔中', kind:'gamble', frag:20, pct:1, risk:0.38,
+          bad:{ pct:-1, frag:-8, note:'守卫戟一横，你被拦在塔阶之下' } } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'同一天重复',
+        text:'星辰塔时辰被人拨乱，你困在同一天里反复走过：日影一回回退回，浮岛晨雾聚了又散。岛上海游鱼照旧绕游，星砂照旧落地，可你记得每一步走过的路。要破这重复，须上星辰塔寻钟摆，把拨乱的时辰理回原处。',
+        choice:[
+          { label:'先记岛上周遭 · 循序上塔', kind:'safe', note:'摸清浮岛分布，塔道在心里成形' },
+          { label:'趁重复抢步 · 直扑塔门', kind:'gamble', note:'时辰未稳，塔门反复开合' } ] },
+      { at:50, title:'环光回塔',
+        text:'你循塔环光一路回到星辰塔下，钟摆在塔心倒转，每摆一回，岛上天色就错一格。塔中时辰刻度散落在各层环道，须一枚枚对回原位。守卫沿环道巡查，星盘压在案上，指针自偏自走，谁也催它不动。',
+        choice:[
+          { label:'逐层对刻度 · 稳理时辰', kind:'safe', note:'刻度归位，钟摆渐缓' },
+          { label:'直攀塔心 · 抢拨钟摆', kind:'gamble', note:'钟摆乱撞，时辰错得更厉害' } ] },
+      { at:75, title:'星君分神',
+        text:'塔中虚影游走，正是太虚星君分出的一缕神念。它踏在环光之上，抬手拨弄钟摆，浮岛天色随它手势一明一暗。星君分神不拦人，只绕着塔心打转，所过之处星子错轨，落在虚空之海里，溅起细小光尘。',
+        choice:[
+          { label:'绕分神而行 · 靠近钟摆', kind:'safe', note:'避开虚影，一步步近塔心' },
+          { label:'拦下分神 · 正面相争', kind:'gamble', note:'虚影散开，整塔环光大乱' } ] },
+      { at:100, title:'太虚星君',
+        text:'塔心星台之上，星君真身垂目而坐，掌托乱转星盘，指针歪斜停在盘中。他说时辰可拨回原处，须耗五百剑石；留在错乱里修行，修为可得双倍，只是探索度减半。星君翻开星盘等你抉择，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'太虚星君', tier:8, skill:'confuse' },
+        choice:[
+          { label:'拨回时辰 · 耗五百剑石', kind:'safe', note:'剑石入盘，钟摆正转，星海归序' },
+          { label:'留在错乱里 · 修为双倍（探索度减半）', kind:'gamble', note:'时辰错乱，修行加速，本域前路所见减半' } ] }
+    ],
+    side: [
+      { id:'txu_s1', title:'游鱼吞星',
+        text:'星海游鱼吞了一颗小星，肚子鼓成圆球，游不动也吐不出，在浮岛边打转。你按星君弟子指的方位，在另一座小岛上寻回散落的星轨，引星气游回鱼腹。游鱼张嘴吐出那颗星，星子重新挂上星海，游鱼摆尾沉入光流。',
+        reward:{ frag:10, stone:0 } },
+      { id:'txu_s2', title:'浮岛星砂',
+        text:'一座小浮岛边缘落着一捧星砂，被乱时辰风吹得聚拢又散开。你蹲下把星砂一粒粒收进布囊，砂粒触手微凉。按太虚宫规矩，散砂须送回塔下星匣。你把星砂倒入匣中，管匣修士登记入册，赠剑石一枚。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+},
+
+donghai: {
+  events: [
+    { id:'dh1', tier:1, weight:3, type:'plain', title:'归墟倒吸',
+      text:'万顷碧波尽头，归墟海水打着漩往里倒吸，远处海平线压着一道黑浪带。近处画舫往来，古船半沉半浮，海水流动方向与寻常海流相反，船帆都被吸得偏向归墟一侧。你立在礁石上，脚下细沙被海风卷着往漩涡方向滚。',
+      frag:4, pct:1 },
+    { id:'dh2', tier:2, weight:3, type:'choice', title:'浪峰行舟',
+      text:'近岸一段浪峰起落，浪头一叠一叠推过礁石，滩边旧小舟系在桩上，船板被浪打得上下磕碰。要取浪里漂着的那枚贝壳，须驾小舟离岸；桩旁水深流急，离岸再远，浪头便不认人。',
+      options:[
+        { label:'滩上拾贝 · 不下小舟', kind:'safe', frag:5, pct:1 },
+        { label:'驾舟逐浪 · 得海贝 恐被浪卷', kind:'gamble', frag:16, pct:1, risk:0.3,
+          bad:{ pct:-1, frag:-6, note:'浪头打翻小舟，你湿着半身爬回滩上' } } ] },
+    { id:'dh3', tier:2, weight:3, type:'plain', title:'海妖水鬼',
+      text:'近海水雾里浮起海妖水鬼，长发贴面，爪尖带水，沿着礁岩慢慢挪过来。它们怕滩上灯火，只在水线以下徘徊，偶有一只伸手捞起沉船木板。你贴着礁石暗影等它们退去，在木板旁捡到一枚蚌壳，壳里卧着半粒海珠。',
+      frag:5, pct:1 },
+    { id:'dh4', tier:3, weight:4, type:'choice', title:'蚌精吐珠',
+      text:'沧海蚌精伏在浅沙滩上，双壳半开，珠母卧在壳中，珠光映亮水面。蚌精鳃边水流一鼓一鼓，护着珠母。滩涂泥泞，走近须踩进浅水，蚌精察觉生人靠近，壳沿已经微微合拢，水流绕着壳边打旋。',
+      options:[
+        { label:'浅滩观蚌 · 不近身', kind:'safe', frag:6, pct:1 },
+        { label:'上前取珠 · 直接开战', kind:'gamble', frag:18, pct:1, fight:true } ] },
+    { id:'dh5', tier:3, weight:4, type:'plain', title:'龙宫倒影',
+      text:'海面平静处，倒映出海底龙宫轮廓，金瓦翘角，长桥横波。倒影随波一晃一晃，龙门匾额若隐若现。水下甲士列队走过，影子透过海水投上来。你蹲在滩边看倒影，浪把一片龙鳞推到脚边，鳞色青蓝，触手温润。',
+      frag:6, pct:1 },
+    { id:'dh6', tier:4, weight:5, type:'choice', title:'海眼暗流',
+      text:'归墟方向海面裂出一道海眼，暗流自眼里往上翻卷，水面盘旋成深涡。涡边沉着几件旧物，被水流卷得打转。海眼吸力渐强，近岸浮木都往涡心滑去，再往前一步，衣袍便被扯得贴向涡面，立脚不稳。',
+      options:[
+        { label:'离岸止步 · 避开暗流', kind:'safe', frag:7, pct:1 },
+        { label:'近涡探物 · 直接开战', kind:'gamble', frag:20, pct:1, fight:true } ] }
+  ],
+  story: {
+    main: [
+      { at:25, title:'龙宫请封海眼',
+        text:'归墟海倒吸一日急过一日，龙宫遣使者上浮海面，求你出手封住海眼。使者说海眼若被归墟吞穿，整片东海都要倒灌进深渊。滩上渔村已经迁了一半，旧船横在岸边，海水顺着船底往归墟方向流。',
+        choice:[
+          { label:'应下龙宫所托 · 循序封眼', kind:'safe', note:'使者引你入滩，先定镇海方位' },
+          { label:'先探归墟再定 · 抢先入海', kind:'gamble', note:'归墟吸力未明，近海眼先被拖拽' } ] },
+      { at:50, title:'三件镇海物',
+        text:'封海眼须集三件镇海物：滩上镇潮珠，礁底定海锚，龙宫旧门环。三件分在滩涂、暗礁、水下龙宫。潮珠被蚌精守着，锚沉在礁底，门环锁在龙宫库中，各有各的关卡，海流还在一刻不停往归墟倒吸。',
+        choice:[
+          { label:'逐件寻齐 · 稳妥凑物', kind:'safe', note:'三件归位，镇海势头渐成' },
+          { label:'分头抢取 · 快速集齐', kind:'gamble', note:'忙中遗漏，镇海物次序错乱' } ] },
+      { at:75, title:'海眼漩涡',
+        text:'海眼漩涡越转越大，黑水卷起百丈浪柱，归墟深处透出冷光。东海龙王守在海眼旁，龙躯半浸海水，龙须随暗流飘动。他不是来拦人，是在替海眼挡归墟吸力，鳞片边缘已被暗流磨出缺口，龙目沉沉望向滩上。',
+        choice:[
+          { label:'帮龙王稳海眼 · 缓手合力', kind:'safe', note:'吸力一缓，漩涡缩回一圈' },
+          { label:'趁近海眼探归墟 · 另寻机缘', kind:'gamble', note:'吸力反扑，人被往涡心带' } ] },
+      { at:100, title:'东海龙王',
+        text:'海眼之前，龙王现身，龙威压住满海潮头。他守海眼多年，只等你一句决断：封住海眼，结龙宫友谊，减免水伤；入归墟，可得一件失落法宝，本域凶险再加一星。龙王爪下镇着三件镇海物，这一战要你把今日的时辰坐满。',
+        final:true, boss:{ name:'东海龙王', tier:9, skill:'enrage' },
+        choice:[
+          { label:'封海眼 · 龙宫友谊 水伤减免', kind:'safe', note:'镇海物入位，海眼封合，龙族记你恩德' },
+          { label:'入归墟 · 得失落法宝（本域凶险 +1 星）', kind:'gamble', note:'法宝自深渊浮起，本域凶险再升一星' } ] }
+    ],
+    side: [
+      { id:'dh_s1', title:'渔夫网中之物',
+        text:'沧海岛老渔夫收网时，网上来一件不该网到的东西：一枚锈铁链坠，链身缠着海底旧符，出水仍在滴水。渔夫不敢留，托你送去龙宫辨识。你托着链坠浮水入宫，库中老龙将链坠归回旧匣，说这是早年镇海遗物，记你送还之功。',
+        reward:{ frag:10, stone:0 } },
+      { id:'dh_s2', title:'滩涂龙鳞',
+        text:'退潮滩涂上落着一枚青蓝龙鳞，鳞面有细纹，迎着光泛出海水色。你拾起鳞片，鳞边还留着龙宫气息。按岛民说法，龙鳞须送回龙宫龙祠，不得私藏。你把鳞片供上龙祠案台，祠中老龙女点头记下，赠剑石一枚。',
+        reward:{ frag:8, stone:1 } }
+    ]
+  }
+}
+
+};
+</script>
+
 <style>
 /* ============================================================
    十域总图（世界地图）+ 域境详情  【新增模块】
@@ -15467,12 +16166,55 @@ function deleteCurrentGroup() {
   color:var(--text-secondary);background:rgba(255,255,255,.55);border:1px solid var(--border-gold)}
 .rg-land i{font-style:normal;width:4px;height:4px;border-radius:50%;background:#c9a15a}
 
-.rg-gates{display:flex;flex-wrap:wrap;gap:6px}
-.rg-gate{flex:0 0 auto;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 14px;border-radius:10px;cursor:pointer;font-size:11px;letter-spacing:.5px;
-  color:var(--text-secondary);background:var(--bg-panel);border:1px solid var(--border-gold)}
-.rg-gate:active{background:#fffaf0}
-.rg-gate .gi{font-size:17px;line-height:1}
+/* 品质 / 心魔 / 反噬 / 须知入口 */
+.rg-quality{font-size:10.5px;color:var(--text-secondary);letter-spacing:.5px;margin:0 0 8px;padding-left:9px;border-left:2px solid var(--gold)}
+.rg-abandon{font-size:10.5px;color:var(--text-secondary);margin:0 0 6px;padding-left:9px}
+.rg-abandon.cinnabar{color:#a8382f}
+.rg-penalty{font-size:10.5px;color:#a8382f;margin:0 0 6px;padding-left:9px}
+.rg-guide{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.5);border:1px dashed var(--border-gold);margin-bottom:10px}
+.rg-guide:active{background:#fffaf0}
+.rg-guide span{font-family:"Noto Serif SC",serif;font-size:11.5px;color:var(--gold-light);letter-spacing:1px}
+.rg-guide em{font-style:normal;margin-left:auto;font-size:9.5px;color:var(--text-dim)}
+.rg-final-tip{font-size:10px;color:var(--cinnabar);letter-spacing:.5px;margin-top:7px}
+
+/* 域志：主线节点 + 支线 */
+.rg-story-main{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rg-node{flex:1 1 40%;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:9px;
+  background:rgba(255,255,255,.45);border:1px solid var(--border-gold)}
+.rg-node i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:4px;
+  font-size:10px;color:#857255;background:rgba(201,161,90,.25)}
+.rg-node.on i{color:#1a1510;background:linear-gradient(160deg,#f3dda6,#b98f43)}
+.rg-node span{font-size:10.5px;color:var(--text-secondary);letter-spacing:.3px}
+.rg-node.on span{color:var(--text-primary)}
+.rg-story-side{font-size:10.5px;color:var(--text-dim)}
+.rg-story-side b{color:var(--gold-light)}
+
+/* 游历须知弹层（层级压过卷轴层 40 与战斗弹窗） */
+.wm-guide-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,8,6,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;padding:16px}
+.wm-guide-modal.open{opacity:1;pointer-events:auto}
+.wm-guide-card{position:relative;width:min(400px,94vw);max-height:390px;display:flex;flex-direction:column;
+  background:linear-gradient(178deg,#faf3e2 0%,#f0e3c4 100%);border:1.5px solid #c9a15a;border-radius:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.5)}
+.wm-guide-h{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:3px;color:#6b4d1e;text-align:center;padding:14px 16px 8px}
+.wm-guide-body{padding:4px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+.wm-gd{margin-bottom:12px}
+.wm-gd-h{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.wm-gd-h i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:4px;
+  font-size:10px;color:#1a1510;background:linear-gradient(160deg,#f3dda6,#b98f43)}
+.wm-gd-h span{font-family:"Noto Serif SC",serif;font-size:12.5px;letter-spacing:1.5px;color:#6b4d1e}
+.wm-gd p{font-size:12.5px;line-height:1.75;color:#584b3a;padding-left:25px}
+.wm-guide-f{padding:10px 16px 14px;text-align:center}
+.wm-guide-x{position:absolute;right:10px;top:8px;width:26px;height:26px;border:none;background:none;
+  font-size:18px;color:#8a6220;cursor:pointer;line-height:1}
+.wm-guide-corner{position:absolute;width:12px;height:12px;border:1.5px solid #a97f3c;pointer-events:none}
+.wm-guide-corner.tl{left:6px;top:6px;border-right:none;border-bottom:none}
+.wm-guide-corner.tr{right:6px;top:6px;border-left:none;border-bottom:none}
+.wm-guide-corner.bl{left:6px;bottom:6px;border-right:none;border-top:none}
+.wm-guide-corner.br{right:6px;bottom:6px;border-left:none;border-top:none}
+.wm-guide-btn i{font-style:normal;margin-right:3px}
 .rg-empty{display:flex;align-items:center;gap:8px;justify-content:space-between;
   padding:9px 10px;border-radius:10px;font-size:11.5px;color:var(--text-dim);
   background:rgba(255,255,255,.4);border:1px dashed var(--border-gold)}
@@ -15604,27 +16346,19 @@ var CURRENT_REGION_ID = null;
 var WM_PENDING = null;          /* 未结算的游历事件 */
 var WM_DONE = null;             /* 刚探明的域（用于页面内结算卡） */
 
-/* 行动力：上限 10，每 8 分钟自复 1 点 */
-var WM_ACT_MAX = 10, WM_ACT_MS = 8 * 60 * 1000;
+/* 行动力：上限 10，每专注 30 分钟得 1 点，用掉不复生、次日清零 */
+var WM_ACT_MAX = 10, WM_FOCUS_PER_ACT = 30;
+var WM_BOSS_R = 360;             /* 终局所需专注分钟数 */
+var WM_BOSS_HP_MULT = 2.0;       /* 终局血量系数（仅本域终局） */
+var WM_BOSS_ATK_MULT = 1.0;      /* 终局攻击系数（仅本域终局，预留平衡位） */
+var WM_TIER_COEF = [1, 1.0, 1.15, 1.3, 1.5];  /* 游历品质系数 T1~T4 */
 var WM_STATE_KEY = 'xinmo_world_v3';
-
-/* 可去之处（统一用金印单字，不用 emoji） */
-var WORLD_GATES = {
-  dungeon:   { label: '副本秘境', icon: '副' },
-  arena:     { label: '无尽擂台', icon: '擂' },
-  swordwall: { label: '剑气长城', icon: '剑' },
-  beast:     { label: '神兽阁',   icon: '兽' },
-  shop:      { label: '仙市商铺', icon: '市' },
-  history:   { label: '战绩录',   icon: '录' },
-  zhoumu:    { label: '周目殿',   icon: '周' },
-  infinity:  { label: '无限战争', icon: '战' },
-  sect:      { label: '宗门',     icon: '宗' }
-};
+var WM_GUIDE_KEY = 'xm_map_guide_v1';
 
 /* rect = 地图热区（占画布百分比）；label = 域名牌位置；hero = 详情页取景中心
    steps = 探明此域需要的游历次数 */
 var WORLD_REGIONS = [
-  { id:'tianxuan', order:1, name:'天玄域', seal:'玄', danger:2, spirit:'极盛', steps:6,
+  { id:'tianxuan', order:1, name:'天玄域', seal:'玄', danger:2, spirit:'极盛', steps:18,
     tag:'云海仙山 · 门庭高绝',
     desc:'紫霭浮空，千仞仙山悬在云海之上。天玄宗据主峰而立，玄天峰的传法光轮终年不熄，非有道骨者不得登石阶。',
     rect:{l:2,t:3,w:32,h:21}, label:{x:13,y:9},
@@ -15638,7 +16372,7 @@ var WORLD_REGIONS = [
     ],
     gates:['swordwall','arena','dungeon'] },
 
-  { id:'lingshou', order:2, name:'灵兽域', seal:'兽', danger:2, spirit:'蓬勃', steps:7,
+  { id:'lingshou', order:2, name:'灵兽域', seal:'兽', danger:2, spirit:'蓬勃', steps:19,
     tag:'万兽同游 · 林深见骨',
     desc:'古木蔽日，瀑布如练，兽骨图腾立在林心。此地凶兽有灵，驯之可为神兽，逆之则满山皆起。',
     rect:{l:2,t:35,w:23,h:16}, label:{x:11,y:41},
@@ -15652,7 +16386,7 @@ var WORLD_REGIONS = [
     ],
     gates:['beast','history'] },
 
-  { id:'beihuang', order:3, name:'北荒域', seal:'荒', danger:3, spirit:'稀薄', steps:8,
+  { id:'beihuang', order:3, name:'北荒域', seal:'荒', danger:3, spirit:'稀薄', steps:20,
     tag:'黄沙断碑 · 蛮风未开',
     desc:'古原上只余断碑与枯木，荒古世家守着半截残塔。风沙一起，连凶兽都伏在沙丘下沉睡，等到夜里才睁开眼睛。',
     rect:{l:34,t:2,w:30,h:28}, label:{x:44,y:8}, hero:{x:48,y:16},
@@ -15666,7 +16400,7 @@ var WORLD_REGIONS = [
     ],
     gates:['history','dungeon'] },
 
-  { id:'zhongzhou', order:4, name:'中州域', seal:'州', danger:3, spirit:'鼎盛', steps:9,
+  { id:'zhongzhou', order:4, name:'中州域', seal:'州', danger:3, spirit:'鼎盛', steps:20,
     tag:'九塔连云 · 万宗朝会',
     desc:'金顶城池层叠如塔林，天机阁高踞其上，推演万域气运。这里是天下宗门的中枢，也是最贵的洞府所在。',
     rect:{l:25,t:33,w:25,h:28}, label:{x:37,y:41},
@@ -15680,7 +16414,7 @@ var WORLD_REGIONS = [
     ],
     gates:['dungeon','arena','zhoumu'] },
 
-  { id:'shenjian', order:5, name:'神剑域', seal:'剑', danger:4, spirit:'锋锐', steps:9,
+  { id:'shenjian', order:5, name:'神剑域', seal:'剑', danger:4, spirit:'锋锐', steps:21,
     tag:'万剑成冢 · 骨与锋同',
     desc:'断崖之上插满无名残剑，风过皆作剑鸣。天剑门镇守此域，剑冢深处埋着上一纪的剑修，至今无人敢挖。',
     rect:{l:10,t:24,w:24,h:11}, label:{x:18,y:28.7},
@@ -15694,7 +16428,7 @@ var WORLD_REGIONS = [
     ],
     gates:['swordwall','arena'] },
 
-  { id:'xuanbing', order:6, name:'玄冰域', seal:'冰', danger:4, spirit:'清冽', steps:10,
+  { id:'xuanbing', order:6, name:'玄冰域', seal:'冰', danger:4, spirit:'清冽', steps:21,
     tag:'冰川万载 · 寒气彻骨',
     desc:'万载不化的雪岭之下，冰湖映着极光。玄冰阁的冰晶宫殿嵌在山腹里，入阁者须先受一场风雪，才算有了资格。',
     rect:{l:64,t:3,w:31,h:28}, label:{x:77,y:9},
@@ -15708,7 +16442,7 @@ var WORLD_REGIONS = [
     ],
     gates:['dungeon','beast'] },
 
-  { id:'dandao', order:7, name:'丹道域', seal:'丹', danger:4, spirit:'鼎盛', steps:10,
+  { id:'dandao', order:7, name:'丹道域', seal:'丹', danger:4, spirit:'鼎盛', steps:22,
     tag:'丹火三昧 · 百草生香',
     desc:'赤岩如火，丹炉终日不熄。百草园的药田沿着山脊排开，丹霞宗的丹霞常在半空凝成一条霞带。',
     rect:{l:50,t:28,w:20,h:25}, label:{x:59,y:33},
@@ -15722,7 +16456,7 @@ var WORLD_REGIONS = [
     ],
     gates:['shop','dungeon'] },
 
-  { id:'youming', order:8, name:'幽冥域', seal:'幽', danger:5, spirit:'阴煞', steps:11,
+  { id:'youming', order:8, name:'幽冥域', seal:'幽', danger:5, spirit:'阴煞', steps:22,
     tag:'鬼火千灯 · 生死一门',
     desc:'紫雾里的悬桥连着残塔，鬼火在崖下浮沉。黄泉海的水声自地底传来，入此域者，先听见的是自己的心跳。',
     rect:{l:1,t:51,w:25,h:21}, label:{x:12,y:56},
@@ -15736,7 +16470,7 @@ var WORLD_REGIONS = [
     ],
     gates:['history','dungeon'] },
 
-  { id:'taixu', order:9, name:'太虚域', seal:'虚', danger:5, spirit:'虚空', steps:12,
+  { id:'taixu', order:9, name:'太虚域', seal:'虚', danger:5, spirit:'虚空', steps:23,
     tag:'浮岛悬星 · 虚空无岸',
     desc:'紫黑色的浮空岛群悬在星海之上，星辰塔的光环一圈圈推开水纹。太虚宫的修士，以推演时辰为修行。',
     rect:{l:52,t:58,w:30,h:22}, label:{x:66,y:62},
@@ -15750,7 +16484,7 @@ var WORLD_REGIONS = [
     ],
     gates:['zhoumu','swordwall'] },
 
-  { id:'donghai', order:10, name:'东海域', seal:'海', danger:5, spirit:'水灵', steps:12,
+  { id:'donghai', order:10, name:'东海域', seal:'海', danger:5, spirit:'水灵', steps:24,
     tag:'碧海龙宫 · 归墟倒影',
     desc:'万顷碧波间浮岛如棋，画舫与古船往来其上。东海龙宫沉在海底，归墟海的水流进去，就再没出来过。',
     rect:{l:70,t:30,w:27,h:28}, label:{x:84,y:36},
@@ -15772,41 +16506,88 @@ var SEALED_REGIONS = [
   { id:'wujin',  name:'无尽海域', seal:'渊', rect:{l:82,t:80,w:17,h:19}, label:{x:90,y:88} }
 ];
 
+/* 合并十域剧情/事件数据（内联于上方 WORLD_EVENTS_CONTENT） */
+(function(){
+  var CONTENT = window.WORLD_EVENTS_CONTENT || {};
+  WORLD_REGIONS.forEach(function(r){
+    var c = CONTENT[r.id];
+    r.story = (c && c.story) ? c.story : { main: [], side: [] };
+  });
+})();
+
 /* ---------- 存档 ---------- */
 function wmState() {
   var s = null;
   try { s = JSON.parse(localStorage.getItem(WM_STATE_KEY) || 'null'); } catch (e) { s = null; }
-  if (!s || typeof s !== 'object' || !s.regions) s = { regions: {}, act: { n: WM_ACT_MAX, ts: Date.now() }, log: [] };
-  if (!s.act || typeof s.act !== 'object') s.act = { n: WM_ACT_MAX, ts: Date.now() };
+  var today = getTodayStr();
+  if (!s || typeof s !== 'object' || !s.regions) s = { regions: {}, act: { spent: 0, date: today }, log: [] };
+  if (!s.act || typeof s.act !== 'object') s.act = { spent: 0, date: today };
+  /* 老存档 {n,ts} → {spent,date} */
+  if (typeof s.act.n === 'number' || typeof s.act.ts === 'number') {
+    s.act = { spent: Math.max(0, WM_ACT_MAX - (s.act.n || 0)), date: today };
+  }
+  if (typeof s.act.spent !== 'number') s.act.spent = 0;
+  if (typeof s.act.date !== 'string') s.act.date = today;
   if (!s.log || !s.log.length) s.log = [];
   /* 老存档补默认值 */
   for (var i = 0; i < WORLD_REGIONS.length; i++) {
     var id = WORLD_REGIONS[i].id;
     if (!s.regions[id] || typeof s.regions[id] !== 'object') s.regions[id] = { visits: 0, prog: 0, done: false };
-    if (typeof s.regions[id].prog !== 'number') s.regions[id].prog = 0;
-    if (typeof s.regions[id].visits !== 'number') s.regions[id].visits = 0;
-    s.regions[id].done = !!s.regions[id].done;
+    var ps = s.regions[id];
+    if (typeof ps.prog !== 'number') ps.prog = 0;
+    if (typeof ps.visits !== 'number') ps.visits = 0;
+    ps.done = !!ps.done;
+    if (typeof ps.pendingFinal !== 'boolean') ps.pendingFinal = false;
+    if (!ps.story || typeof ps.story !== 'object') ps.story = { main: [], side: [] };
+    if (!Array.isArray(ps.story.main)) ps.story.main = [];
+    if (!Array.isArray(ps.story.side)) ps.story.side = [];
+    if (!ps.penalty || typeof ps.penalty !== 'object') ps.penalty = null;
   }
   return s;
 }
 function wmSaveState(s) { try { localStorage.setItem(WM_STATE_KEY, JSON.stringify(s)); } catch (e) {} }
 
-/* 行动力自复 */
-function wmRefreshActions(s) {
-  var now = Date.now();
-  if (s.act.n >= WM_ACT_MAX) { s.act.n = WM_ACT_MAX; s.act.ts = now; return; }
-  var gain = Math.floor((now - (s.act.ts || now)) / WM_ACT_MS);
-  if (gain > 0) {
-    s.act.n = Math.min(WM_ACT_MAX, s.act.n + gain);
-    s.act.ts = (s.act.ts || now) + gain * WM_ACT_MS;
-    if (s.act.n >= WM_ACT_MAX) s.act.ts = now;
-  }
+/* 行动力：由今日专注时长换算，跨天清零 */
+function wmFocusActions() {
+  var f = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+  return Math.min(WM_ACT_MAX, Math.floor(f / WM_FOCUS_PER_ACT));
 }
-function wmActions() { var s = wmState(); wmRefreshActions(s); wmSaveState(s); return s.act.n; }
-function wmNextActionIn() {
-  var s = wmState(); wmRefreshActions(s);
-  if (s.act.n >= WM_ACT_MAX) return 0;
-  return Math.max(1, Math.ceil((WM_ACT_MS - (Date.now() - s.act.ts)) / 60000));
+function wmRefreshActions(s) {
+  var today = getTodayStr();
+  if (s.act.date !== today) { s.act.spent = 0; s.act.date = today; }
+}
+function wmActions() {
+  var s = wmState(); wmRefreshActions(s); wmSaveState(s);
+  return Math.max(0, wmFocusActions() - s.act.spent);
+}
+function wmNextActionIn() { return 0; }
+
+/* 游历品质：按今日专注分档 T1~T4 */
+function wmFocusTier() {
+  var f = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+  return f >= 300 ? 4 : f >= 150 ? 3 : f >= 60 ? 2 : 1;
+}
+function wmTierCoef() { return WM_TIER_COEF[wmFocusTier()] || 1; }
+/* 今日中途中断次数（跨天清零） */
+function wmAbandonN() {
+  var g = (typeof gameState !== 'undefined' && gameState) ? gameState.focusAbandon : null;
+  var today = getTodayStr();
+  if (!g || g.date !== today) return 0;
+  return g.n || 0;
+}
+/* 本域反噬：只在本域生效，默认无代价；仅 wmFightMon / wmRollEvent 读取 */
+function wmRegionPenalty(rid) {
+  var out = { atkMult: 1, xinmoAdd: 0, tierAdd: 0 };
+  var st = wmState(), ps = st.regions[rid] || {};
+  var p = ps.penalty || {};
+  /* 幽冥域阴煞：本域心魔 +12%，离域即解 */
+  if (rid === 'youming') out.xinmoAdd = 0.12;
+  if (rid === 'shenjian' && p.ownDebt) {
+    var f = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+    if (f < 60) out.atkMult = 0.88;   /* 剑债未偿 · 本域攻 -12%，离域即解 */
+  }
+  if ((rid === 'beihuang' || rid === 'zhongzhou' || rid === 'donghai') && p.bonusTier) out.tierAdd = 1;
+  return out;
 }
 
 /* ---------- 解锁链 ---------- */
@@ -15873,68 +16654,149 @@ function wmGiveItem(pick) {
 /* ---------- 游历事件 ---------- */
 function wmPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-function wmRollEvent(r) {
-  var roll = Math.random();
-  var ms = r.monsters || [];
-  var m = wmPick(ms.length ? ms : [{ name:'无名凶兽', tier:3, skill:'none' }]);
-  var land = wmPick(r.lands);
-  if (roll < 0.30) {
-    return { type:'beast', title:'凶兽拦路', mon:m,
+function wmStepPct(r) { return 100 / (r.steps || 8); }
+
+/* 心魔事件（档位受中断次数与本域反噬影响） */
+function wmXinmoEv(r, m, land, abN, pen) {
+  var tierX = Math.min(10, (m.tier || 3) + Math.min(3, abN) + (pen.tierAdd || 0));
+  return { type:'xinmo', title:'心魔劫起',
+    mon:{ name:'心魔·' + m.name, tier:tierX, skill:'confuse' },
+    text:r.tag.split(' · ')[0] + '的气息钻进识海，你听见自己心里那个声音在说：不如算了。心魔化形，拦在道前。' };
+}
+
+/* 通用七类事件池，按当前品质档位过滤 */
+function wmEvGeneric(r, m, land, tier, abN, pen) {
+  var focus = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+  var s = (r.sects && r.sects.length && typeof getSectorById === 'function') ? getSectorById(r.sects[0]) : null;
+  var who = s ? (s.name + '的巡山弟子') : ('一位在' + land + '结庐的散修');
+  var weights = [
+    { k:'beast', w:0.30, t:(m.tier || 3) },
+    { k:'loot',  w:0.25, t:1 },
+    { k:'stone', w:0.15, t:1 },
+    { k:'npc',   w:0.12, t:2 },
+    { k:'boon',  w:0.10, t:3 },
+    { k:'xinmo', w:0.05, t:2 },
+    { k:'idle',  w:0.03, t:1 }
+  ];
+  weights.forEach(function(w){ if (w.t > tier) w.w = 0; });
+  /* 心魔权重：中断累加、本域记名加成；专注日久且未中断则压半；品质档位不够则整类不入选 */
+  var xinmoBase = weights[5].w;
+  if (xinmoBase > 0) {
+    var xw = xinmoBase * (1 + 0.5 * abN) + (pen.xinmoAdd || 0);
+    if (abN === 0 && focus >= 150) xw *= 0.5;
+    weights[5].w = xw;
+  }
+  /* 中断 3 次及以上：额外 10% 强制心魔 */
+  if (abN >= 3 && Math.random() < 0.10) return wmXinmoEv(r, m, land, abN, pen);
+  var tot = weights.reduce(function(a, w){ return a + w.w; }, 0);
+  if (tot <= 0) return { type:'idle', title:'一路无事', text:'沿途' + land + '一带寂静，只有风声与自己的脚步声。也算歇了口气。' };
+  var roll = Math.random() * tot;
+  for (var i = 0; i < weights.length; i++) {
+    roll -= weights[i].w;
+    if (roll <= 0) return wmGenericByKey(weights[i].k, r, m, land, who, s, abN, pen);
+  }
+  return wmGenericByKey('idle', r, m, land, who, s, abN, pen);
+}
+
+function wmGenericByKey(k, r, m, land, who, s, abN, pen) {
+  if (k === 'beast') {
+    var bTier = Math.min(10, (m.tier || 3) + (pen.tierAdd || 0));
+    return { type:'beast', title:'凶兽拦路', mon:{ name:m.name, tier:bTier, skill:m.skill },
       text:'林影一晃，' + m.name + '自' + land + '的方向逼来，气息压得人胸口发闷。' };
   }
-  if (roll < 0.55) {
+  if (k === 'loot') {
     var frag = 2 + Math.floor(Math.random() * 4) + Math.floor(r.order / 2);
     return { type:'loot', title:'拾得碎玉', frag:frag,
       text:'绕过' + land + '的残石，脚下踩到一块温润碎玉——是前人斗法震碎的灵玉残片。' };
   }
-  if (roll < 0.70) {
+  if (k === 'stone') {
     var stone = 1 + Math.floor(Math.random() * 2);
     return { type:'stone', title:'剑石入怀', stone:stone,
       text:'石缝里嵌着一小块剑石，剑意未散，掌心被割出一道细痕，却隐隐有锋锐之感。' };
   }
-  if (roll < 0.82) {
-    var s = (r.sects && r.sects.length && typeof getSectorById === 'function') ? getSectorById(r.sects[0]) : null;
-    var who = s ? (s.name + '的巡山弟子') : ('一位在' + land + '结庐的散修');
+  if (k === 'npc') {
     return { type:'npc', title:'偶遇修士', npc:who, sect:s,
       text:'途中遇见' + who + '，攀谈半晌：' + (s ? '「本门近日在收外门弟子，你若有意，可去山门一叙。」' : '「此域深处有旧阵未破，夜里莫往西走。」') };
   }
-  if (roll < 0.92) {
+  if (k === 'boon') {
     return { type:'boon', title:'一线奇遇',
       text:'云隙忽开，' + r.name + '的灵气如潮水灌下来，眉心的滞涩被冲开一条缝——修行忽有寸进。' };
   }
-  if (roll < 0.97) {
-    var tier = Math.min(10, (m.tier || 3) + 2);
-    return { type:'xinmo', title:'心魔劫起', mon:{ name:'心魔·' + m.name, tier:tier, skill:'confuse' },
-      text:r.tag.split(' · ')[0] + '的气息钻进识海，你听见自己心里那个声音在说：不如算了。心魔化形，拦在道前。' };
-  }
+  if (k === 'xinmo') return wmXinmoEv(r, m, land, abN, pen);
   return { type:'idle', title:'一路无事',
     text:'沿途' + land + '一带寂静，只有风声与自己的脚步声。也算歇了口气。' };
 }
 
-/* 进度推进 + 记账 */
+/* 专属事件 → 内部事件结构 */
+function wmEvFromCustom(r, ev) {
+  if (ev.type === 'choice') {
+    return { type:'choice', title:ev.title, text:ev.text,
+      options:(ev.options || []).map(function(o, i) {
+        return { idx:i, label:o.label, kind:o.kind, frag:o.frag || 0, pct:o.pct || 1,
+                 risk:o.risk || 0, bad:o.bad || null, fight:!!o.fight };
+      }) };
+  }
+  return { type:'plain', title:ev.title, text:ev.text,
+    frag:ev.frag || 0, stone:ev.stone || 0, pct:ev.pct || 1 };
+}
+
+function wmRollEvent(r) {
+  var tier = wmFocusTier();
+  var abN = wmAbandonN();
+  var pen = wmRegionPenalty(r.id);
+  var ms = r.monsters || [];
+  var m = wmPick(ms.length ? ms : [{ name:'无名凶兽', tier:3, skill:'none' }]);
+  var land = wmPick(r.lands);
+  /* 专属池（约占全池 45%），按品质档位过滤 */
+  var evs = (window.WORLD_EVENTS_CONTENT && WORLD_EVENTS_CONTENT[r.id] && WORLD_EVENTS_CONTENT[r.id].events) || [];
+  var pool = evs.filter(function(e){ return (e.tier || 1) <= tier; });
+  if (pool.length && Math.random() < 0.45) {
+    var tot = pool.reduce(function(a, e){ return a + (e.weight || 3); }, 0);
+    var x = Math.random() * tot, picked = pool[0];
+    for (var i = 0; i < pool.length; i++) { x -= (pool[i].weight || 3); if (x <= 0) { picked = pool[i]; break; } }
+    return wmEvFromCustom(r, picked);
+  }
+  return wmEvGeneric(r, m, land, tier, abN, pen);
+}
+
+/* 进度推进 + 记账；满 100 只置「待终局」，不自动 done */
 function wmAddProgress(r, pct, logTxt) {
   var st = wmState();
   var ps = st.regions[r.id];
   ps.visits = (ps.visits || 0) + 1;
   ps.prog = Math.min(100, (ps.prog || 0) + pct);
-  var justDone = false;
-  if (ps.prog >= 100 && !ps.done) { ps.done = true; justDone = true; }
+  if (ps.prog >= 100 && !ps.done) ps.pendingFinal = true;
   if (logTxt) {
     st.log.unshift({ rid:r.id, t:Date.now(), txt:logTxt });
     st.log = st.log.slice(0, 40);
   }
   wmSaveState(st);
-  return justDone;
+  return !!ps.done;
 }
 
-/* 域探明：发奖励 + 解锁下一域 */
+/* 主线节点检查：按探索度 25/50/75/100 各触发一次，不重复弹 */
+function wmCheckStory(r) {
+  var st = wmState(), ps = st.regions[r.id];
+  var main = (r.story && r.story.main) || [];
+  for (var i = 0; i < main.length; i++) {
+    var node = main[i];
+    if (!ps.story.main[i] && (ps.prog || 0) >= node.at) {
+      ps.story.main[i] = true;
+      wmSaveState(st);
+      return { rid:r.id, ev:{ type:'story', node:i, story:node } };
+    }
+  }
+  return null;
+}
+
+/* 域探明：发奖励 + 解锁下一域（仅终局打赢后调用） */
 function wmCompleteRegion(r) {
   var idx = wmIndex(r.id);
   var frag = 15 + idx * 5, stone = 2 + Math.floor(idx / 2);
   var item = Math.random() < 0.45 ? wmGiveItem() : null;
   wmAddFrag(frag); wmAddStone(stone);
+  var st = wmState(); st.regions[r.id].done = true; st.regions[r.id].pendingFinal = false; wmSaveState(st);
   var next = (idx + 1 < WORLD_REGIONS.length) ? WORLD_REGIONS[idx + 1] : null;
-  /* 页面内结算卡（战斗结算层只在战斗视图里可见，故不走它） */
   WM_DONE = { rid:r.id, frag:frag, stone:stone,
               itemName: item ? item.name : '',
               next: next ? next.id : null, nextName: next ? next.name : '' };
@@ -15952,63 +16814,129 @@ function wmRoam(regionId) {
   var st = wmState(); wmRefreshActions(st);
   var ps = st.regions[r.id];
   if (ps.done) { wmSaveState(st); if (typeof showToast === 'function') showToast('此域已探明，可往下一域', 'info'); return; }
-  if (st.act.n <= 0) { wmSaveState(st); if (typeof showToast === 'function') showToast('行动力不足，约 ' + wmNextActionIn() + ' 分钟后恢复 1 点', 'error'); renderRegionDetail(); return; }
-  st.act.n -= 1;
-  st.act.ts = st.act.ts || Date.now();
+  var remain = Math.max(0, wmFocusActions() - st.act.spent);
+  if (remain <= 0) { wmSaveState(st); if (typeof showToast === 'function') showToast('先专注 ' + WM_FOCUS_PER_ACT + ' 分钟，方可再游历', 'error'); renderRegionDetail(); return; }
+  st.act.spent += 1;
   wmSaveState(st);
-  WM_PENDING = { rid:r.id, ev:wmRollEvent(r) };
+  var ev = wmRollEvent(r);
+  /* 支线缘分：8~10% 独立触发一次，不额外耗行动力 */
+  var sideArr = (r.story && r.story.side) || [];
+  var undoneSide = [];
+  sideArr.forEach(function(nd, i){ if (!ps.story.side[i]) undoneSide.push(i); });
+  if (!ps.done && undoneSide.length && Math.random() < 0.09) {
+    var si = wmPick(undoneSide);
+    ps.story.side[si] = true;
+    wmSaveState(st);
+    WM_PENDING = { rid:r.id, ev:{ type:'side', node:si, story:sideArr[si] } };
+  } else {
+    WM_PENDING = { rid:r.id, ev:ev };
+  }
   renderRegionDetail();
   wmScrollToEvent();
 }
 
-/* 结算事件（auto==='flee' 表示绕行/压心魔） */
-function wmSettle(flee) {
+/* 结算事件（flee 表示绕行/压心魔；choiceIdx 为抉择序号） */
+function wmSettle(choiceIdx) {
   var p = WM_PENDING;
   if (!p) return;
   var r = wmGetRegion(p.rid);
+  if (!r) return;
   var ev = p.ev;
-  var stepPct = Math.max(6, Math.round(100 / (r.steps || 8)));
-  var txt = '', pct = stepPct;
+  var coef = wmTierCoef();
+  var stepPct = wmStepPct(r);
+  var txt = '', pct = 0, frag = 0, stone = 0, cult = 0, extraNote = '';
+
   if (ev.type === 'beast') {
-    if (flee !== 'flee') return;
+    if (choiceIdx !== 'flee') return;
     txt = '绕开' + ev.mon.name + '，从侧谷穿行过去';
-    pct = Math.round(stepPct * 0.5);
+    pct = stepPct * 0.5;
   } else if (ev.type === 'xinmo') {
-    if (flee !== 'flee') return;
+    if (choiceIdx !== 'flee') return;
     txt = '强压心魔，硬走过这一程';
-    pct = Math.round(stepPct * 0.4);
+    pct = stepPct * 0.4;
   } else if (ev.type === 'loot') {
-    wmAddFrag(ev.frag);
-    txt = '拾得灵玉碎片 ×' + ev.frag;
+    frag = ev.frag || 0; txt = '拾得灵玉碎片 ×' + frag; pct = stepPct;
   } else if (ev.type === 'stone') {
-    wmAddStone(ev.stone);
-    txt = '剑石 +' + ev.stone;
+    stone = ev.stone || 0; txt = '剑石 +' + stone; pct = stepPct;
   } else if (ev.type === 'npc') {
-    wmAddFrag(2);
-    txt = '与' + ev.npc + '攀谈，得线索与薄礼';
+    frag = 2; txt = '与' + ev.npc + '攀谈，得线索与薄礼'; pct = stepPct;
   } else if (ev.type === 'boon') {
-    var cult = 20 + Math.floor(Math.random() * 30);
-    wmAddCultivation(cult);
-    pct = stepPct * 2;
-    txt = '奇遇加身，修为 +' + cult + ' 分钟';
+    cult = 20 + Math.floor(Math.random() * 30);
+    pct = stepPct * 2; txt = '奇遇加身，修为 +' + cult + ' 分钟';
+  } else if (ev.type === 'plain') {
+    frag = ev.frag || 0; stone = ev.stone || 0;
+    pct = stepPct * (ev.pct || 1); txt = ev.title;
+  } else if (ev.type === 'choice') {
+    var opt = ev.options[choiceIdx];
+    if (!opt) return;
+    if (opt.kind === 'safe') {
+      frag = opt.frag || 0; pct = stepPct * (opt.pct || 1); txt = ev.title + ' · 稳妥行事';
+    } else {
+      if (opt.fight) { WM_PENDING = p; wmFightChoice(p.rid); return; }
+      if (opt.risk > 0 && Math.random() < opt.risk) {
+        var bad = opt.bad || {};
+        pct = stepPct * (bad.pct || 0); frag = bad.frag || 0;
+        extraNote = bad.note || '行差踏错，折损了些收获';
+        txt = ev.title + ' · ' + extraNote;
+      } else {
+        frag = opt.frag || 0; pct = stepPct * (opt.pct || 1); txt = ev.title + ' · 险中得利';
+      }
+    }
+  } else if (ev.type === 'side') {
+    var rw = (ev.story && ev.story.reward) || {};
+    frag = rw.frag || 0; stone = rw.stone || 0;
+    txt = ev.story.title + '（支线）';
+  } else if (ev.type === 'story') {
+    wmSettleStory(r, ev, choiceIdx);
+    return;
   } else {
-    txt = '沿途无事，略作调息';
+    txt = '沿途无事，略作调息'; pct = stepPct * 0.5;
+  }
+
+  WM_PENDING = null;
+  if (frag > 0) wmAddFrag(Math.max(1, Math.round(frag * coef)));
+  if (stone > 0) wmAddStone(Math.max(1, Math.round(stone * coef)));
+  if (cult > 0) wmAddCultivation(cult);
+  pct = Math.max(0, pct);
+  wmAddProgress(r, pct, txt + (pct > 0 ? '（探索度 +' + Math.round(pct) + '%）' : ''));
+  var sev = wmCheckStory(r);
+  renderRegionDetail();
+  if (sev) { WM_PENDING = sev; renderRegionDetail(); wmScrollToEvent(); }
+}
+
+/* 主线抉择：按域写入本域反噬；终局节点抉择后进入终局一战 */
+function wmSettleStory(r, ev, choiceIdx) {
+  var node = ev.story;
+  var opt = (node.choice || [])[choiceIdx] || (node.choice || [])[0];
+  var gamble = opt && opt.kind === 'gamble';
+  var st = wmState(), ps = st.regions[r.id];
+  /* 反噬只由终局节点的抉择立下，普通节点的赌局不落本域代价 */
+  if (gamble && node.final) {
+    var pen = ps.penalty || {};
+    if (r.id === 'shenjian') pen.ownDebt = true;
+    if (r.id === 'youming') pen.ownName = true;
+    if (r.id === 'beihuang' || r.id === 'zhongzhou' || r.id === 'donghai') pen.bonusTier = true;
+    ps.penalty = pen;
+    wmSaveState(st);
   }
   WM_PENDING = null;
-  var done = wmAddProgress(r, pct, txt + '（探索度 +' + pct + '%）');
   renderRegionDetail();
-  if (done) wmCompleteRegion(r);
+  if (node.final) {
+    setTimeout(function(){ wmFightBoss(r.id); }, 260);
+  }
 }
 
 /* ---------- 域内凶兽试炼（复用现有战斗） ---------- */
 function wmFightMon(regionId, mon) {
   var r = wmGetRegion(regionId);
   if (!r || !mon) return;
+  var pen = wmRegionPenalty(regionId);
   var m = mon;
-  /* 域内试炼：敌人按 world 模式 R=TIER_REQ[tier]*0.8 反推，玩家走真实战力入口。 */
-  var tcfg = (typeof getTierConfig === 'function') ? getTierConfig(m.tier) : { name: m.tier + '阶' };
-  var stats = (typeof calcMonsterStats === 'function') ? calcMonsterStats({ tier: m.tier, name: m.name }, { mode: 'world' })
-            : { maxHp: 300, attack: 30, tierName: tcfg.name };
+  var fightTier = Math.min(10, (m.tier || 3) + (pen.tierAdd || 0));
+  var tcfg = (typeof getTierConfig === 'function') ? getTierConfig(fightTier) : { name: fightTier + '阶' };
+  var stats = (typeof calcMonsterStats === 'function')
+    ? calcMonsterStats({ tier:fightTier, name:m.name }, { mode:'world' })
+    : { maxHp: 300, attack: 30, tierName:tcfg.name };
   stats.tierName = tcfg.name || stats.tierName;
   var skillFn = (typeof skillFromPreset === 'function') ? skillFromPreset(m.skill) : null;
   var monObj = {
@@ -16019,24 +16947,26 @@ function wmFightMon(regionId, mon) {
     attack: stats.attack,
     image: WORLD_MONSTER_IMG,
     skill: skillFn,
-    tier: m.tier,
+    tier: fightTier,
     difficulty: stats.tierName
   };
   startBattle(monObj, {
     context: 'world', mode: 'world', useRealPower: true,
     note: r.name + ' · ' + r.tag,
     onWin: function(bs) {
-      var stepPct = Math.max(6, Math.round(100 / (r.steps || 8)));
-      var frag = 3 + Math.floor(r.order / 2);
+      var coef = wmTierCoef();
+      var stepPct = wmStepPct(r);
+      var frag = Math.max(1, Math.round((3 + Math.floor(r.order / 2)) * coef));
       wmAddFrag(frag);
-      var done = wmAddProgress(r, stepPct * 2, '伏诛' + m.name + '（探索度 +' + (stepPct * 2) + '%）');
+      var pct = stepPct * 2 * coef;
+      wmAddProgress(r, pct, '伏诛' + m.name + '（探索度 +' + Math.round(pct) + '%）');
+      var sev = wmCheckStory(r);
       if (typeof showBattleOverlay === 'function') showBattleOverlay(r.name + ' · 斩获', m.name + '已伏诛，' + r.tag.split(' · ')[0] + '一带略定',
         '<div class="result-stat-row"><span class="label">凶兽</span><span class="value">' + m.name + '（' + stats.tierName + '）</span></div>' +
         '<div class="result-stat-row"><span class="label">回合</span><span class="value">' + bs.round + '</span></div>' +
-        '<div class="result-stat-row"><span class="label">收获</span><span class="value">碎片 +' + frag + '　探索度 +' + (stepPct * 2) + '%</span></div>',
-        done ? [{ label:'回本域', action:"wmGo('region')", primary:true }]
-             : [{ label:'回本域', action:"wmGo('region')", primary:true }, { label:'再战一场', action:"wmFight('" + regionId + "',0)" }]);
-      if (done) setTimeout(function() { wmCompleteRegion(r); }, 340);
+        '<div class="result-stat-row"><span class="label">收获</span><span class="value">碎片 +' + frag + '　探索度 +' + Math.round(pct) + '%</span></div>',
+        [{ label:'回本域', action:"wmGo('region')", primary:true }, { label:'再战一场', action:"wmFight('" + regionId + "',0)" }]);
+      if (sev) WM_PENDING = sev;
     },
     onLose: function(bs) {
       if (typeof showBattleOverlay === 'function') showBattleOverlay(r.name + ' · 退守', m.name + '凶焰太盛，先专注再来',
@@ -16045,6 +16975,10 @@ function wmFightMon(regionId, mon) {
         [{ label:'回本域', action:"wmGo('region')", primary:true }]);
     }
   });
+  /* 本域攻罚：只作用本场战斗玩家攻击，离域即解 */
+  if (pen.atkMult !== 1 && typeof battleState !== 'undefined' && battleState && battleState.player) {
+    battleState.player.attack = Math.max(1, Math.floor(battleState.player.attack * pen.atkMult));
+  }
 }
 
 function wmFight(regionId, idx) {
@@ -16061,6 +16995,58 @@ function wmFightEvent(regionId) {
   wmFightMon(regionId, p.ev.mon);
 }
 
+/* 抉择事件里的「直接开战」 */
+function wmFightChoice(regionId) {
+  var p = WM_PENDING;
+  if (!p || !p.ev || p.ev.type !== 'choice') return;
+  var r = wmGetRegion(regionId);
+  if (!r) return;
+  var ms = r.monsters || [];
+  var m = wmPick(ms.length ? ms : [{ name:'无名凶兽', tier:3, skill:'none' }]);
+  WM_PENDING = null;
+  wmFightMon(regionId, m);
+}
+
+/* ---------- 终局 BOSS ---------- */
+function wmFightBoss(regionId) {
+  var r = wmGetRegion(regionId);
+  if (!r) return;
+  var main = (r.story && r.story.main) || [];
+  var finalNode = main[main.length - 1] || {};
+  var bossCfg = finalNode.boss || {};
+  var strongest = r.monsters[r.monsters.length - 1];
+  var bossTier = Math.min(10, (strongest ? strongest.tier : (bossCfg.tier || 3)) + 1);
+  var bossObj = { name:bossCfg.name || (r.name + '之主'), tier:bossTier, skill:bossCfg.skill || 'enrage' };
+  var stats = (typeof calcMonsterStats === 'function')
+    ? calcMonsterStats(bossObj, { mode:'boss', reqFocus:WM_BOSS_R, rounds:12, hpMult:WM_BOSS_HP_MULT, atkMult:WM_BOSS_ATK_MULT })
+    : { maxHp: 500, attack: 50, tierName:'终局' };
+  var tcfg = (typeof getTierConfig === 'function') ? getTierConfig(bossTier) : { name:bossTier + '阶' };
+  stats.tierName = tcfg.name || stats.tierName;
+  var skillFn = (typeof skillFromPreset === 'function') ? skillFromPreset(bossCfg.skill) : null;
+  var monObj = {
+    id: 'boss_' + regionId, monsterId: 'boss_' + regionId,
+    name: bossObj.name, maxHp: stats.maxHp, attack: stats.attack,
+    image: WORLD_MONSTER_IMG, skill: skillFn, tier: bossTier, difficulty: stats.tierName
+  };
+  startBattle(monObj, {
+    context:'world', mode:'boss', useRealPower:true, rounds:12,
+    hpMult:(window.__bossHpMult||WM_BOSS_HP_MULT), atkMult:(window.__bossAtkMult||WM_BOSS_ATK_MULT),
+    note:'终局 · 需专注 ' + WM_BOSS_R + ' 分钟以上',
+    onWin: function(bs) {
+      wmCompleteRegion(r);
+    },
+    onLose: function(bs) {
+      var focus = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+      var diff = Math.max(0, WM_BOSS_R - focus);
+      if (typeof showBattleOverlay === 'function') showBattleOverlay(r.name + ' · 终局暂退',
+        bossObj.name + '压下阵来，此域仍待终局',
+        '<div class="result-stat-row"><span class="label">今日专注</span><span class="value">' + focus + ' 分钟，尚差 ' + diff + ' 分钟</span></div>' +
+        '<div class="result-stat-row"><span class="label">进度</span><span class="value">探索度保留，可再战终局</span></div>',
+        [{ label:'回本域', action:"wmGo('region')", primary:true }]);
+    }
+  });
+}
+
 /* ---------- 总图 ---------- */
 function renderWorldMap() {
   var box = document.getElementById('worldmapContent');
@@ -16070,8 +17056,10 @@ function renderWorldMap() {
 
   h += '<div class="wm-top">';
   h += '<div class="wm-title">十域总图<em>前秦修仙大陆 · 逐域探明</em></div>';
+  var remainAct = Math.max(0, wmFocusActions() - st.act.spent);
   h += '<div class="wm-progress">已探明 <b>' + wmDoneCount() + '</b>/' + WORLD_REGIONS.length + ' 域' +
-       '<span class="wm-act-mini">行动 <b>' + st.act.n + '</b>/' + WM_ACT_MAX + '</span></div>';
+       '<span class="wm-act-mini">行动力 <b>' + remainAct + '</b>/' + WM_ACT_MAX + '</span>' +
+       '<button class="wm-btn wm-guide-btn" onclick="wmOpenGuide()"><i>游</i>游历须知</button></div>';
   h += '</div>';
 
   h += '<div class="wm-main">';
@@ -16109,7 +17097,7 @@ function renderWorldMap() {
   WORLD_REGIONS.forEach(function(r) {
     var ps = st.regions[r.id];
     var unlocked = wmUnlocked(r.id);
-    var sub = !unlocked ? '未开启' : ps.done ? '已探明' : (Math.round(ps.prog) + '%');
+    var sub = !unlocked ? '未开启' : ps.done ? '已探明' : (ps.pendingFinal ? '待终局' : (Math.round(ps.prog) + '%'));
     var tip = !unlocked ? ('需先探明' + (wmPrev(r.id) ? wmPrev(r.id).name : '前域')) : (r.name + ' · ' + r.tag);
     h += '<div class="wm-side-item' + (unlocked ? '' : ' locked') + (ps.done ? ' visited' : '') + '" title="' + tip + '" onclick="wmOpen(\'' + r.id + '\')">' +
          '<i>' + (unlocked ? r.seal : '封') + '</i><span class="nm">' + r.name + '</span>' +
@@ -16128,6 +17116,7 @@ function renderWorldMap() {
 
   h += '</div>';
   box.innerHTML = h;
+  setTimeout(wmMaybeAutoGuide, 150);
 }
 
 /* ---------- 进入某一域 ---------- */
@@ -16158,6 +17147,58 @@ function wmGo(view) {
 
 function wmBackToMap() { navigate('worldmap'); }
 
+/* ---------- 游历须知弹层（总图按钮 / 域内折叠条共用同一渲染） ---------- */
+function wmGuideSections() {
+  return [
+    { t:'一 · 行动力', d:'今日每专注 ' + WM_FOCUS_PER_ACT + ' 分钟得 1 点，上限 ' + WM_ACT_MAX + ' 点；用掉不复生，次日清零。专注不够，地图推不动。' },
+    { t:'二 · 游历', d:'点「游历此地」耗 1 点行动力，遇一事。凶兽拦路可「交锋」或「绕行」；碎片、剑石、修为皆入囊中。' },
+    { t:'三 · 探索度', d:'一域约需游历二十次。每次推进四到六成中的一小截，战斗得胜与奇遇翻倍，绕行只记一半。满 100% 即「待终局」。' },
+    { t:'四 · 品质', d:'专注越久，所遇越大。不足六十分钟只见杂事；六十分钟起才遇凶兽修士；一百五十分钟开奇遇；三百分钟以上见秘境与传承，探索与赏赐最多再添五成。' },
+    { t:'五 · 域志', d:'每域有四个主线节点，随探索度 25%、50%、75%、100% 依次开启；另有两桩支线，全看缘分。十域须逐域探明，前一域不通，后一域不开。' },
+    { t:'六 · 终局', d:'探明不等于了结。域末有终局一战，须当日专注 ' + WM_BOSS_R + ' 分钟以上方有胜算；胜则此域尽入版图，败则留待他日再战，进度不丢。' },
+    { t:'七 · 反噬', d:'个别域有代价：剑债、记名、放封印，只在本域生效，离域即解，不累及他处。' }
+  ];
+}
+function wmGuideModal() {
+  var el = document.getElementById('wmGuideModal');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'wmGuideModal';
+    el.className = 'wm-guide-modal';
+    el.innerHTML =
+      '<div class="wm-guide-card">' +
+        '<button class="wm-guide-x" aria-label="关闭">×</button>' +
+        '<div class="wm-guide-h">十域总图 · 游历须知</div>' +
+        '<div class="wm-guide-body"></div>' +
+        '<div class="wm-guide-f"><button class="wm-btn" onclick="wmCloseGuide()">知道了</button></div>' +
+        '<span class="wm-guide-corner tl"></span><span class="wm-guide-corner tr"></span>' +
+        '<span class="wm-guide-corner bl"></span><span class="wm-guide-corner br"></span>' +
+      '</div>';
+    document.body.appendChild(el);
+    el.querySelector('.wm-guide-x').addEventListener('click', wmCloseGuide);
+  }
+  return el;
+}
+function wmOpenGuide() {
+  var el = wmGuideModal();
+  var body = el.querySelector('.wm-guide-body');
+  body.innerHTML = wmGuideSections().map(function(s) {
+    return '<div class="wm-gd"><div class="wm-gd-h"><i>印</i><span>' + s.t + '</span></div><p>' + s.d + '</p></div>';
+  }).join('');
+  el.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function wmCloseGuide() {
+  var el = document.getElementById('wmGuideModal');
+  if (el) el.classList.remove('open');
+  document.body.style.overflow = '';
+  try { localStorage.setItem(WM_GUIDE_KEY, '1'); } catch (e) {}
+}
+function wmMaybeAutoGuide() {
+  try { if (localStorage.getItem(WM_GUIDE_KEY)) return; } catch (e) { return; }
+  wmOpenGuide();
+}
+
 /* ---------- 域境详情 ---------- */
 function renderRegionDetail() {
   var box = document.getElementById('regionContent');
@@ -16168,7 +17209,14 @@ function renderRegionDetail() {
   var ps = st.regions[r.id];
   var prog = Math.min(100, Math.round(ps.prog || 0));
   var locked = !wmUnlocked(r.id);
-  var act = st.act.n;
+  var act = Math.max(0, wmFocusActions() - st.act.spent);
+  var focus = ((typeof getTodayFocus === 'function') ? getTodayFocus() : 0) || 0;
+  var tier = wmFocusTier();
+  var coef = wmTierCoef();
+  var coefPct = Math.round((coef - 1) * 100);
+  var tierLabel = 'T' + tier + (coefPct > 0 ? '（探索 +' + coefPct + '%）' : '（暂无加成）');
+  var abN = wmAbandonN();
+  var pen = wmRegionPenalty(r.id);
 
   var clearedSects = {};
   try { clearedSects = JSON.parse(localStorage.getItem('xinmo_sector_cleared') || '{}'); } catch (e) {}
@@ -16191,6 +17239,14 @@ function renderRegionDetail() {
 
   h += '<div class="rg-desc">' + r.desc + '</div>';
 
+  /* 品质 / 心魔躁动 / 本域反噬 / 须知入口 */
+  h += '<div class="rg-quality">今日专注 ' + focus + ' 分钟 · 游历品质 ' + tierLabel + '</div>';
+  if (abN > 0) h += '<div class="rg-abandon cinnabar">今日心魔躁动 ×' + abN + '（中途中断 ' + abN + ' 次）· 今日心魔易起，坐穿一次可平</div>';
+  if (pen.atkMult < 1) h += '<div class="rg-penalty">剑债未偿 · 本域攻 -12%（离域即解）</div>';
+  if (pen.xinmoAdd > 0) h += '<div class="rg-penalty">名下有名 · 本域心魔 +12%（离域即解）</div>';
+  if (pen.tierAdd > 0) h += '<div class="rg-penalty">本域凶兽与终局 +1 档（离域即解）</div>';
+  h += '<div class="rg-guide" onclick="wmOpenGuide()"><span>ⓘ 游历须知</span><em>点开查看行动力、品质、终局与反噬规矩</em></div>';
+
   /* 探明结算卡（页面内，不走战斗结算层） */
   if (WM_DONE && WM_DONE.rid === r.id) {
     var dn = WM_DONE;
@@ -16209,21 +17265,7 @@ function renderRegionDetail() {
 
   /* 当前游历事件（放在探索度之上，点完游历立刻能看到） */
   if (WM_PENDING && WM_PENDING.rid === r.id) {
-    var ev = WM_PENDING.ev;
-    h += '<div class="rg-event rg-ev-' + ev.type + '">';
-    h += '<div class="rg-ev-h"><i></i>' + ev.title + '</div>';
-    h += '<div class="rg-ev-t">' + ev.text + '</div>';
-    if (ev.type === 'beast' || ev.type === 'xinmo') {
-      h += '<div class="rg-ev-b">';
-      h += '<button class="rg-ev-btn primary" onclick="wmFightEvent(\'' + r.id + '\')">交锋</button>';
-      h += '<button class="rg-ev-btn" onclick="wmSettle(\'flee\')">绕行</button>';
-      h += '</div>';
-    } else {
-      h += '<div class="rg-ev-b"><button class="rg-ev-btn primary" onclick="wmSettle()">' +
-           (ev.type === 'loot' ? '收下碎玉' : ev.type === 'stone' ? '收好剑石' : ev.type === 'npc' ? '谢过指点' : ev.type === 'boon' ? '引气入体' : '继续前行') +
-           '</button></div>';
-    }
-    h += '</div>';
+    h += wmRenderEventCard(r, WM_PENDING.ev);
   }
 
   /* 探索度 + 行动力 + 唯一入口：游历此地 */
@@ -16231,15 +17273,23 @@ function renderRegionDetail() {
     h += '<div class="rg-lock">此域尚未开启 · 需先探明 ' + (wmPrev(r.id) ? wmPrev(r.id).name : '前域') + '</div>';
   } else {
     h += '<div class="rg-explore">';
-    h += '<div class="rg-explore-h"><span>域内探索度</span><b>' + (ps.done ? '已探明' : prog + '%') + '</b>' +
+    h += '<div class="rg-explore-h"><span>域内探索度</span><b>' + (ps.done ? '已探明' : ps.pendingFinal ? '待终局' : prog + '%') + '</b>' +
          '<em>' + Math.min(ps.visits || 0, r.steps) + '/' + r.steps + ' 次游历</em></div>';
     h += '<div class="rg-bar"><i style="width:' + prog + '%"></i></div>';
     h += '<div class="rg-explore-b">';
-    h += '<span class="rg-act">行动力 <b>' + act + '</b>/' + WM_ACT_MAX + (act < WM_ACT_MAX ? '（约 ' + wmNextActionIn() + ' 分钟 +1）' : '') + '</span>';
-    h += ps.done
-      ? '<span class="rg-done-tip">已探明 · 下一域已开</span>'
-      : '<button class="rg-roam" onclick="wmRoam(\'' + r.id + '\')"' + (act > 0 ? '' : ' disabled') + '>' + (act > 0 ? '游历此地' : '行动力不足') + '</button>';
-    h += '</div></div>';
+    h += '<span class="rg-act">行动力 <b>' + act + '</b>/' + WM_ACT_MAX + '（每专注 ' + WM_FOCUS_PER_ACT + ' 分钟 +1）</span>';
+    if (ps.done) {
+      h += '<span class="rg-done-tip">已探明 · 下一域已开</span>';
+    } else if (ps.pendingFinal) {
+      h += '<button class="rg-roam" onclick="wmFightBoss(\'' + r.id + '\')">再战终局</button>';
+    } else {
+      h += '<button class="rg-roam" onclick="wmRoam(\'' + r.id + '\')"' + (act > 0 ? '' : ' disabled') + '>' + (act > 0 ? '游历此地' : '先专注 ' + WM_FOCUS_PER_ACT + ' 分钟') + '</button>';
+    }
+    h += '</div>';
+    if (!ps.done) h += '<div class="rg-final-tip">终局 · 需专注 ' + WM_BOSS_R + ' 分钟以上</div>';
+    h += '</div>';
+
+    h += wmRenderChronicle(r, ps);
   }
 
   /* 游历见闻 */
@@ -16284,14 +17334,6 @@ function renderRegionDetail() {
   r.lands.forEach(function(l) { h += '<span class="rg-land"><i></i>' + l + '</span>'; });
   h += '</div></div>';
 
-  h += '<div class="rg-sec"><div class="rg-sec-h">可去之处</div><div class="rg-gates">';
-  r.gates.forEach(function(g) {
-    var cfg = WORLD_GATES[g];
-    if (!cfg) return;
-    h += '<div class="rg-gate" onclick="wmGo(\'' + g + '\')"><span class="gi">' + cfg.icon + '</span>' + cfg.label + '</div>';
-  });
-  h += '</div></div>';
-
   h += '<div class="rg-back">';
   h += '<button class="wm-btn" onclick="wmBackToMap()">‹ 返回总图</button>';
   h += '</div>';
@@ -16299,6 +17341,51 @@ function renderRegionDetail() {
   box.innerHTML = h;
   setTimeout(wmFitHero, 0);
   setTimeout(wmFitHero, 140);
+}
+
+/* 事件卡渲染：通用 / 专属抉择 / 主线 / 支线 */
+function wmRenderEventCard(r, ev) {
+  var h = '<div class="rg-event rg-ev-' + ev.type + '">';
+  var title = ev.title || (ev.story && ev.story.title) || '';
+  var text = ev.text || (ev.story && ev.story.text) || '';
+  h += '<div class="rg-ev-h"><i></i>' + title + '</div>';
+  h += '<div class="rg-ev-t">' + text + '</div>';
+  h += '<div class="rg-ev-b">';
+  if (ev.type === 'beast' || ev.type === 'xinmo') {
+    h += '<button class="rg-ev-btn primary" onclick="wmFightEvent(\'' + r.id + '\')">交锋</button>';
+    h += '<button class="rg-ev-btn" onclick="wmSettle(\'flee\')">绕行</button>';
+  } else if (ev.type === 'choice') {
+    (ev.options || []).forEach(function(o, i) {
+      h += '<button class="rg-ev-btn' + (o.kind === 'safe' ? '' : ' primary') + '" onclick="wmSettle(' + i + ')">' + o.label + '</button>';
+    });
+  } else if (ev.type === 'story') {
+    (ev.story.choice || []).forEach(function(o, i) {
+      h += '<button class="rg-ev-btn' + (o.kind === 'safe' ? '' : ' primary') + '" onclick="wmSettle(' + i + ')">' + o.label + '</button>';
+    });
+  } else if (ev.type === 'side') {
+    h += '<button class="rg-ev-btn primary" onclick="wmSettle()">收下酬劳</button>';
+  } else {
+    var label = ev.type === 'loot' ? '收下碎玉' : ev.type === 'stone' ? '收好剑石' : ev.type === 'npc' ? '谢过指点' : ev.type === 'boon' ? '引气入体' : '继续前行';
+    h += '<button class="rg-ev-btn primary" onclick="wmSettle()">' + label + '</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+/* 域志：主线四节点 + 支线进度 */
+function wmRenderChronicle(r, ps) {
+  var main = (r.story && r.story.main) || [];
+  var side = (r.story && r.story.side) || [];
+  var h = '<div class="rg-sec"><div class="rg-sec-h">域志<em>主线节点 · 支线缘分</em></div>';
+  h += '<div class="rg-story-main">';
+  main.forEach(function(node, i) {
+    var on = !!ps.story.main[i];
+    h += '<div class="rg-node' + (on ? ' on' : '') + '"><i>' + (i + 1) + '</i><span>' + node.title + '</span></div>';
+  });
+  h += '</div>';
+  var sideDone = ps.story.side.filter(Boolean).length;
+  h += '<div class="rg-story-side">支线已完成 <b>' + sideDone + '</b>/' + side.length + '</div></div>';
+  return h;
 }
 
 /* 按域中心把总图局部放大成 hero 背景 */
@@ -16352,6 +17439,18 @@ window.wmBackToMap = wmBackToMap;
 window.renderWorldMap = renderWorldMap;
 window.renderRegionDetail = renderRegionDetail;
 window.wmState = wmState;
+window.wmFightBoss = wmFightBoss;
+window.wmFightChoice = wmFightChoice;
+window.wmRollEvent = wmRollEvent;
+window.wmFocusActions = wmFocusActions;
+window.wmFocusTier = wmFocusTier;
+window.wmRegionPenalty = wmRegionPenalty;
+window.wmAbandonN = wmAbandonN;
+window.wmOpenGuide = wmOpenGuide;
+window.wmCloseGuide = wmCloseGuide;
+window.WM_BOSS_R = WM_BOSS_R;
+window.__wmPending = function(){ return WM_PENDING; };
+window.wmUnlocked = wmUnlocked;
 
 /* ---------- 卷轴标题/尺寸同步（不改动外壳 TITLES 表） ---------- */
 function wmSyncSheet(v) {

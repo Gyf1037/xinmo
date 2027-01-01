@@ -2,7 +2,7 @@
 //  心魔试炼 · Service Worker（离线缓存）
 //  更新游戏后：重新部署全部文件，打开页面两次即可完成替换
 // ============================================================
-const CACHE_NAME = 'xinmo-shilian-v3';
+const CACHE_NAME = 'xinmo-shilian-v4';
 const PRECACHE = [
   './心魔试炼.html',
   './manifest.json',
