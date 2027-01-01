@@ -136,7 +136,7 @@ body.sheet-open #hud>*{pointer-events:none}
 
 /* 左右竖排栏 */
 .rail{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
-.rail.left{left:10px}
+.rail.left{left:calc(10px + max(env(safe-area-inset-left), 12px))}
 .rail.right{right:10px}
 .rail-item{
   display:flex;align-items:center;gap:6px;cursor:pointer;position:relative;
@@ -182,6 +182,33 @@ body.sheet-open #hud>*{pointer-events:none}
 }
 .round-btn.cinnabar{background:radial-gradient(circle at 36% 28%,#c1483c,#7d241d 78%)}
 .round-btn .sub{position:absolute;bottom:-16px;font-size:9.5px;letter-spacing:1px;color:#c9b58c;white-space:nowrap}
+.round-btn.save .rb-ico{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:18px;height:18px;display:block;background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none;opacity:.92}
+.round-btn.save .rb-ico-save{background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W30cbmehkoTa78x66bYcJZV2n4b') !important}
+
+/* 存档独立弹层（z-index 压过卷轴层 40） */
+.save-modal{
+  position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 45%,rgba(10,8,7,.5),rgba(6,5,4,.82));
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .26s ease;
+}
+.save-modal.open{opacity:1;pointer-events:auto}
+.save-modal-card{
+  position:relative;width:min(420px,92vw);max-height:80vh;border-radius:16px;
+  background:linear-gradient(178deg,#faf3e2 0%,#f2e6c9 46%,#ecdcbb 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:0 26px 70px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.5);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(14px) scale(.985);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .26s ease;
+}
+.save-modal.open .save-modal-card{transform:translateY(0) scale(1)}
+.save-modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.save-modal-body{padding:4px 16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.save-stats{
+  font-size:11px;color:#7d6b4e;line-height:1.7;margin-bottom:10px;padding:8px 10px;
+  border:1px dashed rgba(160,124,66,.4);border-radius:10px;background:rgba(255,255,255,.28);
+}
+.save-stats b{color:#8a6220}
 
 .train{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
 .eff{
@@ -215,25 +242,6 @@ body.sheet-open #hud>*{pointer-events:none}
   background:var(--cinnabar);transform:translate(-2px,4px);
   box-shadow:0 0 6px rgba(168,56,47,.8);
 }
-
-/* 底部提示条（世界聊天式） */
-.ticker{
-  position:absolute;left:66px;bottom:14px;max-width:min(42vw,430px);
-  display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;
-  border-radius:16px;background:rgba(20,18,16,.62);
-  border:1px solid rgba(201,161,90,.4);backdrop-filter:blur(4px);
-  cursor:pointer;
-}
-.ticker .tag{
-  width:24px;height:24px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
-  background:linear-gradient(180deg,#3c7a63,#245345);border:1px solid rgba(201,161,90,.5);
-  font-family:"Noto Serif SC",serif;font-size:11px;color:#eaf7ef;
-}
-.ticker .msg{
-  font-size:11.5px;color:#ded2b8;letter-spacing:.3px;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.ticker .msg b{color:#ffe2ac}
 
 /* ---------------- 卷轴面板层 ---------------- */
 #sheetLayer{
@@ -400,7 +408,7 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
   gap:10px;align-items:start;
 }
-.home-col{display:flex;flex-direction:column;min-width:0}
+.home-col{display:flex;flex-direction:column;min-width:0;justify-content:flex-start}
 .hero-date{
   font-family:"Noto Serif SC",serif;font-size:11px;letter-spacing:2px;color:#8a7350;
   text-align:center;margin:0 0 8px;
@@ -536,19 +544,42 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 .history-table tr:hover td{background:rgba(255,255,255,.4)}
 
 /* 宗门 / 擂台 / 周目 卡片 */
-.sector-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+/* 宗门列表：横幅式单列卡（徽记 84 · 卡高 112 · 唯一主操作「入山」） */
+.sector-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}
 .sector-card{
-  background:var(--bg-panel);border:1px solid var(--border-gold-strong);border-radius:11px;
-  padding:10px;cursor:pointer;transition:transform .16s ease,box-shadow .2s ease;
-  box-shadow:0 2px 8px rgba(120,90,40,.12),inset 0 1px 0 rgba(255,255,255,.7);
+  display:flex;align-items:center;gap:12px;height:112px;box-sizing:border-box;min-width:0;width:100%;overflow:hidden;
+  background:#fbf6e8;border:1px solid #c9a15a;border-radius:2px;
+  padding:12px 14px;cursor:pointer;
+  transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease;
+  box-shadow:inset 0 0 0 1px #fffdf6,0 2px 8px rgba(120,90,40,.10);
 }
-.sector-card:active{transform:scale(.985)}
-.sector-icon{font-size:16px;margin-bottom:4px}
-.sector-name{font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;letter-spacing:1px;color:#3b3125}
-.sector-desc{font-size:11px;color:#6d5c42;line-height:1.5;margin-top:3px}
-.sector-meta{font-size:10.5px;color:#8a7350;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
-.sector-progress{height:6px;border-radius:4px;background:rgba(120,92,44,.16);overflow:hidden;margin-top:6px;border:1px solid rgba(160,124,66,.3)}
-.sector-progress-bar{height:100%;background:linear-gradient(90deg,#4e8a78,#7fc0a6);box-shadow:0 0 6px rgba(78,138,120,.6)}
+.sector-card:active{transform:translateY(1px) scale(.995)}
+.sector-card.cleared{background:#fdfaf0}
+.sector-card .sector-icon{
+  width:84px;height:84px;flex:0 0 84px;border-radius:50%;overflow:hidden;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 34% 30%,#3a3327,#1b170f 72%);
+  border:2px solid rgba(201,161,90,.9);
+  box-shadow:0 2px 8px rgba(60,40,10,.28),inset 0 0 8px rgba(0,0,0,.5);
+}
+.sector-card .sector-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.sector-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sector-name{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;letter-spacing:1px;color:#3b3125;line-height:1.15}
+.sector-name .sc-done{font-family:inherit;font-size:11px;font-weight:400;color:#2f6a54;margin-left:6px;letter-spacing:0}
+.sector-desc{font-size:12px;color:#8b7a5d;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sector-meta{font-size:12px;color:#8a7350;display:flex;gap:10px;flex-wrap:nowrap;overflow:hidden;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sector-progress{height:4px;border-radius:2px;background:#e8dabb;overflow:hidden;margin-top:1px}
+.sector-progress-bar{height:100%;background:#a8382f;transition:width .3s ease-out}
+.sector-enter{
+  flex:0 0 auto;width:64px;height:32px;border-radius:16px;border:1px solid #8d2c25;
+  background:linear-gradient(180deg,#b3453a,#a8382f);color:#fff6e8;
+  font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 3px 9px rgba(141,44,37,.32),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.sector-enter:active{transform:translateY(1px);box-shadow:0 1px 4px rgba(141,44,37,.3)}
+.sector-card.locked{opacity:.45}
+.sector-card.locked .sector-enter{background:#c9c2b2;border-color:#b3a68d;color:#f6f1e4;box-shadow:none;cursor:not-allowed}
 
 .dungeon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
 .dungeon-card{
@@ -765,7 +796,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   .dock{height:62px;gap:14px}
   .round-btn{width:46px;height:46px;font-size:11px}
   .btn-main{padding:7px 30px;font-size:13.5px;letter-spacing:4px}
-  .ticker{max-width:38vw}
   .timer-display{font-size:32px}
   .sheet-body{padding:4px 12px 14px}
   .sheet::before{inset:5px}
@@ -902,10 +932,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 .round-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.15}
 .round-btn .sub{position:static;font-size:8.5px;letter-spacing:1px;color:#d9c49a;margin-top:1px}
 
-/* 提示条不压按钮 */
-.ticker{bottom:84px;left:14px;max-width:min(34vw,330px)}
-.ticker .msg{font-size:11px}
-
 /* 地图格高度可控 */
 .map-grid{grid-template-columns:repeat(10,minmax(0,1fr))}
 .map-cell{aspect-ratio:auto;height:clamp(26px,6.4vh,44px);font-size:12px}
@@ -998,9 +1024,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 /* 冒险地图区域标签压缩 */
 #view-adventure .btn-sm{height:32px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 
-/* 提示条移位，避让左右竖栏 */
-.ticker{left:104px;bottom:80px;max-width:min(30vw,300px)}
-
 /* 小屏两列收紧 */
 @media (max-height:420px){
   .prepare-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -1078,12 +1101,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   .social-placeholder{display:none}
 }
 
-/* 提示条下移，与底部按钮同高 */
-.ticker{bottom:18px;left:100px;max-width:min(31vw,310px)}
-
-/* 提示条最终位置：dock 上方，右侧 260px 内，避免压到突破钮 */
-.ticker{bottom:84px;left:104px;max-width:min(26vw,255px)}
-
 /* ================= 活画背景 v3：有机水纹 · 只在水体遮罩内 ================= */
 #scene .sky{background-color:#0c0a09}
 #scene .skywrap{position:absolute;inset:0;overflow:hidden}
@@ -1097,7 +1114,7 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   100%{transform:scale(1.048) translate3d(0,-.8%,0)}
 }
 #scene .stage{
-  position:absolute;left:50%;top:52%;
+  position:absolute;left:50%;top:38%;
   width:1280px;height:720px;margin:-374.4px 0 0 -640px;
   background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ox8vbOewtof0tyx6lbQcRVKVnmc");
   background-size:100% 100%;background-repeat:no-repeat;
@@ -3722,17 +3739,14 @@ body.extras-open .extras-btn{opacity:0; pointer-events:none;}
 }
 
 
-/* 宗门列表卡：用徽记实图替换 emoji */
+/* 宗门列表卡：徽记实图（84px，cover 裁切，不留黑边） */
 #sectorGrid .sector-card .sector-icon{
-  position:relative;display:flex;align-items:center;justify-content:center;
-  width:46px;height:46px;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,#3a3327,#1b170f 72%);
-  border:1px solid rgba(201,161,90,.65);
-  box-shadow:0 2px 8px rgba(60,40,10,.35),inset 0 0 8px rgba(0,0,0,.6);
+  width:84px;height:84px;flex:0 0 84px;border-radius:50%;
+  border:2px solid rgba(201,161,90,.9);
   overflow:hidden;
 }
 #sectorGrid .sector-card .sector-icon img{
-  width:100%;height:100%;object-fit:contain;display:block;
+  width:100%;height:100%;object-fit:cover;object-position:center;display:block;
 }
 
 /* 宗门总览 */
@@ -4106,6 +4120,21 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   requestAnimationFrame(probe);
 })();
 </script>
+<style id="xm-navback-css">
+/* 返回上一层：与关闭钮同一套金框圆钮，仅图标换成左箭头 */
+.sheet-tools .nav-back-btn{
+  width:34px;height:34px;border-radius:50%;cursor:pointer;display:none;
+  place-items:center;padding:0;
+  background:radial-gradient(circle at 36% 28%,#fdf6e5,#e8d8b6);
+  border:1.4px solid rgba(180,140,72,.95);
+  color:#7a5a26;
+  box-shadow:inset 0 0 0 1px rgba(255,252,240,.95),inset 0 0 0 2px rgba(190,150,86,.45),0 3px 10px rgba(0,0,0,.25);
+  transition:transform .16s ease;
+}
+.sheet-tools .nav-back-btn.on{display:grid}
+.sheet-tools .nav-back-btn:active{transform:scale(.92)}
+.sheet-tools .nav-back-btn svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
 </head>
 <body>
 <!-- ============ 场景层 ============ -->
@@ -4202,21 +4231,47 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   </div>
 
   <!-- 底部 -->
-  <div class="ticker" onclick="openPanel('home')">
-    <div class="tag">言</div>
-    <div class="msg" id="hudTicker">心魔在暗处窥伺，先把今日三事做完。</div>
-  </div>
   <div class="dock">
     <div style="position:relative">
       <div class="round-btn" onclick="openPanel('home')">突破<span class="sub">证道</span></div>
     </div>
     <div class="train">
-      <div class="eff">今日专注 <b id="hudFocus2">0</b> 分 · 修为 <b id="hudTotal">0</b> 万</div>
+      <div class="eff">今日专注 <b id="hudFocus2">0</b> 分</div>
       <button class="btn-main" onclick="openPanel('home')">开始修炼</button>
       <div class="tassel"></div>
     </div>
     <div style="position:relative">
       <div class="round-btn cinnabar" onclick="openPanel('prepare')">挑战<span class="sub">凶兽</span></div>
+    </div>
+    <div style="position:relative">
+      <div class="round-btn save" onclick="openSaveModal()"><span class="rb-ico rb-ico-save"></span>存档<span class="sub">备份</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 存档独立弹层（独立于卷轴层） ============ -->
+<div class="save-modal" id="saveModal" onclick="if(event.target===this)closeSaveModal()">
+  <div class="save-modal-card">
+    <div class="save-modal-head">
+      <div class="panel-title">存档</div>
+      <div class="close-btn" onclick="closeSaveModal()">✕</div>
+    </div>
+    <div class="save-modal-body">
+      <div class="save-stats" id="saveStats"></div>
+      <div class="form-row">
+        <button class="btn btn-ghost btn-sm" onclick="exportSave()">导出文件</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importSaveInput').click()">导入文件</button>
+        <button class="btn btn-ghost btn-sm" onclick="copySave()">复制存档</button>
+        <button class="btn btn-ghost btn-sm" onclick="togglePasteImport()">粘贴导入</button>
+        <input type="file" id="importSaveInput" accept=".json" style="display:none;" onchange="importSave(this.files[0])">
+      </div>
+      <div id="pasteImportArea" style="display:none;margin-top:8px;border-top:1px dashed rgba(160,124,66,.4);padding-top:8px;">
+        <textarea class="form-textarea" id="pasteImportText" rows="4" style="font-size:11px;font-family:monospace;" placeholder="在此粘贴复制的存档数据..."></textarea>
+        <div class="form-row" style="margin-top:6px;">
+          <button class="btn btn-primary btn-sm" onclick="importFromText()">确认导入</button>
+          <button class="btn btn-ghost btn-sm" onclick="togglePasteImport()">取消</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -4251,23 +4306,6 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
             <button class="btn btn-ghost btn-sm" onclick="toggleRealmEditor()">编辑境界</button>
           </div>
         </div>
-        <div class="panel">
-          <div class="panel-title">证道 · 放下 · 血字</div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="text-align:center;flex:0 0 auto;">
-              <div id="enlightenTotalCount" style="font-family:'Noto Serif SC',serif;font-size:22px;font-weight:900;color:#6a4a86;line-height:1.1;">0</div>
-            </div>
-            <div style="flex:1;min-width:0;">
-              <button class="btn btn-primary btn-sm" id="enlightenBtn" onclick="enlighten()" style="width:100%;background:linear-gradient(180deg,#7d5b9e,#553a72);border-color:#8d5b2c;">证道</button>
-              <div id="enlightenStatus" style="font-size:11px;color:#857255;line-height:1.5;margin-top:5px;"></div>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:9px;align-items:center;justify-content:space-between;">
-            <button class="btn btn-sm" id="letGoBtn" onclick="letGo()" style="background:linear-gradient(180deg,#d18a34,#a05a16);border-color:#8d5b2c;color:#fff6e6;font-weight:700;flex:1;">放下</button>
-            <button class="btn btn-sm" id="bloodCharBtn" onclick="bloodChar()" style="background:linear-gradient(180deg,#8b2020,#4a0f0f);border-color:#8d5b2c;color:#ffe4dd;font-weight:700;flex:1;">血字</button>
-          </div>
-          <div id="letGoStatus" style="font-size:10.5px;color:#857255;margin-top:5px;"></div>
-        </div>
       </div>
 
       <!-- 中：专注计时 -->
@@ -4297,10 +4335,6 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
             </div>
           </div>
         </div>
-        <div class="panel">
-          <div class="panel-title">今日状态</div>
-          <div class="stats-grid" id="homeStats"></div>
-        </div>
       </div>
 
       <!-- 右：三事 / 兑换 / 存档 -->
@@ -4311,29 +4345,21 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
           <div style="font-size:10.5px;color:#94805f;margin-top:5px;line-height:1.5;">完成一件 +1 碎片；碎片可在「商店 · 心魔当铺」兑换。</div>
         </div>
         <div class="panel">
-          <div class="panel-title">心魔当铺 · 已迁至仙市</div>
-          <div style="font-size:11px;color:#7d6b4e;line-height:1.65;">碎片兑换、丹药符箓、灵石买卖都搬进「商店」了——左栏第 5 格，或点上方灵石。</div>
-          <div class="form-row" style="margin-top:7px;">
-            <button class="btn btn-primary btn-sm" onclick="openPanel('shop')">进仙市商铺</button>
-            <button class="btn btn-ghost btn-sm" onclick="openPanel('inventory')">看我的法宝</button>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">存档</div>
-          <div class="form-row">
-            <button class="btn btn-ghost btn-sm" onclick="exportSave()">导出文件</button>
-            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importSaveInput').click()">导入文件</button>
-            <button class="btn btn-ghost btn-sm" onclick="copySave()">复制存档</button>
-            <button class="btn btn-ghost btn-sm" onclick="togglePasteImport()">粘贴导入</button>
-            <input type="file" id="importSaveInput" accept=".json" style="display:none;" onchange="importSave(this.files[0])">
-          </div>
-          <div id="pasteImportArea" style="display:none;margin-top:8px;border-top:1px dashed rgba(160,124,66,.4);padding-top:8px;">
-            <textarea class="form-textarea" id="pasteImportText" rows="4" style="font-size:11px;font-family:monospace;" placeholder="在此粘贴复制的存档数据..."></textarea>
-            <div class="form-row" style="margin-top:6px;">
-              <button class="btn btn-primary btn-sm" onclick="importFromText()">确认导入</button>
-              <button class="btn btn-ghost btn-sm" onclick="togglePasteImport()">取消</button>
+          <div class="panel-title">证道 · 放下 · 血字</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="text-align:center;flex:0 0 auto;">
+              <div id="enlightenTotalCount" style="font-family:'Noto Serif SC',serif;font-size:22px;font-weight:900;color:#6a4a86;line-height:1.1;">0</div>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <button class="btn btn-primary btn-sm" id="enlightenBtn" onclick="enlighten()" style="width:100%;background:linear-gradient(180deg,#7d5b9e,#553a72);border-color:#8d5b2c;">证道</button>
+              <div id="enlightenStatus" style="font-size:11px;color:#857255;line-height:1.5;margin-top:5px;"></div>
             </div>
           </div>
+          <div style="display:flex;gap:8px;margin-top:9px;align-items:center;justify-content:space-between;">
+            <button class="btn btn-sm" id="letGoBtn" onclick="letGo()" style="background:linear-gradient(180deg,#d18a34,#a05a16);border-color:#8d5b2c;color:#fff6e6;font-weight:700;flex:1;">放下</button>
+            <button class="btn btn-sm" id="bloodCharBtn" onclick="bloodChar()" style="background:linear-gradient(180deg,#8b2020,#4a0f0f);border-color:#8d5b2c;color:#ffe4dd;font-weight:700;flex:1;">血字</button>
+          </div>
+          <div id="letGoStatus" style="font-size:10.5px;color:#857255;margin-top:5px;"></div>
         </div>
       </div>
     </div>
@@ -5138,26 +5164,62 @@ function calcDailyCombatPower() {
   dailyCombatPower = { date:today, nakedAtk:nakedAtk, nakedCrit:cappedCrit, nakedHp:nakedHp, nakedDps:nakedDps };
   return dailyCombatPower;
 }
-// 动态计算凶兽实际血攻
-function calcMonsterStats(monster) {
-  // 没有tier属性的凶兽（如典籍副本BOSS）保留固定血量
-  if (!monster.tier && monster.maxHp) {
+// 门槛与回合表（硬编码，勿改）
+var TIER_ROUNDS = {1:3,2:4,3:5,4:6,5:7,6:8,7:9,8:10,9:11,10:12};
+var TIER_REQ    = {1:60,2:90,3:120,4:150,5:180,6:210,7:250,8:300,9:330,10:360};
+
+// FNV-1a 每日波动：今天日期|prefix|key → [0,1)
+function dailySeed(prefix, key) {
+  var str = getTodayStr() + '|' + prefix + '|' + (key || '');
+  var h = 0x811c9dc5;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return (h >>> 0) / 4294967296;
+}
+
+// 敌人档位对应的所需专注分钟数 R
+function reqFocusFor(monster, opts) {
+  opts = opts || {};
+  var tier = monster.tier || 3;
+  if (opts.reqFocus != null) return opts.reqFocus;
+  switch (opts.mode) {
+    case 'arena':
+    case 'nian':
+      return 60 + 45 * ((opts.layer || 1) - 1);
+    case 'sect':
+      return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 1.25);
+    case 'world':
+      return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 0.8);
+    case 'bookBoss':
+      return Math.max(60, opts.readReq || 60);
+    default:
+      return TIER_REQ[tier] || TIER_REQ[3];
+  }
+}
+
+// 动态计算凶兽实际血攻：只按「今日所需专注 R」反推
+function calcMonsterStats(monster, opts) {
+  opts = opts || {};
+  // 没有tier属性的凶兽（心魔本体等）保留固定血量；典籍BOSS按公式重算
+  if (!monster.tier && monster.maxHp && opts.mode !== 'bookBoss') {
     return { maxHp: monster.maxHp, attack: monster.attack || 10, tierName: monster.label || '固定', targetRounds: '--' };
   }
-  var cp = calcDailyCombatPower();
-  var tier = getTierConfig(monster.tier || 3);
-  var zhoumuMult = 1 + ((gameState.season?.zhoumu || 1) - 1) * 0.15;
-  var diffMult = difficultyMult;
-  // 专注200分钟的DPS基准（确保专注0分钟打不过，需要200分钟以上才能通关）
-  var focus200Atk = 200 * 1.2;  // 每分钟1.2攻击加成
-  var focus200Dps = (cp.nakedAtk + focus200Atk) * (1 + cp.nakedCrit/100 * 0.5);
-  // 凶兽血量 = 专注200分钟DPS × 目标回合数（专注越久越容易）
-  var maxHp = Math.floor(focus200Dps * tier.targetRounds * zhoumuMult * diffMult);
-  // 攻击基于玩家当日实际生命，dmgRatio为每回合承伤比例（已提高）
-  var todayFocus = getTodayFocus();
-  var todayTotalHp = cp.nakedHp + Math.floor(todayFocus * 0.5);
-  var attack = Math.max(10, Math.floor(todayTotalHp * tier.dmgRatio * zhoumuMult * Math.sqrt(diffMult)));
-  return { maxHp: maxHp, attack: attack, tierName: tier.name, targetRounds: tier.targetRounds };
+  var tier = monster.tier || 3;
+  var R = reqFocusFor(monster, opts);
+  var p = resolvePlayerCombat(R);
+  var rounds = TIER_ROUNDS[tier] || TIER_ROUNDS[3];
+  var key = monster.id || monster.name;
+  var dHp = 0.92 + 0.20 * dailySeed('hp', key);
+  var dAtk = 0.92 + 0.16 * dailySeed('atk', key);
+  var zhoumu = 1 + ((gameState.season?.zhoumu || 1) - 1) * 0.15;
+  var diffMult = (opts.diffMult != null) ? opts.diffMult : difficultyMult;
+  var maxHp = Math.floor(p.atk * (1 + Math.min(p.crit, 100) / 200) * rounds * dHp * zhoumu * diffMult);
+  var atkF = opts.atkF || 1;
+  var attack = Math.max(8, Math.floor(p.maxHp * (0.85 / rounds) * dAtk * zhoumu * Math.sqrt(diffMult) * atkF));
+  var tierCfg = getTierConfig(tier);
+  return { maxHp: maxHp, attack: attack, tierName: tierCfg ? tierCfg.name : '', targetRounds: rounds };
 }
 const DEFAULT_MONSTERS = [
   { id:'m1', name:'朱厌',   tier:1, reqMinutes:0,   desc:'白猿凶兽，现则天下大乱', image:'https://aka.doubaocdn.com/s/tUOlUrUx0F' },
@@ -5687,19 +5749,6 @@ function renderHome() {
   renderRealm();
   renderDailyTasks();
   updateTimerDisplay();
-  const total = gameState.history.length;
-  const wins = gameState.history.filter(h => h.result === 'win').length;
-  const winRate = total > 0 ? Math.round(wins / total * 100) : 0;
-  const totalFocus = getTotalFocus();
-  const gongfaCount = gameState.equipment.gongfa.length;
-  const permCount = gameState.equipment.permanent.length;
-  const consCount = gameState.equipment.consumable.length;
-  document.getElementById('homeStats').innerHTML = `
-    <div class="stat-card"><div class="stat-value">${total}</div><div class="stat-label">累计试炼</div></div>
-    <div class="stat-card"><div class="stat-value">${winRate}%</div><div class="stat-label">胜率</div></div>
-    <div class="stat-card"><div class="stat-value">${totalFocus}</div><div class="stat-label">累计专注(分钟)</div></div>
-    <div class="stat-card"><div class="stat-value">${gongfaCount + permCount + consCount}</div><div class="stat-label">功法法宝</div></div>
-  `;
   updateEnlightenUI();
 }
 // ---------- 备战页渲染 ----------
@@ -6958,7 +7007,7 @@ function challengeHeartDemon() {
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
   prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
-  startBattle(heartDemon, { baseAtk: 55, baseHp: 220, context: 'heartDemon', onWin: onHeartDemonWin, onLose: onHeartDemonLose });
+  startBattle(heartDemon, { context: 'heartDemon', mode: 'heartDemon', useRealPower: true, onWin: onHeartDemonWin, onLose: onHeartDemonLose });
 }
 function onHeartDemonWin(bs) {
   gameState.bonusFocus = (gameState.bonusFocus || 0) + 500;
@@ -8351,13 +8400,14 @@ function startBookBoss(bossId) {
   if (!boss) return;
   var read = getBookRead(bossId);
   if (read < boss.readReq) { showToast('需阅读' + boss.readReq + '分钟，当前' + read + '分钟', 'error'); return; }
+  var bossTier = Math.min(10, Math.max(1, Math.round((boss.readReq || 60) / 40)));
   var monster = {
-    id: boss.id, name: boss.name, maxHp: boss.maxHp, attack: boss.attack,
+    id: boss.id, name: boss.name, tier: bossTier,
     image: 'https://aka.doubaocdn.com/s/uXKUSDTAi2', desc: boss.desc,
     skill: JSON.parse(JSON.stringify(boss.skill)), custom: true,
   };
   startBattle(monster, {
-    baseAtk: 55, baseHp: 220, context: 'bookBoss',
+    context: 'bookBoss', mode: 'bookBoss', useRealPower: true, readReq: boss.readReq || 60,
     onWin: function(bs) { onBookBossWin(bossId, bs); },
     onLose: function(bs) { onBookBossLose(bossId, bs); },
   });
@@ -8623,74 +8673,12 @@ function startNianChallenge() {
 }
 function launchNianLayer() {
   var layer = nianState.layer;
-  var minutes = getTodayFocus();
-  // 计算玩家当日实际战力（与普通战斗一致）
-  var baseAtk = Math.floor(minutes * 0.8);
-  var baseHp = Math.floor(100 + minutes * 0.5);
-  // 计算装备加成
-  var equipBonus = 0, critBonus = 0, equipHp = 0;
-  var allGongfa = gameState.equipment.gongfa.map(function(e){ return e.id; });
-  var allPerm = gameState.equipment.permanent.map(function(e){ return e.id; });
-  allGongfa.concat(allPerm).forEach(function(id) {
-    var eq = gameState.equipment.gongfa.concat(gameState.equipment.permanent).find(function(e) { return e.id === id; });
-    if (eq) {
-      if (eq.type === 'gongfa') {
-        var lb = getGongfaLevelBonus(eq);
-        equipBonus += Math.floor(eq.power * lb.atkMult);
-        critBonus += (eq.crit || 0) + lb.critAdd;
-      } else {
-        equipBonus += eq.power || 0;
-        critBonus += eq.crit || 0;
-      }
-      // 装备词条生命值
-      if (eq.affixes) {
-        Object.keys(eq.affixes).forEach(function(k) {
-          if (k === 'hp') equipHp += eq.affixes[k] || 0;
-        });
-      }
-    }
-  });
-  var realm = getRealmInfo();
-  baseAtk += realm.bonusAtk;
-  baseHp += realm.bonusHp;
-  var stoneBonus = getStoneBonus();
-  baseAtk = Math.floor(baseAtk * (1 + stoneBonus.atkMult));
-  baseHp += stoneBonus.hpBonus;
-  critBonus += stoneBonus.critAdd;
-  baseAtk += gameState.inscriptionAtkBonus || 0;
-  baseHp += gameState.inscriptionHpBonus || 0;
-  var beastBonus = getBeastBonus();
-  baseAtk = Math.floor(baseAtk * (1 + beastBonus.atkMult));
-  critBonus += beastBonus.critAdd;
-  // 法宝/功法暴击上限20%，专注/神兽/宝石带来的暴击无上限
-  var stoneCrit = stoneBonus.critAdd || 0;
-  var beastCrit = beastBonus.critAdd || 0;
-  var equipCritOnly = Math.max(0, critBonus - stoneCrit - beastCrit);
-  var finalCrit = Math.min(15 + Math.min(equipCritOnly, 20) + stoneCrit + beastCrit, 100);
-  // 玩家当日DPS = 总攻击 × (1 + 暴击率 × 0.5)
-  var totalAtk = baseAtk + equipBonus;
-  var playerDps = totalAtk * (1 + finalCrit / 100 * 0.5);
-  // 玩家总生命（含装备词条）
-  var totalHp = baseHp + equipHp;
-  // 周目系数
-  var zhoumuMult = 1 + ((gameState.season?.zhoumu || 1) - 1) * 0.15;
-  // 念的血量基于专注200分钟的基准DPS，确保专注0分钟打不过
-  var cp = calcDailyCombatPower();
-  var focus200Atk = 200 * 1.2;
-  var focus200Dps = (cp.nakedAtk + focus200Atk) * (1 + cp.nakedCrit/100 * 0.5);
-  // 无尽模式难度曲线：6.5回合起步，每层+1.5回合，攻击凶猛
-  var targetRounds = 5 + layer * 1.5;  // 第1层6.5回合，第2层8回合...
-  var dmgRatio = Math.min(0.35 + layer * 0.04, 0.75); // 第1层39%，第10层75%封顶
-  // 动态公式计算血攻（额外20%血量加成，念更耐打）
-  var hp = Math.floor(focus200Dps * targetRounds * zhoumuMult * 1.2);
-  var atk = Math.max(20, Math.floor(totalHp * dmgRatio * zhoumuMult));
+  var tier = Math.min(10, 2 + Math.floor(layer / 2));
   var nianMonster = {
     id: 'nian_' + layer,
     monsterId: 'nian',
     name: '念 · 第' + layer + '层',
-    attack: atk,
-    hp: hp,
-    maxHp: hp,
+    tier: tier,
     reqMinutes: 0,
     difficulty: '无尽·第' + layer + '层',
     fragReward: 0,
@@ -8699,13 +8687,15 @@ function launchNianLayer() {
     image: '',
     isNian: true,
   };
+  var allGongfa = gameState.equipment.gongfa.map(function(e){ return e.id; });
+  var allPerm = gameState.equipment.permanent.map(function(e){ return e.id; });
   prepareState.selectedGongfa = allGongfa;
   prepareState.selectedPermanent = allPerm;
   prepareState.selectedConsumable = [];
   prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
   // 关闭旧的战斗结果面板
   document.getElementById('battleOverlay').style.display = 'none';
-  startBattle(nianMonster, { baseAtk: baseAtk, baseHp: baseHp, focusMinutes: minutes, note: '念·第' + layer + '层', isNian: true, context: 'nian' });
+  startBattle(nianMonster, { context: 'nian', mode: 'nian', layer: layer, useRealPower: true, isNian: true, note: '念·第' + layer + '层' });
 }
 function onNianVictory() {
   var layer = nianState.layer;
@@ -8740,47 +8730,10 @@ function onNianDefeat() {
 }
 // ========== 念·无尽挑战结束 ==========
 
-function startBattle(monsterInput, opts) {
-  opts = opts || {};
-  var monster;
-  if (monsterInput) {
-    var rawMonster = typeof monsterInput === 'string' ? getMonsterById(monsterInput) : monsterInput;
-    monster = JSON.parse(JSON.stringify(rawMonster));
-  } else {
-    monster = JSON.parse(JSON.stringify(getMonsterById(prepareState.selectedMonsterId)));
-  }
-  if (!monster) { showToast('请先选择对手', 'error'); return; }
-  // 凶兽专注门槛检查（从备战表单启动时）
-  if (!opts.baseAtk && !isMonsterUnlocked(monster)) {
-    showToast('今日专注不足' + (monster.reqMinutes || 0) + '分钟，无法挑战' + monster.name, 'error');
-    return;
-  }
-  // 每日限打2次（普通战斗）
-  if (!opts.baseAtk) {
-    var today = getTodayStr();
-    if (!gameState.dailyMonsterKills) gameState.dailyMonsterKills = {};
-    if (!gameState.dailyMonsterKills.date || gameState.dailyMonsterKills.date !== today) {
-      gameState.dailyMonsterKills = { date: today, kills: {} };
-    }
-    var todayKills = gameState.dailyMonsterKills.kills[monster.id] || 0;
-    if (todayKills >= 2) {
-      showToast(monster.name + ' 今日已挑战' + todayKills + '次，每日限2次', 'error');
-      return;
-    }
-  }
-  var baseAtk, baseHp, minutes, note;
-  if (opts.baseAtk != null) {
-    baseAtk = opts.baseAtk;
-    baseHp = opts.baseHp || 200;
-    minutes = opts.focusMinutes || 0;
-    note = opts.note || '';
-  } else {
-    note = document.getElementById('difficultyDesc').value.trim();
-    minutes = getTodayFocus();
-    if (minutes <= 0) { showToast('今日专注时长为0，请先在试炼大殿开始专注计时', 'error'); return; }
-    baseAtk = Math.floor(minutes * 1.2);
-    baseHp = Math.floor(100 + minutes * 0.5);
-  }
+// ========== 玩家战力唯一入口 ==========
+// 整个游戏的玩家攻/血/灵力/暴击/词条/被动只在此处计算；minutes 为今日专注分钟数。
+function resolvePlayerCombat(minutes) {
+  if (minutes == null) minutes = getTodayFocus();
   var equipBonus = 0, critBonus = 0;
   var usedEquips = [];
   prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedSword || [], prepareState.selectedConsumable).forEach(function(id) {
@@ -8798,6 +8751,8 @@ function startBattle(monsterInput, opts) {
     }
   });
   var realm = getRealmInfo();
+  var baseAtk = Math.floor(minutes * 1.2);
+  var baseHp = Math.floor(100 + minutes * 0.5);
   baseAtk += realm.bonusAtk;
   baseHp += realm.bonusHp;
   // 无限宝石加成
@@ -8820,24 +8775,65 @@ function startBattle(monsterInput, opts) {
   aff.shield = Math.max(aff.shield || 0, stoneBonus.shield);
   var maxHp = baseHp + aff.hp;
   var maxSpirit = 100 + aff.spirit + realm.bonusSpirit;
-  // 动态血量系统：根据裸战力+强度等级计算凶兽血攻
-  var dynStats = calcMonsterStats(monster);
-  monster.maxHp = dynStats.maxHp;
-  monster.attack = dynStats.attack;
-  var totalMult = realm.realmMult;
-  if (totalMult !== 1.0) {
-    monster.maxHp = Math.floor(monster.maxHp * totalMult);
-    monster.attack = Math.floor(monster.attack * totalMult);
-  }
-  var monsterSkill = monster.skill || (MONSTER_SKILLS[monster.id] ? JSON.parse(JSON.stringify(MONSTER_SKILLS[monster.id])) : (monster.custom ? JSON.parse(JSON.stringify(DEFAULT_MONSTER_SKILL)) : null));
   // 法宝/功法暴击率上限20%，专注/神兽/宝石带来的暴击无上限
   var stoneCrit = stoneBonus.critAdd || 0;
   var beastCrit = beastBonus.critAdd || 0;
   var equipCritOnly = Math.max(0, critBonus - stoneCrit - beastCrit);
-  var finalCrit = Math.min(15 + Math.min(equipCritOnly, 20) + stoneCrit + beastCrit, 100);
+  var crit = Math.min(15 + Math.min(equipCritOnly, 20) + stoneCrit + beastCrit, 100);
+  return {
+    atk: baseAtk + equipBonus, crit: crit, maxHp: maxHp, maxSpirit: maxSpirit,
+    aff: aff, pass: pass, equipBonus: equipBonus, usedEquips: usedEquips, realm: realm
+  };
+}
+
+function startBattle(monsterInput, opts) {
+  opts = opts || {};
+  var monster;
+  if (monsterInput) {
+    var rawMonster = typeof monsterInput === 'string' ? getMonsterById(monsterInput) : monsterInput;
+    monster = JSON.parse(JSON.stringify(rawMonster));
+  } else {
+    monster = JSON.parse(JSON.stringify(getMonsterById(prepareState.selectedMonsterId)));
+  }
+  if (!monster) { showToast('请先选择对手', 'error'); return; }
+  var skipCheck = !!opts.useRealPower;
+  // 凶兽专注门槛检查（擂台/宗门等 useRealPower 场景跳过解锁校验与每日限次）
+  if (!skipCheck && !isMonsterUnlocked(monster)) {
+    showToast('今日专注不足' + (monster.reqMinutes || 0) + '分钟，无法挑战' + monster.name, 'error');
+    return;
+  }
+  // 每日限打2次（普通战斗）
+  if (!skipCheck) {
+    var today = getTodayStr();
+    if (!gameState.dailyMonsterKills) gameState.dailyMonsterKills = {};
+    if (!gameState.dailyMonsterKills.date || gameState.dailyMonsterKills.date !== today) {
+      gameState.dailyMonsterKills = { date: today, kills: {} };
+    }
+    var todayKills = gameState.dailyMonsterKills.kills[monster.id] || 0;
+    if (todayKills >= 2) {
+      showToast(monster.name + ' 今日已挑战' + todayKills + '次，每日限2次', 'error');
+      return;
+    }
+  }
+  var minutes = getTodayFocus();
+  if (minutes <= 0) { showToast('今日专注时长为0，请先在试炼大殿开始专注计时', 'error'); return; }
+  var note = opts.note || (document.getElementById('difficultyDesc') ? document.getElementById('difficultyDesc').value.trim() : '');
+  // 玩家战力唯一入口
+  var pc = resolvePlayerCombat(minutes);
+  var aff = pc.aff, pass = pc.pass, usedEquips = pc.usedEquips;
+  var baseAtk = pc.atk, maxHp = pc.maxHp, maxSpirit = pc.maxSpirit, finalCrit = pc.crit;
+  // 动态血量系统：按所需专注 R 反推敌人血攻
+  var statsMode = opts.mode || opts.context || 'normal';
+  var dynStats = calcMonsterStats(monster, {
+    mode: statsMode, layer: opts.layer, reqFocus: opts.reqFocus, readReq: opts.readReq,
+    diffMult: opts.diffMult, atkF: opts.atkF
+  });
+  monster.maxHp = dynStats.maxHp;
+  monster.attack = dynStats.attack;
+  var monsterSkill = monster.skill || (MONSTER_SKILLS[monster.id] ? JSON.parse(JSON.stringify(MONSTER_SKILLS[monster.id])) : (monster.custom ? JSON.parse(JSON.stringify(DEFAULT_MONSTER_SKILL)) : null));
   battleState = {
     player: {
-      name: '修士', maxHp: maxHp, hp: maxHp, attack: baseAtk + equipBonus, crit: finalCrit,
+      name: '修士', maxHp: maxHp, hp: maxHp, attack: baseAtk, crit: finalCrit,
       spirit: maxSpirit, maxSpirit: maxSpirit, statuses: [], affixes: aff, passives: pass,
     },
     monster: {
@@ -11132,8 +11128,8 @@ function startSectChallenge(sectId) {
 function runNextSectBattle() {
   var s = getSectorById(sectRun.sectId);
   var enemy = s.enemies[sectRun.enemyIndex];
-  // 使用动态血量公式计算敌人血攻
-  var stats = calcMonsterStats({ tier: enemy.tier || 3, name: enemy.name });
+  // 使用动态血量公式计算敌人血攻（宗门同级比凶兽难 25%）
+  var stats = calcMonsterStats({ tier: enemy.tier || 3, name: enemy.name }, { mode: 'sect' });
   var monsterObj = {
     id: 'sect_' + s.id + '_' + sectRun.enemyIndex,
     name: enemy.name, maxHp: stats.maxHp, attack: stats.attack,
@@ -11142,7 +11138,7 @@ function runNextSectBattle() {
     tier: enemy.tier || 3,
   };
   startBattle(monsterObj, {
-    context: 'sect', baseAtk: 55, baseHp: 220,
+    context: 'sect', mode: 'sect', useRealPower: true,
     initialPlayerHp: sectRun.playerHp,
     onWin: onSectBattleWin,
     onLose: onSectBattleLose,
@@ -11177,7 +11173,7 @@ function onSectBattleLose(bs) {
 function showSectIntermission(s, bs) {
   var next = s.enemies[sectRun.enemyIndex];
   var isBoss = sectRun.enemyIndex === s.enemies.length - 1;
-  var nextStats = calcMonsterStats({ tier: next.tier || 3, name: next.name });
+  var nextStats = calcMonsterStats({ tier: next.tier || 3, name: next.name }, { mode: 'sect' });
   var tierCfg = getTierConfig(next.tier || 3);
   showBattleOverlay('连战连胜', '已击败 ' + sectRun.enemyIndex + '/' + s.enemies.length + ' 名敌人，灵力已回满。',
     '<div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">' +
@@ -11229,7 +11225,7 @@ function generateArenaEnemy(round) {
   var pool = baseMonsters.length > 0 ? baseMonsters : [{ name: '凶兽', tier: 3, image: 'https://aka.doubaocdn.com/s/tUOlUrUx0F' }];
   var base = pool[Math.floor(Math.random() * pool.length)];
   // 根据轮次设置tier，每2轮提升1级
-  var tier = Math.min(10, Math.floor(round / 2) + 2);
+  var tier = Math.min(10, 2 + Math.floor((round - 1) / 2));
   var isElite = round % 3 === 0;
   if (isElite) tier = Math.min(10, tier + 1);
   var skillKey = 'none';
@@ -11255,7 +11251,7 @@ function startArena() {
 function startArenaBattle() {
   var enemy = arenaRun.nextEnemy;
   startBattle(enemy, {
-    context: 'arena', baseAtk: 55, baseHp: 220,
+    context: 'arena', mode: 'arena', layer: arenaRun.round, useRealPower: true,
     initialPlayerHp: arenaRun.playerHp,
     onWin: onArenaBattleWin,
     onLose: onArenaBattleLose,
@@ -11284,7 +11280,7 @@ function onArenaBattleWin(bs) {
     '<div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">' +
       '剩余生命：<b style="color:var(--jade-light);">' + bs.player.hp + '/' + bs.player.maxHp + '</b><br>' +
       '下一轮：<b style="color:' + (next.elite ? 'var(--cinnabar-light)' : 'var(--gold-light)') + ';">' + (next.elite ? '【精英】' : '') + next.name + '</b>' + (function(){
-        var cs = null; try { cs = calcMonsterStats(next); } catch (e) { cs = null; }
+        var cs = null; try { cs = calcMonsterStats(next, { mode: 'arena', layer: arenaRun.round }); } catch (e) { cs = null; }
         if (!cs) return '';
         return '（' + (cs.tierName || '') + ' · 血 ' + cs.maxHp + ' · 攻 ' + cs.attack + '）';
       })() + '<br>' +
@@ -14105,11 +14101,11 @@ function deleteCurrentGroup() {
   function stagePreview(s, st) {
     var pv = playerPreview();
     var dm = DIFF[diffKeyOf(s.id)].mult;
-    var dpr = pv.atk * 0.7 * (1 + pv.crit / 100);
     var hp = 0, atk = 0;
     st.entries.forEach(function (e) {
-      hp += Math.round(dpr * st.rounds * dm * (e.hpF || 1));
-      atk = Math.max(atk, Math.round(pv.hp / (st.rounds * 2.2) * (0.9 + 0.25 * (dm - 1)) * (e.atkF || 1)));
+      var cs = calcMonsterStats({ tier: st.tier, name: e.name }, { mode: 'sect', reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1 });
+      hp += cs.maxHp;
+      atk = Math.max(atk, cs.attack);
     });
     return { hp: hp, atk: Math.max(6, atk), power: pv.atk, myHp: pv.hp, focus: pv.focus };
   }
@@ -14412,21 +14408,20 @@ function deleteCurrentGroup() {
     var s = getSectorById(sdRun.sectId);
     var st = stageAt(s, sdRun.stageIdx);
     var e = st.entries[sdRun.ei] || st.entries[0];
-    var focus = (typeof getTodayFocus === 'function') ? getTodayFocus() : 0;
-    var atk0 = Math.max(30, Math.floor(focus * 1.2));
-    var hp0 = Math.max(140, Math.floor(100 + focus * 0.5));
+    var dm = DIFF[diffKeyOf(s.id)].mult;
     var monster = {
       id: 'sd_' + s.id + '_' + st.idx + '_' + sdRun.ei,
       name: e.name,
-      maxHp: 900, attack: 40,
+      tier: st.tier,
       image: ICON[(RANK[e.rank] || RANK.servant).icon],
       skill: (typeof skillFromPreset === 'function' ? skillFromPreset(e.skillKey) : null),
       desc: (ELEM[planOf(s).el].quote[e.rank] || ''),
       difficulty: st.realm + '·' + st.sub
     };
     startBattle(monster, {
-      context: 'sect', baseAtk: atk0, baseHp: hp0,
-      initialPlayerHp: sdRun.hp, focusMinutes: focus,
+      context: 'sect', mode: 'sect', useRealPower: true,
+      reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1,
+      initialPlayerHp: sdRun.hp,
       onWin: sdWin, onLose: sdLose
     });
     sdTune(st, e);
@@ -14435,13 +14430,6 @@ function deleteCurrentGroup() {
   function sdTune(st, e) {
     if (typeof battleState === 'undefined' || !battleState || !battleState.player) return;
     if (battleState.monster.name !== e.name) return;
-    var p = battleState.player;
-    var dm = DIFF[diffKeyOf(sdCur.sectId)].mult;
-    var dpr = p.attack * 0.7 * (1 + p.crit / 100);
-    var hp = Math.max(40, Math.round(dpr * st.rounds * dm * (e.hpF || 1)));
-    battleState.monster.maxHp = hp;
-    battleState.monster.hp = hp;
-    battleState.monster.attack = Math.max(6, Math.round(p.maxHp / (st.rounds * 2.2) * (0.9 + 0.25 * (dm - 1)) * (e.atkF || 1)));
     battleState.monster.difficulty = st.realm + '·' + st.sub;
     var mre = document.getElementById('monsterRealm');
     if (mre) mre.textContent = '守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label;
@@ -14748,20 +14736,118 @@ function deleteCurrentGroup() {
     sdPaint();
   };
 
+  /* 宗门徽记：优先自定义（localStorage），否则回落原插画 */
+  window.sectIconOf = function (sectId, el) {
+    try {
+      var saved = localStorage.getItem('xm_sect_icon_' + sectId);
+      if (saved && saved.indexOf('data:image') === 0) return saved;
+    } catch (e) {}
+    var src = (typeof ICON !== 'undefined' && ICON) ? (ICON[el] || ICON.shan || Object.values(ICON)[0]) : '';
+    return src || '';
+  };
+
+  /* 更换宗门徽记：独立弹层，1:1 居中裁切，256×256 JPEG 0.85 */
+  window.openSectIconModal = function (sectId) {
+    var old = document.getElementById('sectIconModal');
+    if (old) old.remove();
+    var s = (typeof getSectorById === 'function') ? getSectorById(sectId) : null;
+    var el = planOf(s).el;
+    var cur = window.sectIconOf(sectId, el);
+    var wrap = document.createElement('div');
+    wrap.id = 'sectIconModal';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;'
+      + 'background:rgba(20,15,8,.55);backdrop-filter:blur(2px);';
+    wrap.innerHTML = '<div style="width:min(420px,92vw);max-height:88vh;overflow:auto;background:#fbf6e8;'
+      + 'border:1px solid #c9a15a;border-radius:2px;padding:16px 18px;box-shadow:0 12px 40px rgba(40,28,10,.45),inset 0 0 0 1px #fffdf6;">'
+      + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">'
+      + '<div style="font-family:\'Noto Serif SC\',serif;font-size:17px;letter-spacing:2px;color:#3b3125;">更换宗门徽记</div>'
+      + '<button type="button" id="simClose" style="width:28px;height:28px;border:1px solid #c9a15a;background:#fffdf6;'
+      + 'border-radius:2px;color:#8b7a5d;font-size:15px;line-height:1;cursor:pointer;">×</button></div>'
+      + '<div style="font-size:12px;color:#8b7a5d;line-height:1.7;margin-bottom:10px;">选一张方图。系统会按正中 1:1 裁切，存成 256×256，超出部分不留。</div>'
+      + '<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">'
+      + '<div id="simPrev" style="width:104px;height:104px;border-radius:50%;overflow:hidden;flex:0 0 104px;'
+      + 'border:2px solid rgba(201,161,90,.9);background:radial-gradient(circle at 34% 30%,#3a3327,#1b170f 72%);">'
+      + '<img id="simPrevImg" src="' + cur + '" style="width:100%;height:100%;object-fit:cover;display:block;">'
+      + '</div>'
+      + '<div style="flex:1">'
+      + '<input id="simFile" type="file" accept="image/*" style="display:none">'
+      + '<button type="button" id="simPick" style="width:100%;height:34px;border:1px solid #c9a15a;background:#fffdf6;'
+      + 'border-radius:2px;color:#5a4526;font-size:12.5px;letter-spacing:1px;cursor:pointer;">选择图片</button>'
+      + '<div id="simTip" style="font-size:11px;color:#8b7a5d;margin-top:6px;">尚未选择</div>'
+      + '</div></div>'
+      + '<div style="display:flex;gap:10px;">'
+      + '<button type="button" id="simSave" style="flex:1;height:34px;border:1px solid #8d2c25;border-radius:16px;'
+      + 'background:linear-gradient(180deg,#b3453a,#a8382f);color:#fff6e8;font-size:13px;letter-spacing:2px;cursor:pointer;">保存</button>'
+      + '<button type="button" id="simReset" style="width:96px;height:34px;border:1px solid #c9a15a;background:#fffdf6;'
+      + 'border-radius:2px;color:#5a4526;font-size:12.5px;cursor:pointer;">恢复默认</button>'
+      + '</div></div>';
+    document.body.appendChild(wrap);
+    var pending = null;
+    var close = function () { wrap.remove(); };
+    wrap.querySelector('#simClose').onclick = close;
+    wrap.onclick = function (e) { if (e.target === wrap) close(); };
+    wrap.querySelector('#simPick').onclick = function () { wrap.querySelector('#simFile').click(); };
+    wrap.querySelector('#simFile').onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var im = new Image();
+        im.onload = function () {
+          var side = Math.min(im.width, im.height);
+          var sx = (im.width - side) / 2, sy = (im.height - side) / 2;
+          var cv = document.createElement('canvas');
+          cv.width = 256; cv.height = 256;
+          cv.getContext('2d').drawImage(im, sx, sy, side, side, 0, 0, 256, 256);
+          pending = cv.toDataURL('image/jpeg', 0.85);
+          wrap.querySelector('#simPrevImg').src = pending;
+          var kb = Math.round(pending.length * 0.75 / 1024);
+          wrap.querySelector('#simTip').textContent = '已按 1:1 裁切 · 约 ' + kb + ' KB';
+        };
+        im.onerror = function () { wrap.querySelector('#simTip').textContent = '这张图读不出来，换一张'; };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    };
+    wrap.querySelector('#simSave').onclick = function () {
+      if (!pending) { wrap.querySelector('#simTip').textContent = '先选一张图'; return; }
+      try { localStorage.setItem('xm_sect_icon_' + sectId, pending); } catch (err) {
+        if (typeof showToast === 'function') showToast('图片存不下，换一张小一点的', 'error');
+        return;
+      }
+      close();
+      window.renderSects();
+      if (typeof showToast === 'function') showToast('徽记已更换', 'success');
+    };
+    wrap.querySelector('#simReset').onclick = function () {
+      try { localStorage.removeItem('xm_sect_icon_' + sectId); } catch (err) {}
+      close();
+      window.renderSects();
+      if (typeof showToast === 'function') showToast('已恢复默认徽记', 'info');
+    };
+  };
+
   /* 宗门列表：进度改成关卡进度 */
   window.renderSects = function () {
     var grid = document.getElementById('sectorGrid');
     if (!grid) return;
-    grid.innerHTML = (sectors || []).map(function (s) {
+    var list = (sectors || []).slice().sort(function (a, b) {
+      return clearedCount(b) - clearedCount(a);
+    });
+    grid.innerHTML = list.map(function (s) {
       var n = stageCount(s), c = clearedCount(s), ts = totalStars(s);
       var done = c >= n;
       var el = planOf(s).el;
-      return '<div class="sector-card ' + (done ? 'cleared' : '') + '" onclick="showSectDetail(\'' + s.id + '\')">'
-        + '<div class="sector-icon"><img src="' + ICON[el] + '" alt=""></div>'
-        + '<div class="sector-name">' + s.name + (done ? ' <span style="font-size:11px;color:var(--jade-light);">已通关</span>' : '') + '</div>'
-        + '<div class="sector-desc">' + (s.desc || '') + '</div>'
-        + '<div class="sector-meta"><span>' + c + '/' + n + ' 关</span><span>★ ' + ts + '/' + (n * 3) + '</span></div>'
-        + '<div class="sector-progress"><div class="sector-progress-bar" style="width:' + (n ? Math.round(ts / (n * 3) * 100) : 0) + '%"></div></div>'
+      var iconSrc = sectIconOf(s.id, el);
+      return '<div class="sector-card ' + (done ? 'cleared' : '') + (s.locked ? ' locked' : '') + '" onclick="showSectDetail(\'' + s.id + '\')">'
+        + '<div class="sector-icon" data-sect="' + s.id + '" title="点击更换徽记" onclick="event.stopPropagation();openSectIconModal(\'' + s.id + '\')"><img src="' + iconSrc + '" alt=""></div>'
+        + '<div class="sector-body">'
+        +   '<div class="sector-name">' + s.name + (done ? '<span class="sc-done">已通关</span>' : '') + '</div>'
+        +   '<div class="sector-desc">' + (s.tag || s.desc || '') + '</div>'
+        +   '<div class="sector-meta"><span>' + c + '/' + n + ' 关</span><span>★ ' + ts + '/' + (n * 3) + '</span></div>'
+        +   '<div class="sector-progress"><div class="sector-progress-bar" style="width:' + (n ? Math.round(ts / (n * 3) * 100) : 0) + '%"></div></div>'
+        + '</div>'
+        + '<button class="sector-enter" onclick="event.stopPropagation();showSectDetail(\'' + s.id + '\')">入山</button>'
         + '</div>';
     }).join('');
     sdRenderOverview(grid);
@@ -14926,6 +15012,26 @@ function deleteCurrentGroup() {
     document.body.classList.remove('sheet-open');
   };
 
+  window.openSaveModal = function(){
+    var entries = 0, bytes = 0;
+    SAVE_KEYS.forEach(function(k){
+      var v = localStorage.getItem(k);
+      if(v !== null){ entries++; bytes += v.length; }
+    });
+    var kb = (bytes / 1024).toFixed(2);
+    var t = new Date().toLocaleString();
+    var statsEl = document.getElementById('saveStats');
+    if(statsEl){
+      statsEl.innerHTML = '已存条目 <b>' + entries + '</b> / ' + SAVE_KEYS.length + '　存档体积 <b>' + kb + '</b> KB　导出时间 <b>' + t + '</b>';
+    }
+    var m = document.getElementById('saveModal');
+    if(m) m.classList.add('open');
+  };
+  window.closeSaveModal = function(){
+    var m = document.getElementById('saveModal');
+    if(m) m.classList.remove('open');
+  };
+
   /* 接管 navigate：内部按钮跳转时同步卷轴标题与尺寸 */
   function installNavHook(){
     if(typeof navigate !== 'function') return false;
@@ -14944,14 +15050,6 @@ function deleteCurrentGroup() {
     if(n >= 10000) return (n/10000).toFixed(2) + '万';
     return String(n);
   }
-
-  var TIPS = [
-    '心魔在暗处窥伺，先把今日三事做完。',
-    '专注满一百五十分钟，境界自升一层。',
-    '证道需以修为换上限，急不得。',
-    '剑气长城刻字留名，一剑一字皆是执念。',
-    '凶兽血量随专注增长——你越强，它越凶。'
-  ];
 
   function syncHud(){
     try{
@@ -14974,10 +15072,6 @@ function deleteCurrentGroup() {
       if($('hudStone')) $('hudStone').textContent = fmtNum(gameState.swordStones || 0);
       if($('hudFocus')) $('hudFocus').textContent = Math.round(tf);
       if($('hudFocus2')) $('hudFocus2').textContent = Math.round(tf);
-      if($('hudTotal')){
-        var total = (typeof getTotalFocus === 'function') ? getTotalFocus() : 0;
-        $('hudTotal').textContent = (total/10000).toFixed(2);
-      }
 
       var avatar = $('hudAvatar');
       if(avatar){
@@ -14992,19 +15086,6 @@ function deleteCurrentGroup() {
           var lv2 = $('hudLvl');
           if(lv2 && r) lv2.textContent = r.idx + 1;
         }
-      }
-
-      var tipEl = $('hudTicker');
-      if(tipEl){
-        var undone = 0;
-        if(typeof dailyState !== 'undefined' && dailyState && dailyState.tasks){
-          dailyState.tasks.forEach(function(t){ if(!t.done) undone++; });
-        }
-        var msg;
-        if(undone > 0) msg = '每日三事尚余 <b>' + undone + '</b> 件，点此入修炼台';
-        else if(tf < 25) msg = '今日专注 <b>' + Math.round(tf) + '</b> 分，尚不足一刻钟';
-        else msg = '专注 <b>' + Math.round(tf) + '</b> 分 · 修为 <b>' + (total/10000).toFixed(2) + '</b> 万';
-        tipEl.innerHTML = msg;
       }
     }catch(e){ /* 静默：界面同步失败不影响游戏 */ }
   }
@@ -15918,17 +15999,10 @@ function wmFightMon(regionId, mon) {
   var r = wmGetRegion(regionId);
   if (!r || !mon) return;
   var m = mon;
-  /* 战力取玩家当日真实战力 + 境界加成（getRealmInfo）+ 今日专注：专注与修为越高，域内试炼越稳。
-     血量沿用「专注200分钟基准」但打七折，域内试炼比大殿主线略轻，可反复磨、不受每日2次限制。 */
+  /* 域内试炼：敌人按 world 模式 R=TIER_REQ[tier]*0.8 反推，玩家走真实战力入口。 */
   var tcfg = (typeof getTierConfig === 'function') ? getTierConfig(m.tier) : { name: m.tier + '阶' };
-  var cp = (typeof calcDailyCombatPower === 'function') ? calcDailyCombatPower() : { nakedAtk: 86, nakedHp: 100, nakedCrit: 0 };
-  var realm = (typeof getRealmInfo === 'function') ? getRealmInfo() : null;
-  var focusMin = (typeof getTodayFocus === 'function') ? (getTodayFocus() || 0) : 0;
-  var pAtk = Math.max(40, Math.floor(cp.nakedAtk + (realm ? realm.bonusAtk : 0) + focusMin * 1.2));
-  var pHp = Math.max(150, Math.floor(cp.nakedHp + (realm ? realm.bonusHp : 0) + focusMin * 0.5));
-  var stats = (typeof calcMonsterStats === 'function') ? calcMonsterStats({ tier: m.tier })
+  var stats = (typeof calcMonsterStats === 'function') ? calcMonsterStats({ tier: m.tier, name: m.name }, { mode: 'world' })
             : { maxHp: 300, attack: 30, tierName: tcfg.name };
-  stats.maxHp = Math.max(150, Math.round((stats.maxHp || 300) * 0.7));
   stats.tierName = tcfg.name || stats.tierName;
   var skillFn = (typeof skillFromPreset === 'function') ? skillFromPreset(m.skill) : null;
   var monObj = {
@@ -15943,9 +16017,7 @@ function wmFightMon(regionId, mon) {
     difficulty: stats.tierName
   };
   startBattle(monObj, {
-    context: 'world',
-    baseAtk: pAtk,
-    baseHp: pHp,
+    context: 'world', mode: 'world', useRealPower: true,
     note: r.name + ' · ' + r.tag,
     onWin: function(bs) {
       var stepPct = Math.max(6, Math.round(100 / (r.steps || 8)));
@@ -18606,13 +18678,13 @@ function wmInjectEntry() {
 #view-battle .battle-action-btn{
   flex:0 0 auto !important;
   width:56px !important; min-width:52px !important; max-width:58px !important;
-  height:66px !important; min-height:60px !important;
-  border-radius:9px !important; padding:6px 3px 5px !important; gap:3px !important;
+  height:68px !important; min-height:62px !important;
+  border-radius:9px !important; padding:6px 3px 5px !important; gap:2px !important;
   display:flex !important; flex-direction:column; align-items:center; justify-content:center !important;
   white-space:normal !important; text-align:center;
 }
 #view-battle .battle-action-btn .aa-ico{
-  width:23px; height:23px; flex:0 0 auto; border-radius:50%;
+  width:22px; height:22px; flex:0 0 auto; border-radius:50%;
   background-repeat:no-repeat; background-position:center; background-size:contain;
   box-shadow:inset 0 0 0 1px rgba(216,184,118,.55), 0 0 8px rgba(232,198,122,.16);
 }
@@ -18627,7 +18699,7 @@ function wmInjectEntry() {
   white-space:nowrap !important; word-break:keep-all; overflow:hidden; text-overflow:ellipsis;
 }
 #view-battle .battle-action-btn .aa-sub{
-  flex:0 0 auto; min-width:0; width:100%; text-align:center;
+  flex:0 0 auto; min-width:0; width:100%; text-align:center; margin-top:0 !important;
   font-size:8px !important; line-height:1.1 !important; opacity:.85;
   white-space:nowrap !important; overflow:hidden; text-overflow:clip; letter-spacing:.2px;
 }
@@ -18662,6 +18734,8 @@ function wmInjectEntry() {
   top:-4px !important; left:-4px !important; min-width:16px !important; height:16px !important;
   padding:0 3px !important; font-size:9px !important; line-height:1; z-index:3;
 }
+/* 清掉通用 .skill 规则泄漏的 margin/padding，保证四卡底边对齐、上下留白一致 */
+#view-battle .battle-action-btn.skill{ margin:0 !important; padding:6px 3px 5px !important; gap:2px !important; }
 #view-battle .battle-action-btn.skill::before{ content:none !important; }
 #view-battle .battle-action-btn:disabled{ opacity:.45; filter:grayscale(.6); cursor:not-allowed; }
 
@@ -20522,6 +20596,108 @@ function wmInjectEntry() {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+<!-- ============ 返回上一层（导航历史栈） ============ -->
+<script id="xm-navback-js">
+(function () {
+  var hist = [];          // 访问过的上一层视图名
+  var suppress = false;   // goBack 自身触发时不再入栈
+  var MAX_DEPTH = 30;
+
+  function curView() {
+    var a = document.querySelector('.view.active');
+    if (!a || !a.id) return '';
+    return a.id.indexOf('view-') === 0 ? a.id.slice(5) : a.id;
+  }
+
+  function btn() {
+    var b = document.getElementById('navBackBtn');
+    if (b) return b;
+    var tools = document.querySelector('#sheet .sheet-tools');
+    if (!tools) return null;
+    var el = document.createElement('div');
+    el.id = 'navBackBtn';
+    el.className = 'nav-back-btn';
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', '返回上一层');
+    el.title = '返回上一层';
+    el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>';
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (el.classList.contains('on')) window.goBackOne();
+    });
+    var close = tools.querySelector('.close-btn');
+    if (close) tools.insertBefore(el, close); else tools.appendChild(el);
+    return el;
+  }
+
+  function update() {
+    var b = btn();
+    if (!b) return;
+    var c = curView();
+    // 首页是根、战斗页有独立的撤离流程，都不显示返回镜头
+    var show = hist.length > 0 && c !== 'home' && c !== 'battle';
+    b.classList.toggle('on', show);
+  }
+
+  window.XM_NAV_HIST = hist;
+
+  // 包一层 navigate：只记录"上一层"，不改变原有路由行为
+  function wrap() {
+    if (typeof window.navigate !== 'function' || window.navigate.__xmBackWrapped) return false;
+    var orig = window.navigate;
+    var wrapped = function (v, a, b2) {
+      if (!suppress) {
+        var c = curView();
+        if (c && c !== v && c !== 'battle') {
+          if (v === 'home') {
+            hist.length = 0;                       // 回首页即清栈（首页是根）
+          } else if (hist[hist.length - 1] !== c) {
+            hist.push(c);
+            if (hist.length > MAX_DEPTH) hist.shift();
+          }
+        }
+      }
+      var r = orig.apply(this, arguments);
+      try { update(); } catch (e) {}
+      return r;
+    };
+    wrapped.__xmBackWrapped = true;
+    window.navigate = wrapped;
+    return true;
+  }
+
+  window.goBackOne = function () {
+    var prev = hist.pop();
+    if (!prev) { update(); return; }
+    suppress = true;
+    try {
+      if (typeof window.navigate === 'function') window.navigate(prev);
+    } catch (e) {
+      console.warn('[navback] 返回失败', e);
+    } finally {
+      suppress = false;
+    }
+    update();
+  };
+
+  function boot() {
+    btn();
+    if (!wrap()) {
+      // 极端情况下 navigate 尚未就绪：稍后重试几次
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        if (wrap() || n > 20) clearInterval(t);
+      }, 120);
+    }
+    update();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.addEventListener('load', function () { try { update(); } catch (e) {} });
 })();
 </script>
 </body>
