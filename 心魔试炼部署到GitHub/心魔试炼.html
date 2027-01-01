@@ -3978,6 +3978,7 @@ body.extras-open .extras-btn{opacity:0; pointer-events:none;}
 }
 
 /* 当铺（碎片兑换）区：沿用旧按钮样式，但换成卡片式 */
+.sc-days{ font-size:9.5px; color:#a8895a; letter-spacing:.3px; margin-top:3px; }
 .shop-frag-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:9px; }
 .frag-note{
   font-size:10px; color:#8a7350; line-height:1.6; margin:2px 0 8px;
@@ -4230,6 +4231,179 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   .hud-top .res-group{flex:1 1 100%!important;justify-content:flex-end!important}
 }
 </style>
+<style id="xm-zhoumu-css">
+/* ==================== 周目殿 · 与宗门/擂台/仙市同一纸金朱玉体系 ==================== */
+#view-zhoumu .zm-wrap{ padding:0 2px 6px; }
+.zm-hero{
+  display:flex; align-items:center; gap:13px; flex-wrap:wrap;
+  padding:11px 13px; margin-bottom:10px; border-radius:13px;
+  background:
+    radial-gradient(ellipse at 8% -18%,rgba(255,246,220,.96),rgba(255,246,220,0) 62%),
+    radial-gradient(ellipse at 94% 122%,rgba(168,56,47,.09),rgba(168,56,47,0) 58%),
+    linear-gradient(176deg,#fdf7e6,#f0e3c4);
+  border:1.2px solid rgba(160,124,66,.55);
+  box-shadow:0 4px 14px rgba(120,90,40,.14),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.zm-crest{
+  width:58px;height:58px;border-radius:50%;flex:0 0 auto;background-color:rgba(10,13,15,.5);
+  background-image:url('https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rmnnbg7v0oCKgOxeyVBcFl9zn0c'); background-size:132%; background-position:center;
+  border:1.6px solid rgba(201,161,90,.9);
+  box-shadow:0 3px 10px rgba(60,40,10,.28),inset 0 0 12px rgba(0,0,0,.45);
+}
+.zm-meta{flex:1 1 200px;min-width:0}
+.zm-meta h2{
+  font-family:"Noto Serif SC",serif; font-size:17px; letter-spacing:5px; color:#3b3125;
+  line-height:1.2; margin:0; display:flex; align-items:center; gap:7px;
+}
+.zm-meta h2 span{
+  font-family:"Noto Sans SC",sans-serif; font-size:9.5px; letter-spacing:1px; color:#8a7350;
+  border:1px solid rgba(160,124,66,.45); border-radius:4px; padding:1px 5px;
+}
+.zm-meta p{ font-size:10.5px; color:#7d6b4e; letter-spacing:.3px; line-height:1.55; margin:3px 0 0; }
+.zm-meta p b{ color:#a8382f; }
+.zm-pills{ display:flex; gap:7px; flex:0 0 auto; flex-wrap:wrap; justify-content:flex-end; }
+.zm-pill{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:74px; padding:4px 10px; border-radius:11px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(242,230,203,.95));
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(120,90,40,.12);
+}
+.zm-pill b{
+  font-family:"Noto Serif SC",serif; font-size:15px; color:#8a6220; line-height:1.15;
+  letter-spacing:.4px; font-variant-numeric:tabular-nums;
+}
+.zm-pill b.red{ color:#a8382f; }
+.zm-pill b.jade{ color:#2f5248; }
+.zm-pill em{ font-style:normal; font-size:9px; color:#8a7350; letter-spacing:.7px; margin-top:1px; }
+
+.zm-sec{
+  padding:10px 12px; margin-bottom:9px; border-radius:12px;
+  background:linear-gradient(180deg,#fdf9ee,#f5ead3);
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:0 3px 10px rgba(120,90,40,.1),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.zm-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.zm-t{
+  font-family:"Noto Serif SC",serif; font-size:13.5px; font-weight:700; letter-spacing:2px; color:#3b3125;
+  display:flex; align-items:center; gap:6px;
+}
+.zm-t::before{ content:''; width:3px; height:13px; border-radius:2px; background:linear-gradient(#f0d59c,#a87c34); }
+.zm-note{ font-size:9.5px; color:#8a7350; letter-spacing:.4px; }
+
+/* 段位主体 */
+.zm-rank{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.zm-rank-name{
+  font-family:"Noto Serif SC",serif; font-size:21px; font-weight:800; letter-spacing:3px; line-height:1.1;
+}
+.zm-rank-sub{ font-size:9.5px; color:#8a7350; letter-spacing:.5px; margin-top:2px; }
+.zm-rank-body{ flex:1 1 150px; min-width:0; }
+.zm-score{ font-size:10.5px; color:#7d6b4e; letter-spacing:.3px; margin-bottom:5px; }
+.zm-score b{ font-family:"Noto Serif SC",serif; font-size:16px; color:#8a6220; font-variant-numeric:tabular-nums; }
+.zm-bar{ height:8px; border-radius:5px; background:rgba(160,124,66,.18); overflow:hidden; box-shadow:inset 0 1px 2px rgba(120,90,40,.15); }
+.zm-bar i{ display:block; height:100%; border-radius:5px; background:linear-gradient(90deg,#c9a15a,#a8382f); transition:width .5s ease; }
+
+/* 头像 */
+.zm-ava-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.zm-ava{
+  width:62px;height:62px;border-radius:50%;overflow:hidden;flex:0 0 auto;cursor:pointer;
+  border:1.6px solid rgba(201,161,90,.9); background:rgba(240,227,196,.9);
+  box-shadow:0 3px 9px rgba(120,90,40,.2),inset 0 0 10px rgba(160,124,66,.25);
+  display:flex;align-items:center;justify-content:center;
+}
+.zm-ava img{ width:100%;height:100%;object-fit:cover;display:block; }
+.zm-ava-ph{
+  font-family:"Noto Serif SC",serif; font-size:20px; letter-spacing:1px; color:#8a6220;
+}
+.zm-ava-meta{ flex:1 1 150px; min-width:0; }
+.zm-title-on{
+  display:inline-flex; align-items:center; gap:5px; font-size:10.5px; color:#a8382f;
+  border:1px solid rgba(168,56,47,.4); background:rgba(168,56,47,.07);
+  border-radius:5px; padding:1px 6px; letter-spacing:.5px; margin-top:3px;
+}
+.zm-hint{ font-size:9.5px; color:#8a7350; letter-spacing:.4px; margin-top:3px; }
+
+/* 周目印 */
+.zm-seal-row{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.zm-seals{ display:flex; gap:6px; }
+.zm-seal{
+  width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif; font-size:12px; letter-spacing:0;
+  border:1px solid rgba(160,124,66,.45); background:rgba(160,124,66,.1); color:#b6a586;
+}
+.zm-seal.on{
+  color:#fff3ea; border-color:#8d5b2c;
+  background:linear-gradient(180deg,#b9483e,#8d2c25);
+  box-shadow:0 2px 6px rgba(141,44,37,.3),inset 0 1px 0 rgba(255,200,180,.4);
+}
+.zm-btn{
+  flex:0 0 auto; min-height:42px; padding:0 18px; border-radius:11px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; letter-spacing:2px; color:#fff6e6;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #8d5b2c;
+  box-shadow:0 4px 12px rgba(141,44,37,.3),inset 0 1px 0 rgba(255,200,180,.4);
+}
+.zm-btn:active{ transform:translateY(1px); filter:brightness(.97); }
+.zm-btn.dim{
+  background:linear-gradient(180deg,#e9dcc0,#ddcbab); color:#9a8763; border-color:rgba(160,124,66,.4);
+  box-shadow:none; cursor:not-allowed;
+}
+.zm-btn.ghost{
+  background:linear-gradient(180deg,#fbf4e3,#f1e5c9); color:#8a6220; border-color:rgba(160,124,66,.5);
+  box-shadow:0 2px 6px rgba(120,90,40,.12);
+}
+
+/* 赏格网格 */
+.zm-grid{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
+.zm-grid.two{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.zm-grid.three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.zm-cell{
+  padding:7px 8px; border-radius:9px; text-align:center;
+  background:rgba(255,255,255,.5); border:1px solid rgba(160,124,66,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+.zm-cell.cur{
+  background:linear-gradient(180deg,#fff8e6,#f6e8c9);
+  border-color:#c9a15a; box-shadow:0 2px 8px rgba(168,124,52,.22),inset 0 1px 0 #fff;
+}
+.zm-cell .nm{ font-family:"Noto Serif SC",serif; font-size:11.5px; letter-spacing:.8px; line-height:1.2; }
+.zm-cell .sc{ font-size:9px; color:#8a7350; margin-top:1px; }
+.zm-cell .gd{ font-size:10px; color:#8a6220; margin-top:3px; font-variant-numeric:tabular-nums; }
+.zm-cell .seal-tag{
+  display:inline-block; margin-top:3px; font-size:8.5px; letter-spacing:.5px; color:#fff3ea;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border-radius:3px; padding:0 4px;
+}
+.zm-cell .nm-txt{ font-size:11px; color:#3b3125; letter-spacing:.4px; }
+
+/* 折叠规则 */
+.zm-acc{
+  padding:9px 12px; border-radius:11px; cursor:pointer;
+  background:linear-gradient(180deg,#fbf4e3,#f1e5c9);
+  border:1px dashed rgba(160,124,66,.5);
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.zm-acc-t{ font-family:"Noto Serif SC",serif; font-size:12px; letter-spacing:1.5px; color:#8a6220; }
+.zm-acc-arrow{ font-size:10px; color:#a87c34; transition:transform .2s ease; }
+.zm-acc.open .zm-acc-arrow{ transform:rotate(180deg); }
+.zm-rules{ display:none; margin-top:8px; font-size:10.5px; color:#6d5c42; line-height:1.85; letter-spacing:.2px; }
+.zm-rules.open{ display:block; }
+.zm-rules b{ color:#8a6220; font-weight:700; }
+.zm-rules .em{ color:#a8382f; }
+.zm-rules .ln{ display:block; }
+.zm-empty{ text-align:center; font-size:10.5px; color:#8a7350; padding:12px; letter-spacing:.4px; }
+
+@media (max-width:600px){
+  .zm-hero{ padding:10px 11px; }
+  .zm-pills{ width:100%; justify-content:space-between; }
+  .zm-pill{ flex:1 1 0; min-width:0; }
+  .zm-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .zm-grid.three{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .zm-btn{ width:100%; }
+}
+@media (max-height:520px){
+  .zm-crest{ width:46px; height:46px; }
+  .zm-sec{ padding:8px 10px; margin-bottom:7px; }
+}
+</style>
 </head>
 <body>
 <!-- ============ 场景层 ============ -->
@@ -4435,7 +4609,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
       <!-- 右：三事 / 兑换 / 存档 -->
       <div class="home-col">
         <div class="panel">
-          <div class="panel-title">每日三事 · 心魔碎片 <span id="fragCount" style="font-size:11px;color:#8d2c25;letter-spacing:0;">0枚</span></div>
+          <div class="panel-title">每日三事 · 心魔碎片 <span id="fragCount" style="font-size:11px;color:#8d2c25;letter-spacing:0;">0枚</span><span id="fragCap" style="font-size:10px;color:#8a7350;letter-spacing:0;margin-left:6px;"></span></div>
           <div id="dailyTasks"></div>
           <div style="font-size:10.5px;color:#94805f;margin-top:5px;line-height:1.5;">完成一件 +1 碎片；碎片可在「商店 · 心魔当铺」兑换。</div>
         </div>
@@ -7154,6 +7328,36 @@ function loadDaily() {
   }
 }
 function saveDaily() { localStorage.setItem('xinmo_daily', JSON.stringify(dailyState)); }
+
+/* ===== 心魔碎片：统一入账（可跨天累积 · 每日产出上限） =====
+   碎片语义：打完/证道留下的“心魔残壳”，只从对抗、探索、证道产出；
+   永不清零；每日最多 60 枚，超出部分不再入账，防止通胀把当铺档位打成白菜价。 */
+var FRAG_DAILY_CAP = 60;
+function addFrag(n, why) {
+  n = Math.max(0, Math.round(n || 0));
+  if (!n) return 0;
+  var tk = (typeof getTodayStr === 'function') ? getTodayStr() : new Date().toDateString();
+  if (!gameState.fragDaily || gameState.fragDaily.date !== tk) gameState.fragDaily = { date: tk, n: 0 };
+  var used = gameState.fragDaily.n || 0;
+  var allow = Math.max(0, Math.min(n, FRAG_DAILY_CAP - used));
+  if (!allow) {
+    if (typeof showToast === 'function') showToast('今日魔息已满（' + FRAG_DAILY_CAP + '枚），明日再取', 'info');
+    return 0;
+  }
+  dailyState.fragments = (dailyState.fragments || 0) + allow;
+  gameState.fragDaily.n = used + allow;
+  if (typeof saveDaily === 'function') saveDaily();
+  try { if (typeof saveGame === 'function') saveGame(); } catch (e) {}
+  if (allow < n && typeof showToast === 'function') {
+    showToast('魔息上限：今日已达 ' + FRAG_DAILY_CAP + ' 枚，本次仅入 ' + allow + ' 枚', 'info');
+  }
+  return allow;
+}
+function fragCapLeft() {
+  var tk = (typeof getTodayStr === 'function') ? getTodayStr() : new Date().toDateString();
+  if (!gameState.fragDaily || gameState.fragDaily.date !== tk) return FRAG_DAILY_CAP;
+  return Math.max(0, FRAG_DAILY_CAP - (gameState.fragDaily.n || 0));
+}
 function renderDailyTasks() {
   var el = document.getElementById('dailyTasks');
   if (!el) return;
@@ -7165,6 +7369,12 @@ function renderDailyTasks() {
   }).join('');
   var fc = document.getElementById('fragCount');
   if (fc) fc.textContent = dailyState.fragments + '枚';
+  var fcap = document.getElementById('fragCap');
+  if (fcap && typeof fragCapLeft === 'function') {
+    var left = fragCapLeft();
+    var cap = (typeof FRAG_DAILY_CAP !== 'undefined') ? FRAG_DAILY_CAP : 60;
+    fcap.textContent = '· 跨天累积 · 今日魔息 ' + (cap - left) + '/' + cap;
+  }
 }
 function updateTaskText(idx, val) {
   dailyState.tasks[idx].text = val;
@@ -7175,10 +7385,17 @@ function toggleTask(idx) {
   if (!t.text.trim()) { showToast('先填写任务内容', 'error'); return; }
   t.done = !t.done;
   if (t.done) {
-    dailyState.fragments++;
+    t.granted = addFrag(1, '每日三事') > 0;
     gameState.fragmentTaskCount = (gameState.fragmentTaskCount || 0) + 1;
   } else {
-    dailyState.fragments = Math.max(0, dailyState.fragments - 1);
+    // 只有真正入账过的那次勾选才回收碎片与额度，避免反复勾选吃掉上限
+    if (t.granted) {
+      dailyState.fragments = Math.max(0, dailyState.fragments - 1);
+      if (gameState.fragDaily && (gameState.fragDaily.n || 0) > 0) {
+        gameState.fragDaily.n = Math.max(0, (gameState.fragDaily.n || 0) - 1);
+      }
+      t.granted = false;
+    }
     gameState.fragmentTaskCount = Math.max(0, (gameState.fragmentTaskCount || 0) - 1);
   }
   saveDaily();
@@ -7217,8 +7434,7 @@ function challengeHeartDemon() {
 }
 function onHeartDemonWin(bs) {
   gameState.bonusFocus = (gameState.bonusFocus || 0) + 500;
-  dailyState.fragments += 20;
-  saveDaily();
+  addFrag(20, '心魔本体');
   var reward = { id: genId(), name: '心魔·噬魂', type: 'permanent', categoryId: '', power: 60, crit: 15, effect: '心魔本体的核心所化，噬魂夺魄，攻防一体。', affixes: [{type:'lifesteal',value:20},{type:'execute',value:30},{type:'burn',value:25}], image: '', createdAt: Date.now() };
   gameState.equipment.permanent.push(reward);
   saveGame();
@@ -8653,20 +8869,17 @@ function onBookBossWin(bossId, bs) {
       gameState.equipment[ult.type].push(ult);
       items.push(ult.name);
       gameState.bonusFocus = (gameState.bonusFocus || 0) + 300;
-      dailyState.fragments += 15;
-      saveDaily();
+      addFrag(15, '副本');
       rewardHtml += '<b style="color:var(--jade-light);">' + ult.name + '</b><br>修为+300分钟 · 碎片+15<br>';
     } else {
       var rnd = generateArenaReward(3);
       gameState.equipment[rnd.type].push(rnd);
       items.push(rnd.name);
-      dailyState.fragments += 5;
-      saveDaily();
+      addFrag(5, '副本');
       rewardHtml += '<b style="color:var(--jade-light);">' + rnd.name + '</b> · 碎片+5<br>';
     }
   } else {
-    dailyState.fragments += 2;
-    saveDaily();
+    addFrag(2, '副本重复');
     rewardHtml += '心魔碎片+2（重复挑战）<br>';
   }
   saveGame();
@@ -9182,12 +9395,13 @@ var ELEMENT_COLORS = {
 
 // ========== 赛季周目系统配置 ==========
 var SEASON_RANKS = [
-  { name: '铜皮境', minScore: 0,    fragments: 50,  color: '#9E9E9E' },
-  { name: '柳筋境', minScore: 100,  fragments: 100, color: '#4CAF50' },
-  { name: '洞府境', minScore: 250,  fragments: 200, color: '#FF9800' },
-  { name: '金丹境', minScore: 500,  fragments: 400, color: '#E91E63' },
-  { name: '元婴境', minScore: 900,  fragments: 800, color: '#9C27B0' },
+  { name: '铜皮境', minScore: 0,   stones: 60,  seal: 0, color: '#8a7350' },
+  { name: '柳筋境', minScore: 100, stones: 120, seal: 0, color: '#4CAF50' },
+  { name: '洞府境', minScore: 250, stones: 220, seal: 1, color: '#FF9800' },
+  { name: '金丹境', minScore: 500, stones: 400, seal: 1, color: '#E91E63' },
+  { name: '元婴境', minScore: 900, stones: 700, seal: 1, color: '#9C27B0' },
 ];
+var ZHOUMU_SEAL_NEED = 4;   // 4 枚周目印换一次赛季法宝「轮回」
 var ZHOUMU_NAMES = ['初入轮回', '二周目', '三周目', '四周目'];
 var ZHOUMU_ACHIEVEMENTS = [
   { minScore: 100,  name: '初窥门径' },
@@ -9270,9 +9484,12 @@ function settleWeek() {
   var score = gameState.season.weekScore || 0;
   var rank = getRankByScore(score);
   gameState.season.weekRank = rank.name;
-  // 发碎片
-  dailyState.fragments += rank.fragments;
-  saveDaily();
+  // 结算发灵石（周目殿绑灵石，不碰碎片，避免冲垮当铺档位）
+  var gain = rank.stones || 0;
+  gameState.spiritStones = (gameState.spiritStones || 0) + gain;
+  if (rank.seal) {
+    gameState.zhoumuSeals = (gameState.zhoumuSeals || 0) + 1;
+  }
   // 记录周目最高分
   var z = gameState.season.zhoumu || 1;
   if (!gameState.season.zhoumuBestScores) gameState.season.zhoumuBestScores = {};
@@ -9288,7 +9505,28 @@ function settleWeek() {
       showToast('赛季结算：获得法宝「' + eq.name + '」', 'success');
     }
   }
-  showToast('赛季结算：' + rank.name + '，获得' + rank.fragments + '枚碎片', 'success');
+  showToast('周目结算：' + rank.name + '，获得 ' + gain + ' 灵石' + (rank.seal ? ' + 1 枚周目印' : ''), 'success');
+  saveGame();
+}
+/* 4 枚周目印 → 赛季法宝「轮回」 */
+function exchangeZhoumuSeal() {
+  var has = gameState.zhoumuSeals || 0;
+  if (has < ZHOUMU_SEAL_NEED) {
+    showToast('周目印不足：已 ' + has + ' / ' + ZHOUMU_SEAL_NEED + ' 枚（洞府境及以上周结算各得 1 枚）', 'error');
+    return;
+  }
+  gameState.zhoumuSeals = has - ZHOUMU_SEAL_NEED;
+  var eq = {
+    id: genId(), name: '轮回', type: 'permanent', categoryId: '', image: '',
+    power: 78, crit: 22, element: '',
+    effect: '四周目一轮回，四印合一。攻击 +78 · 暴击 +22% · 每回合回血 6%',
+    affixes: [{ type: 'regen', value: 6 }, { type: 'lifesteal', value: 10 }],
+    createdAt: Date.now()
+  };
+  gameState.equipment.permanent.push(eq);
+  saveGame();
+  renderZhoumu();
+  showToast('四印合一：获得赛季法宝「轮回」', 'success');
 }
 function generateSeasonEquip(quality) {
   var pools = {
@@ -9364,8 +9602,7 @@ function applyAutoClear(beatenId, diffMult) {
     }
   });
   if (autoCount > 0) {
-    if (!dailyState.fragments) dailyState.fragments = 0;
-    dailyState.fragments += totalFrag;
+    addFrag(totalFrag, '越级通关');
     if (!gameState.bonusFocus) gameState.bonusFocus = 0;
     gameState.bonusFocus += totalCult;
     saveDaily();
@@ -9437,7 +9674,7 @@ function renderSeasonPanel() {
   html += '凶兽+' + (bd.beasts||0) + ' · 专注+' + (bd.focus||0) + ' · 证道+' + (bd.enlighten||0) + '<br>';
   html += '副本+' + (bd.dungeons||0) + ' · 念+' + (bd.nian||0);
   html += '</div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);margin-top:4px;">周日结算：' + rank.fragments + '枚碎片' + (score >= SEASON_RANKS[2].minScore ? ' + 赛季法宝' : '') + ' · 4周目一轮回</div>';
+  html += '<div style="font-size:10px;color:var(--text-dim);margin-top:4px;">周结算：' + rank.stones + ' 灵石' + (rank.seal ? ' + 周目印×1' : '') + ' · 4周目一轮回</div>';
   // 积分获取规则（可展开）
   html += '<div onclick="document.getElementById(\'seasonRules\').style.display=document.getElementById(\'seasonRules\').style.display===\'none\'?\'block\':\'none\'" style="cursor:pointer;font-size:11px;color:var(--gold-light);margin-top:8px;font-weight:600;">▸ 积分获取规则</div>';
   html += '<div id="seasonRules" style="display:none;margin-top:6px;padding:8px;background:rgba(0,0,0,0.3);border-radius:6px;font-size:10px;color:var(--text-secondary);line-height:1.8;">';
@@ -9500,167 +9737,157 @@ function renderZhoumu() {
   var bd = s.weekBreakdown || { beasts:0, focus:0, enlighten:0, dungeons:0, nian:0 };
   var z = s.zhoumu || 1;
   var diffMult = 1 + (z-1) * 0.15;
-  var stars = getZhoumuStars();
   var monthRemain = getMonthRemainingDays();
   var weekRemain = getWeekRemainingDays();
   var now = new Date();
   var monthStr = now.getFullYear() + '年' + (now.getMonth()+1) + '月';
-  var totalScore = bd.beasts + bd.focus + bd.enlighten + bd.dungeons + bd.nian;
+  var totalScore = (bd.beasts||0) + (bd.focus||0) + (bd.enlighten||0) + (bd.dungeons||0) + (bd.nian||0);
+  var seals = gameState.zhoumuSeals || 0;
+  var stars = getZhoumuStars();
 
-  var html = '';
+  var h = '';
+  h += '<div class="zm-wrap">';
 
-  // ===== 顶部：周目状态卡 + 修士头像 =====
-  html += '<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">';
-  // 修士头像
-  html += '<div style="flex-shrink:0;text-align:center;">';
-  html += '<div onclick="document.getElementById(\'avatarInput\').click()" style="width:80px;height:80px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;cursor:pointer;background:rgba(212,175,55,0.1);display:flex;align-items:center;justify-content:center;margin:0 auto;">';
-  if (gameState.playerImage) {
-    html += '<img src="' + gameState.playerImage + '" style="width:100%;height:100%;object-fit:cover;">';
-  } else {
-    html += '<span style="font-size:32px;">🧙</span>';
+  /* ===== 页头 ===== */
+  h += '<div class="zm-hero">' +
+        '<div class="zm-crest"></div>' +
+        '<div class="zm-meta"><h2>周目殿<span>' + monthStr + '</span></h2>' +
+        '<p>' + stars + ' ' + ZHOUMU_NAMES[z-1] + ' · 难度 <b>×' + diffMult.toFixed(2) + '</b> · 距轮回重置 <b>' + monthRemain + ' 天</b> · <b>周结算发灵石</b></p></div>' +
+        '<div class="zm-pills">' +
+          '<div class="zm-pill"><b>' + z + '周目</b><em>当前周目</em></div>' +
+          '<div class="zm-pill"><b class="red">' + score + '</b><em>本周积分</em></div>' +
+          '<div class="zm-pill"><b class="jade">' + weekRemain + '天</b><em>距结算</em></div>' +
+        '</div></div>';
+
+  /* ===== 段位 ===== */
+  var progress = nextRank ? Math.max(0, Math.min(100, (score - rank.minScore) / (nextRank.minScore - rank.minScore) * 100)) : 100;
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">本周段位</span>' +
+        '<span class="zm-note">' + (nextRank ? '距「' + nextRank.name + '」还差 ' + (nextRank.minScore - score) + ' 分' : '已达最高段位') + '</span></div>' +
+        '<div class="zm-rank">' +
+          '<div><div class="zm-rank-name" style="color:' + rank.color + '">' + rank.name + '</div>' +
+          '<div class="zm-rank-sub">当前段位</div></div>' +
+          '<div class="zm-rank-body">' +
+            '<div class="zm-score">本周积分 <b>' + score + '</b> / ' + (nextRank ? nextRank.minScore : SEASON_RANKS[SEASON_RANKS.length-1].minScore) + '</div>' +
+            '<div class="zm-bar"><i style="width:' + progress + '%"></i></div>' +
+            '<div class="zm-hint">周结算可领 <b style="color:#a8382f">' + rank.stones + ' 灵石</b>' + (rank.seal ? ' · 周目印 ×1' : '') + '（洞府境及以上才有印）</div>' +
+          '</div></div></div>';
+
+  /* ===== 修士 ===== */
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">修士</span>' +
+        '<span class="zm-note">称号每月底自动颁发</span></div>' +
+        '<div class="zm-ava-row">' +
+          '<div class="zm-ava" onclick="document.getElementById(\'avatarInput\').click()">' +
+            (gameState.playerImage ? '<img src="' + gameState.playerImage + '">' : '<span class="zm-ava-ph">修士</span>') +
+          '</div>' +
+          '<div class="zm-ava-meta">' +
+            '<div style="font-size:11px;color:#3b3125;letter-spacing:.5px;">点击左侧圆像更换头像</div>' +
+            (s.equippedTitle ? '<div class="zm-title-on">' + s.equippedTitle + '</div>' : '<div class="zm-hint">尚未佩戴称号</div>') +
+            '<div class="zm-hint">本周专注 ' + ((bd.focus||0) * 30) + ' 分钟 · 证道 ' + Math.floor((bd.enlighten||0)/3) + ' 次</div>' +
+          '</div>' +
+          '<input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handlePlayerAvatarChange(this)">' +
+        '</div></div>';
+
+  /* ===== 周目印 ===== */
+  var sealCells = '';
+  for (var si = 0; si < ZHOUMU_SEAL_NEED; si++) {
+    sealCells += '<div class="zm-seal' + (si < seals ? ' on' : '') + '">印</div>';
   }
-  html += '</div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);margin-top:4px;">点击更换头像</div>';
-  html += '<input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handlePlayerAvatarChange(this)">';
-  // 佩戴称号
-  if (s.equippedTitle) {
-    html += '<div style="font-size:10px;color:var(--gold-light);margin-top:4px;max-width:80px;word-break:break-all;">' + s.equippedTitle + '</div>';
-  }
-  html += '</div>';
-  // 周目状态
-  html += '<div style="flex:1;min-width:200px;padding:14px;background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(0,0,0,0.3));border:1px solid rgba(212,175,55,0.3);border-radius:10px;">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">';
-  html += '<span style="font-size:16px;font-weight:700;color:var(--gold-light);">周目殿</span>';
-  html += '<span style="font-size:20px;color:var(--gold);">' + stars + '</span>';
-  html += '</div>';
-  html += '<div style="font-size:12px;color:var(--text-secondary);line-height:1.8;">';
-  html += '<div>当前：<b style="color:var(--gold);">' + ZHOUMU_NAMES[z-1] + '</b> · ' + monthStr + '</div>';
-  html += '<div>难度系数：<b style="color:#FF9800;">×' + diffMult.toFixed(2) + '</b>（凶兽血量攻击加成）</div>';
-  html += '<div>距下月轮回重置：<b style="color:#4CAF50;">' + monthRemain + '天</b> · 4周目一轮回</div>';
-  html += '</div></div></div>';
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">周目印</span>' +
+        '<span class="zm-note">洞府境及以上 · 每周结算得 1 枚</span></div>' +
+        '<div class="zm-seal-row">' + '<div class="zm-seals">' + sealCells + '</div>' +
+        '<button class="zm-btn' + (seals >= ZHOUMU_SEAL_NEED ? '' : ' dim') + '" onclick="exchangeZhoumuSeal()">' +
+        (seals >= ZHOUMU_SEAL_NEED ? '四印合一 · 换「轮回」' : '已 ' + seals + ' / ' + ZHOUMU_SEAL_NEED + ' 枚') + '</button>' +
+        '</div><div class="zm-hint" style="margin-top:6px;">集 4 枚换赛季法宝「轮回」：攻击 +78 · 暴击 +22% · 每回合回血 6%</div></div>';
 
-  // ===== 本周赛季面板 =====
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
-  html += '<span style="font-size:15px;font-weight:700;color:var(--gold-light);">🏆 本周赛季</span>';
-  html += '<span style="font-size:11px;color:var(--text-dim);">距周日结算还有' + weekRemain + '天</span>';
-  html += '</div>';
-  html += '<div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">';
-  html += '<div style="text-align:center;">';
-  html += '<div style="font-size:28px;font-weight:800;color:' + rank.color + ';">' + rank.name + '</div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);">当前段位</div>';
-  html += '</div>';
-  html += '<div style="flex:1;">';
-  html += '<div style="font-size:11px;color:var(--text-secondary);margin-bottom:4px;">本周积分：<b style="color:var(--gold-light);font-size:18px;">' + score + '</b>' + (nextRank ? ' / 距' + nextRank.name + '还需' + (nextRank.minScore - score) + '分' : '（已达最高段位）') + '</div>';
-  var progress = nextRank ? Math.min(100, (score - rank.minScore) / (nextRank.minScore - rank.minScore) * 100) : 100;
-  html += '<div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;">';
-  html += '<div style="height:100%;width:' + progress + '%;background:linear-gradient(90deg,' + rank.color + ',var(--gold-light));transition:width 0.5s;"></div>';
-  html += '</div></div></div>';
-  // 积分明细
-  html += '<div style="background:rgba(0,0,0,0.2);border-radius:8px;padding:10px;margin-bottom:10px;">';
-  html += '<div style="font-size:12px;font-weight:600;color:var(--gold-light);margin-bottom:8px;">📊 积分明细</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:var(--text-secondary);">';
-  html += '<div>⚔️ 击败凶兽：<b style="color:var(--gold-light);">' + (bd.beasts||0) + '</b>分</div>';
-  html += '<div>⏱️ 专注时长：<b style="color:var(--gold-light);">' + (bd.focus||0) + '</b>分</div>';
-  html += '<div>🧘 每日证道：<b style="color:var(--gold-light);">' + (bd.enlighten||0) + '</b>分</div>';
-  html += '<div>📜 副本通关：<b style="color:var(--gold-light);">' + (bd.dungeons||0) + '</b>分</div>';
-  html += '<div>🌑 挑战「念」：<b style="color:var(--gold-light);">' + (bd.nian||0) + '</b>分</div>';
-  html += '<div>合计：<b style="color:#4CAF50;">' + totalScore + '</b>分</div>';
-  html += '</div></div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);">周日结算：' + rank.fragments + '枚碎片' + (score >= SEASON_RANKS[2].minScore ? ' + 赛季法宝×1' : '') + '</div>';
-  html += '</div>';
+  /* ===== 念 ===== */
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">念 · 无尽挑战</span>' +
+        '<span class="zm-note">历史最高 第 ' + (s.nianBestLayer||0) + ' 层</span></div>' +
+        '<div class="zm-hint" style="margin-bottom:8px;">不死不灭之念，每日从第 1 层起打，层数越高回合越多、攻击越猛；每破一层 +2 积分。</div>' +
+        '<button class="zm-btn ghost" style="width:100%;" onclick="startNianChallenge()">挑战「念」</button></div>';
 
-  // ===== 「念」无尽挑战 =====
-  html += '<div class="panel" style="margin-bottom:16px;background:linear-gradient(135deg,rgba(157,78,221,0.1),rgba(0,0,0,0.3));border:1px solid rgba(157,78,221,0.3);">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">';
-  html += '<span style="font-size:14px;font-weight:700;color:#CE93D8;">🌑 念·无尽挑战</span>';
-  html += '<span style="font-size:11px;color:var(--text-secondary);">历史最高：第<b style="color:#CE93D8;">' + (s.nianBestLayer||0) + '</b>层</span>';
-  html += '</div>';
-  html += '<div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px;">';
-  html += '不死不灭之念，每天从第1层开始，全装备挑战。击败一层+2积分。<br>难度基于当日战力动态计算，层数越高回合越多、攻击越猛。';
-  html += '</div>';
-  html += '<button class="btn btn-primary btn-sm" style="width:100%;background:linear-gradient(135deg,#7B1FA2,#9C27B0);" onclick="startNianChallenge()">挑战「念」</button>';
-  html += '</div>';
-
-  // ===== 赛季奖励预览 =====
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="font-size:14px;font-weight:700;color:var(--gold-light);margin-bottom:10px;">🎁 赛季奖励预览</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
+  /* ===== 赏格 ===== */
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">周目赏格</span>' +
+        '<span class="zm-note">按周积分段位，每周日结算</span></div>' +
+        '<div class="zm-grid">';
   SEASON_RANKS.forEach(function(r) {
-    var isCurrent = r.name === rank.name;
-    html += '<div style="padding:10px;border-radius:8px;border:1px solid ' + (isCurrent ? r.color : 'rgba(255,255,255,0.1)') + ';background:' + (isCurrent ? r.color + '15' : 'rgba(0,0,0,0.2)') + ';">';
-    html += '<div style="font-size:13px;font-weight:700;color:' + r.color + ';">' + r.name + (isCurrent ? ' ←当前' : '') + '</div>';
-    html += '<div style="font-size:10px;color:var(--text-dim);margin-top:2px;">' + r.minScore + '分以上</div>';
-    html += '<div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">' + r.fragments + '枚碎片' + (r.minScore >= 250 ? ' + 法宝' : '') + '</div>';
-    html += '</div>';
+    var cur = r.name === rank.name;
+    h += '<div class="zm-cell' + (cur ? ' cur' : '') + '">' +
+         '<div class="nm" style="color:' + r.color + '">' + r.name + '</div>' +
+         '<div class="sc">' + r.minScore + '分' + (cur ? ' · 当前' : '') + '</div>' +
+         '<div class="gd">' + r.stones + ' 灵石</div>' +
+         (r.seal ? '<div class="seal-tag">印 ×1</div>' : '<div class="sc">—</div>') +
+         '</div>';
   });
-  html += '</div></div>';
+  h += '</div><div class="zm-hint" style="margin-top:7px;">周结算不再发心魔碎片：碎片留给心魔当铺（45→300 档），灵石走经营与周目，两条链互不冲量。</div></div>';
 
-  // ===== 月度称号墙 =====
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">';
-  html += '<span style="font-size:14px;font-weight:700;color:var(--gold-light);">🏅 月度称号墙</span>';
-  html += '<span style="font-size:10px;color:var(--text-dim);">每月底自动颁发</span>';
-  html += '</div>';
+  /* ===== 月度称号墙 ===== */
   var titles = s.monthlyTitles || [];
-  if (titles.length === 0) {
-    html += '<div style="font-size:11px;color:var(--text-dim);text-align:center;padding:16px;">暂无称号，坚持修行月底自动颁发</div>';
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">月度称号墙</span>' +
+        '<span class="zm-note">已得 ' + titles.length + ' 枚</span></div>';
+  if (!titles.length) {
+    h += '<div class="zm-empty">尚无称号 · 月底按当月最高分自动颁发</div>';
   } else {
-    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
+    h += '<div class="zm-grid two">';
     titles.slice().reverse().forEach(function(t) {
-      var isEquipped = s.equippedTitle === t.title;
-      html += '<div style="padding:10px;border-radius:8px;border:1px solid ' + (isEquipped ? 'var(--gold)' : 'rgba(255,255,255,0.1)') + ';background:' + (isEquipped ? 'rgba(212,175,55,0.1)' : 'rgba(0,0,0,0.2)') + ';">';
-      html += '<div style="font-size:12px;font-weight:700;color:var(--gold-light);">' + t.title + '</div>';
-      html += '<div style="font-size:10px;color:var(--text-dim);margin-top:2px;">' + t.month + ' · 周目' + t.zhoumu + ' · ' + t.score + '分</div>';
-      html += '<button class="btn btn-ghost btn-sm" style="margin-top:6px;font-size:10px;padding:4px 8px;width:100%;" onclick="equipTitle(\'' + t.title.replace(/'/g, "\\'") + '\')">' + (isEquipped ? '✓ 已佩戴' : '佩戴') + '</button>';
-      html += '</div>';
+      var on = s.equippedTitle === t.title;
+      h += '<div class="zm-cell' + (on ? ' cur' : '') + '">' +
+           '<div class="nm-txt" style="font-family:\'Noto Serif SC\',serif;">' + t.title + '</div>' +
+           '<div class="sc">' + t.month + ' · 周目' + t.zhoumu + ' · ' + t.score + '分</div>' +
+           '<button class="zm-btn ghost" style="width:100%;min-height:34px;font-size:11px;margin-top:5px;" onclick="equipTitle(\'' + String(t.title).replace(/'/g, "\\'") + '\')">' + (on ? '已佩戴' : '佩戴') + '</button>' +
+           '</div>';
     });
-    html += '</div>';
+    h += '</div>';
   }
-  html += '</div>';
+  h += '</div>';
 
-  // ===== 周目成就榜 =====
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="font-size:14px;font-weight:700;color:var(--gold-light);margin-bottom:10px;">⭐ 周目成就榜</div>';
-  html += '<div style="font-size:10px;color:var(--text-dim);margin-bottom:8px;">按各周目历史最高分解锁</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">';
+  /* ===== 周目成就榜 ===== */
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">周目成就榜</span>' +
+        '<span class="zm-note">按各周目历史最高分解锁</span></div>' +
+        '<div class="zm-grid two">';
   for (var zi = 1; zi <= 4; zi++) {
     var best = s.zhoumuBestScores ? (s.zhoumuBestScores[zi] || 0) : 0;
     var ach = best > 0 ? getZhoumuAchievement(best) : null;
-    var zStars = '';
-    for (var si = 0; si < zi; si++) zStars += '★';
-    html += '<div style="padding:8px;border-radius:6px;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.08);">';
-    html += '<div style="font-size:11px;color:var(--gold);">' + zStars + ' ' + ZHOUMU_NAMES[zi-1] + '</div>';
-    html += '<div style="font-size:10px;color:var(--text-dim);margin-top:2px;">最高分：' + best + '</div>';
-    html += '<div style="font-size:11px;color:' + (ach ? '#4CAF50' : 'var(--text-dim)') + ';margin-top:2px;">' + (ach ? ach.name : '未解锁') + '</div>';
-    html += '</div>';
+    var zs = '';
+    for (var k = 0; k < zi; k++) zs += '★';
+    h += '<div class="zm-cell">' +
+         '<div class="nm-txt" style="font-family:\'Noto Serif SC\',serif;color:#8a6220;">' + zs + ' ' + ZHOUMU_NAMES[zi-1] + '</div>' +
+         '<div class="sc">最高 ' + best + ' 分</div>' +
+         '<div class="gd" style="color:' + (ach ? '#2f5248' : '#b6a586') + '">' + (ach ? ach.name : '未解锁') + '</div>' +
+         '</div>';
   }
-  html += '</div></div>';
+  h += '</div></div>';
 
-  // ===== 数据统计 =====
-  html += '<div class="panel" style="margin-bottom:16px;">';
-  html += '<div style="font-size:14px;font-weight:700;color:var(--gold-light);margin-bottom:10px;">📈 本周数据统计</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">';
-  html += '<div style="padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;"><div style="font-size:18px;font-weight:700;color:var(--gold-light);">' + (bd.focus*30) + '</div><div style="font-size:10px;color:var(--text-dim);">专注时长(分)</div></div>';
-  html += '<div style="padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;"><div style="font-size:18px;font-weight:700;color:var(--gold-light);">' + (bd.beasts) + '</div><div style="font-size:10px;color:var(--text-dim);">凶兽积分</div></div>';
-  html += '<div style="padding:8px;background:rgba(0,0,0,0.2);border-radius:6px;"><div style="font-size:18px;font-weight:700;color:var(--gold-light);">' + (bd.enlighten/3) + '</div><div style="font-size:10px;color:var(--text-dim);">证道次数</div></div>';
-  html += '</div></div>';
+  /* ===== 本周数据 ===== */
+  h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">本周数据</span>' +
+        '<span class="zm-note">积分 ' + totalScore + ' 分</span></div>' +
+        '<div class="zm-grid three">' +
+          '<div class="zm-cell"><div class="nm" style="color:#8a6220">' + (bd.focus*30) + '</div><div class="sc">专注（分）</div></div>' +
+          '<div class="zm-cell"><div class="nm" style="color:#8a6220">' + (bd.beasts||0) + '</div><div class="sc">凶兽积分</div></div>' +
+          '<div class="zm-cell"><div class="nm" style="color:#8a6220">' + Math.floor((bd.enlighten||0)/3) + '</div><div class="sc">证道次数</div></div>' +
+        '</div></div>';
 
-  // ===== 积分规则说明 =====
-  html += '<div class="panel">';
-  html += '<div onclick="document.getElementById(\'zhoumuRules\').style.display=document.getElementById(\'zhoumuRules\').style.display===\'none\'?\'block\':\'none\'" style="cursor:pointer;font-size:12px;color:var(--gold-light);font-weight:600;">▸ 积分获取规则与周目说明</div>';
-  html += '<div id="zhoumuRules" style="display:none;margin-top:10px;font-size:11px;color:var(--text-secondary);line-height:1.8;">';
-  html += '<div><b style="color:var(--gold-light);">击败凶兽</b>：简单1分 / 普通2分 / 困难3分 / 高阶4分 / 极难5分</div>';
-  html += '<div><b style="color:var(--gold-light);">专注时长</b>：每累计30分钟 +1分</div>';
-  html += '<div><b style="color:var(--gold-light);">每日证道</b>：每次 +3分</div>';
-  html += '<div><b style="color:var(--gold-light);">副本通关</b>：每个副本 +8分（每天最多2个=16分）</div>';
-  html += '<div><b style="color:var(--gold-light);">挑战「念」</b>：击败一层 +2分</div>';
-  html += '<div style="margin-top:6px;"><b style="color:var(--gold-light);">段位阈值</b>：铜皮0 / 柳筋100 / 洞府250 / 金丹500 / 元婴900</div>';
-  html += '<div><b style="color:var(--gold-light);">周目难度</b>：1周目×1.0 / 2周目×1.15 / 3周目×1.30 / 4周目×1.45</div>';
-  html += '<div><b style="color:var(--gold-light);">轮回规则</b>：每周目=1周，4周目=1个月，下月重置回1周目，保留所有法宝神兽碎片称号</div>';
-  html += '</div></div>';
+  /* ===== 规则 ===== */
+  h += '<div class="zm-acc" id="zmAcc" onclick="toggleZhoumuRules()">' +
+        '<span class="zm-acc-t">积分规则 · 周目说明</span>' +
+        '<span class="zm-acc-arrow">▼</span></div>' +
+       '<div class="zm-rules" id="zmRules">' +
+        '<span class="ln"><b>积分来源</b>：击败凶兽 1/2/3/4/5 分 · 每专注 30 分钟 +1 分 · 每日证道 +3 分 · 副本通关 +8 分（日限 2 个）· 破「念」一层 +2 分</span>' +
+        '<span class="ln"><b>段位阈值</b>：铜皮 0 / 柳筋 100 / 洞府 250 / 金丹 500 / 元婴 900</span>' +
+        '<span class="ln"><b>周结算</b>：铜皮 60 / 柳筋 120 / 洞府 220 / 金丹 400 / 元婴 700 <span class="em">灵石</span>；洞府及以上另得 <span class="em">周目印 ×1</span></span>' +
+        '<span class="ln"><b>周目印</b>：集 4 枚换赛季法宝「轮回」，四周目一轮回正好一轮</span>' +
+        '<span class="ln"><b>周目难度</b>：1周目 ×1.0 / 2周目 ×1.15 / 3周目 ×1.30 / 4周目 ×1.45，直接进共用战力公式（凶兽、擂台、宗门、副本同一套）</span>' +
+        '<span class="ln"><b>轮回</b>：每周目=1周，4周目=1月，下月回 1 周目；法宝、神兽、碎片、称号、灵石、周目印全部保留</span>' +
+        '</div>';
 
-  container.innerHTML = html;
+  h += '</div>';
+  container.innerHTML = h;
+}
+function toggleZhoumuRules() {
+  var acc = document.getElementById('zmAcc');
+  var rules = document.getElementById('zmRules');
+  if (!acc || !rules) return;
+  var open = rules.classList.toggle('open');
+  acc.classList.toggle('open', open);
 }
 // ========== 周目殿渲染结束 ==========
 
@@ -10055,9 +10282,8 @@ function startMapMonsterBattle(x, y, isElite) {
   startBattle(monsterObj, {
     onWin: function(bs) {
       markCellCleared(x, y);
-      var frag = isElite ? 15 : 8;
-      dailyState.fragments += frag;
-      saveDaily();
+      var frag = isElite ? 7 : 4;
+      addFrag(frag, '地图凶兽');
       addSeasonScore('beast', isElite ? 4 : 2);
       showBattleOverlay('战胜 ' + m.name, '地图凶兽已击败',
         '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">' + frag + '枚</span></div>' +
@@ -10095,7 +10321,7 @@ function startMapBossBattle(x, y) {
       if (gameState.adventure.clearedMaps.indexOf(mapId) < 0) {
         gameState.adventure.clearedMaps.push(mapId);
       }
-      dailyState.fragments += 50;
+      addFrag(20, '通关');
       gameState.bonusFocus += 100;
       saveDaily();
       addSeasonScore('beast', 5);
@@ -10204,7 +10430,7 @@ function continueNestChain(x, y, remaining) {
 
 function finishNestBattle(x, y) {
   markCellCleared(x, y);
-  dailyState.fragments += 30;
+  addFrag(12, '巢穴');
   gameState.bonusFocus += 50;
   saveDaily();
   addSeasonScore('beast', 4);
@@ -10217,9 +10443,9 @@ function finishNestBattle(x, y) {
 }
 
 function openMapTreasure(x, y) {
-  var frag = 10 + Math.floor(Math.random() * 20);
+  var frag = 5 + Math.floor(Math.random() * 8);
   var cult = 20 + Math.floor(Math.random() * 30);
-  dailyState.fragments += frag;
+  addFrag(frag, '宝箱');
   gameState.bonusFocus += cult;
   saveDaily();
   markCellCleared(x, y);
@@ -10269,9 +10495,8 @@ function questionReward(x, y) {
   var rand = Math.random();
   markCellCleared(x, y);
   if (rand < 0.4) {
-    var frag = 15 + Math.floor(Math.random() * 15);
-    dailyState.fragments += frag;
-    saveDaily();
+    var frag = 6 + Math.floor(Math.random() * 7);
+    addFrag(frag, '迷雾');
     showToast('获得' + frag + '枚碎片！', 'success');
   } else if (rand < 0.7) {
     gameState.bonusFocus += 40;
@@ -10384,9 +10609,8 @@ function enterMapFog(x, y) {
     );
   } else if (rand < 0.6) {
     // 发现宝物
-    var frag = 10 + Math.floor(Math.random() * 20);
-    dailyState.fragments += frag;
-    saveDaily();
+    var frag = 5 + Math.floor(Math.random() * 8);
+    addFrag(frag, '迷雾包裹');
     showMapEvent('🌫️ 迷雾中...', '在迷雾中发现了一个包裹，获得' + frag + '枚碎片！',
       [{ label: '继续', action: 'closeMapEvent()', primary: true }]
     );
@@ -10409,8 +10633,7 @@ function fogMonsterBattle(x, y) {
   var monsterObj = { id: m.id, name: m.name, tier: 4, image: m.image };
   startBattle(monsterObj, {
     onWin: function(bs) {
-      dailyState.fragments += 12;
-      saveDaily();
+      addFrag(8, '迷雾凶兽');
       addSeasonScore('beast', 3);
       showBattleOverlay('战胜 ' + m.name, '迷雾中的凶兽被击败',
         '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">12枚</span></div>',
@@ -10431,8 +10654,8 @@ function discoverHiddenRoom(x, y) {
   cs.revealed = true;
   markCellCleared(x, y);
   // 隐藏房间：高额奖励
-  var frag = 30 + Math.floor(Math.random() * 30);
-  dailyState.fragments += frag;
+  var frag = 15 + Math.floor(Math.random() * 11);
+  addFrag(frag, '隐藏房间');
   gameState.bonusFocus += 60;
   saveDaily();
   showMapEvent('❔ 发现隐藏房间！', '你发现了一个隐藏的密室，里面有大量宝物！获得' + frag + '枚碎片和60分钟修为经验。',
@@ -11036,8 +11259,13 @@ function finishBattle(result) {
       var fragReward = Math.max(1, Math.floor(baseFrag * difficultyMult));
       var baseCult = battleState.monster.cultReward > 0 ? battleState.monster.cultReward : (mReq >= 180 ? 20 : mReq >= 120 ? 20 : mReq >= 90 ? 15 : mReq >= 60 ? 10 : mReq >= 30 ? 6 : 3);
       var cultReward = Math.max(1, Math.floor(baseCult * difficultyMult));
-      if (!dailyState.fragments) dailyState.fragments = 0;
-      dailyState.fragments += fragReward;
+      // 同一只凶兽每日最多计 2 次碎片，防止反复刷低阶小怪
+      var fk = gameState.dailyFragKills;
+      if (!fk || fk.date !== todayK) fk = gameState.dailyFragKills = { date: todayK, ids: {} };
+      var fkKey = mId || battleState.monster.name;
+      if ((fk.ids[fkKey] || 0) >= 2) { fragReward = 0; }
+      else { fk.ids[fkKey] = (fk.ids[fkKey] || 0) + 1; }
+      if (fragReward > 0) addFrag(fragReward, '凶兽');
       // 力量宝石：困难及以上（reqMinutes>=60）胜利计数
       if (mReq >= 60) gameState.hardWinCount = (gameState.hardWinCount || 0) + 1;
       // 赛季积分：凶兽按难度（简单1/普通2/困难3/高阶4/极难5）
@@ -22281,12 +22509,12 @@ function wmInjectEntry() {
 
   /* 心魔当铺：原修炼台上的碎片兑换，原样搬过来（碎片计价） */
   var FRAG_ITEMS = [
-    { id:'f_reset', seal:'令', name:'重置今日挑战', price:45,  desc:'清空今日凶兽挑战次数，再战一场。', fn:'resetMonsterKills' },
-    { id:'f_craft', seal:'宝', name:'合成法宝',     price:90,  desc:'随机永久法宝一件，词条随机。', fn:'craftFragment' },
-    { id:'f_boss',  seal:'魔', name:'挑战心魔本体', price:150, desc:'最终 BOSS，胜则得「心魔·噬魂」＋500 修为。', fn:'challengeHeartDemon' },
-    { id:'f_revive',seal:'生', name:'复活丹',       price:150, desc:'战败时满血复活的最后一手。', fn:'buyRevive' },
-    { id:'f_stone', seal:'石', name:'兑换铸字石',   price:210, desc:'剑气长城刻字用，持有上限 3 枚。', fn:'buyStone' },
-    { id:'f_top',   seal:'剑', name:'顶级法宝',     price:300, desc:'高攻高暴 + 3 条词条：诛仙剑 / 混元珠 / 东皇钟 / 太极图。', fn:'craftTopEquip' }
+    { id:'f_reset', seal:'令', name:'重置今日挑战', price:45,  days:'1~2 天', desc:'清空今日凶兽挑战次数，再战一场。', fn:'resetMonsterKills' },
+    { id:'f_craft', seal:'宝', name:'合成法宝',     price:90,  days:'3 天',   desc:'随机永久法宝一件，词条随机。', fn:'craftFragment' },
+    { id:'f_boss',  seal:'魔', name:'挑战心魔本体', price:150, days:'4~5 天', desc:'最终 BOSS，胜则得「心魔·噬魂」＋500 修为。', fn:'challengeHeartDemon' },
+    { id:'f_revive',seal:'生', name:'复活丹',       price:150, days:'4~5 天', desc:'战败时满血复活的最后一手。', fn:'buyRevive' },
+    { id:'f_stone', seal:'石', name:'兑换铸字石',   price:210, days:'5~6 天', desc:'剑气长城刻字用，持有上限 3 枚。', fn:'buyStone' },
+    { id:'f_top',   seal:'剑', name:'顶级法宝',     price:300, days:'7~9 天', desc:'高攻高暴 + 3 条词条：诛仙剑 / 混元珠 / 东皇钟 / 太极图。', fn:'craftTopEquip' }
   ];
 
   /* ---------------- 自定义货架：内置 + 自定义 + 覆写 + 下架 ---------------- */
@@ -22548,6 +22776,7 @@ function wmInjectEntry() {
       '<div class="sc-main">' +
         '<div class="sc-name">' + it.name + '<span class="sc-rar">当铺</span></div>' +
         '<div class="sc-desc">' + it.desc + '</div>' +
+        (it.days ? '<div class="sc-days">约 ' + it.days + ' · 每日魔息上限 ' + (typeof FRAG_DAILY_CAP !== 'undefined' ? FRAG_DAILY_CAP : 60) + ' 枚</div>' : '') +
       '</div>' +
       '<div class="sc-buy">' +
         '<div class="sc-price"><i class="m">魔</i>' + it.price + '</div>' +
