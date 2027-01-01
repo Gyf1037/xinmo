@@ -4521,7 +4521,6 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
       <!-- 顶部对战条 -->
       <div class="bt-hud">
         <div class="bt-side">
-          <div class="bt-ava me"><span class="bt-ava-glyph">仙</span><img id="btPlayerAva" src="https://aka.doubaocdn.com/s/VGMHWdmuA2" alt="修士"></div>
           <div class="bt-plate me">
             <b id="playerName">修士</b>
             <span id="playerRealm">凡人</span>
@@ -5128,6 +5127,7 @@ function calcDailyCombatPower() {
   var equipHp = 0;
   (gameState.equipment.gongfa||[]).forEach(function(e){ if(prepareState.selectedGongfa.indexOf(e.id)>=0){ var lb=getGongfaLevelBonus(e); equipAtk+=Math.floor((e.power||0)*lb.atkMult); equipCrit+=(e.crit||0)+lb.critAdd; } });
   (gameState.equipment.permanent||[]).forEach(function(e){ if(prepareState.selectedPermanent.indexOf(e.id)>=0){ equipAtk+=e.power||0; equipCrit+=e.crit||0; if(e.affixes){ equipHp+=(e.affixes.hp||0); } } });
+  (gameState.equipment.permanent||[]).forEach(function(e){ if((prepareState.selectedSword||[]).indexOf(e.id)>=0){ equipAtk+=e.power||0; equipCrit+=e.crit||0; if(e.affixes){ equipHp+=(e.affixes.hp||0); } } });
   // 神兽加成
   getActiveBeasts().forEach(function(b){ equipAtk += Math.floor(baseAtk * (b.atkMult||0)); equipCrit += (b.critAdd||0); });
   // 法宝/功法暴击上限20%
@@ -5258,6 +5258,7 @@ let prepareState = {
   selectedGongfa: [],
   selectedPermanent: [],
   selectedConsumable: [],
+  selectedSword: [],
   screenshotData: null,
   activeCatFilter: 'all',
 };
@@ -6049,7 +6050,7 @@ function updatePreview() {
   var baseHp = Math.floor(100 + minutes * 0.5);
   var equipBonus = 0, critBonus = 0;
   var usedEquips = [];
-  prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedConsumable).forEach(function(id) {
+  prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedSword || [], prepareState.selectedConsumable).forEach(function(id) {
     var eq = gameState.equipment.gongfa.concat(gameState.equipment.permanent, gameState.equipment.consumable).find(function(e) { return e.id === id; });
     if (eq) {
       if (eq.type === 'gongfa') {
@@ -6469,9 +6470,34 @@ function renderGongfaSkillConfig() {
 }
 // ========== 境界修为系统（剑来 · 十四境，每境前/中/后期） ==========
 // 十四境次序：铜皮→草根→柳筋→骨气→铸炉→洞府→观海→龙门→金丹→元婴→玉璞→仙人→飞升→合道
-// 每境分 前期 / 中期 / 后期 三阶，每阶 500 分钟专注；踏入铜皮境之前为「凡人」
-var PER_STAGE_MINUTES = 500;
+// 每境分 前期 / 中期 / 后期 三阶；前期→中期 200 分钟、中期→后期 300 分钟、后期→下一境前期 500 分钟
+// 同境内升阶不设证道限制，只有跨境界才需 7 天证道；踏入第一境之前为「凡人」
+var PER_STAGE_MINUTES = 500;          // 保留：后期 → 下一境前期 的门槛
 var SUB_STAGES = ['前期', '中期', '后期'];
+// ===== 境界进阶门槛（可调）=====
+// 前期→中期 200 分钟、中期→后期 300 分钟、后期→下一境前期 500 分钟；凡人→第一境·前期 500 分钟
+var STAGE_MIN_MIN = [200, 300, 500];       // 各子阶 → 下一阶 的跨度
+var STAGE_MIN_OFFSET = [0, 200, 500];      // 每境起点到 前/中/后期 的偏移
+var REALM_CYCLE_MINUTES = 1000;       // 一境总时长 = 200 + 300 + 500
+var FIRST_REALM_MINUTES = 500;        // 凡人 → 第一境·前期
+var ENLIGHTEN_PER_REALM = 7;          // 每跨一境需 7 天证道，固定不叠加；同境内升阶不设证道限制
+// 达到第 stage 阶（1 起算，0 = 凡人）所需累计专注分钟
+function stageMinThreshold(stage) {
+  if (!stage || stage <= 0) return 0;
+  var r = Math.floor((stage - 1) / 3), sub = (stage - 1) % 3;
+  return FIRST_REALM_MINUTES + r * REALM_CYCLE_MINUTES + STAGE_MIN_OFFSET[sub];
+}
+// 该阶走到下一阶需要的分钟数（用于进度条与"还需 X 分钟"）
+function stageSpanMinutes(stage) {
+  if (!stage || stage <= 0) return FIRST_REALM_MINUTES;
+  return STAGE_MIN_MIN[(stage - 1) % 3];
+}
+// 由累计专注分钟反推当前阶（0 = 凡人）
+function focusStageOf(total) {
+  var s = 0;
+  while (s < MAX_STAGE && total >= stageMinThreshold(s + 1)) s++;
+  return s;
+}
 var REALM_NAMES = ['铜皮境', '草根境', '柳筋境', '骨气境', '铸炉境', '洞府境', '观海境', '龙门境', '金丹境', '元婴境', '玉璞境', '仙人境', '飞升境', '合道境'];
 var REALM_LORE = {
   '铜皮境': '淬炼皮肉，强健体魄，初窥修行之门。',
@@ -6543,14 +6569,11 @@ function getTotalFocus() {
   total += (gameState.totalBookRead || 0);
   return total + (gameState.bonusFocus || 0);
 }
-// 计算达到指定境界（idx从0开始）需要的累计证道次数
-// 第1境需4次，第2境需5次，...，第7境需10次，之后每境10次
+// 计算达到指定境界（realmIdx 从 0 开始，0 = 第一境）需要的累计证道次数
+// 规则：每跨一境固定 7 次，不再逐境递增（第一境 0 次即可入，之后每境 +7）
 function getEnlightenReqForRealm(realmIdx) {
-  var total = 0;
-  for (var i = 1; i <= realmIdx; i++) {
-    total += Math.min(4 + (i - 1), 10);
-  }
-  return total;
+  if (!realmIdx || realmIdx <= 0) return 0;
+  return ENLIGHTEN_PER_REALM * realmIdx;
 }
 // 计算给定累计证道次数能解锁到第几境
 function getMaxRealmByEnlighten(count) {
@@ -6563,7 +6586,7 @@ function getMaxRealmByEnlighten(count) {
 }
 function getRealmInfo() {
   var total = getTotalFocus();
-  var focusStage = Math.floor(total / PER_STAGE_MINUTES); // 0 即凡人
+  var focusStage = focusStageOf(total); // 0 即凡人
   var maxRealmIdx = getMaxRealmByEnlighten(gameState.enlightenCount || 0);
   var maxStage = maxRealmIdx * 3 + 3; // 该境最高可走到「后期」
   var stage = Math.max(0, Math.min(focusStage, maxStage, MAX_STAGE));
@@ -6574,7 +6597,12 @@ function getRealmInfo() {
   var name = isMortal ? '凡人' : realmName.replace(/境$/, '');
   var subName = isMortal ? '' : SUB_STAGES[subIdx];
   var fullName = isMortal ? '凡人' : realmName + ' · ' + subName;
-  var progress = isMortal ? Math.min(1, total / PER_STAGE_MINUTES) : (total % PER_STAGE_MINUTES) / PER_STAGE_MINUTES;
+  // 进度按"本阶 → 下一阶"的实际跨度计算（200 / 300 / 500 分钟）
+  var stageSpan = stageSpanMinutes(stage);
+  var stageBase = stageMinThreshold(stage);
+  var isMaxed = stage >= MAX_STAGE;
+  var progress = isMaxed ? 1 : Math.max(0, Math.min(1, (total - stageBase) / (stageSpan || 1)));
+  var remain = isMaxed ? 0 : Math.max(0, stageMinThreshold(stage + 1) - total);
   // 专注已足但证道不足 → 卡在当前阶
   var pendingEnlighten = focusStage > stage;
   var enlightenNeeded = Math.max(0, getEnlightenReqForRealm(Math.min(maxRealmIdx + 1, REALM_NAMES.length)) - (gameState.enlightenCount || 0));
@@ -6582,7 +6610,7 @@ function getRealmInfo() {
     idx: realmIdx, stage: stage, name: name, subName: subName, subIdx: subIdx,
     fullName: fullName, realmName: realmName, isMortal: isMortal,
     lore: REALM_LORE[realmName] || '',
-    progress: progress, total: total,
+    progress: progress, total: total, remain: remain, span: stageSpan,
     // 加成按 42 阶等比缩放，最高阶与旧版十四境满级持平
     bonusAtk: Math.round(stage * 1.67), bonusHp: stage * 10, bonusSpirit: Math.round(stage * 3.33),
     realmMult: 1 + stage * 0.04,
@@ -6612,7 +6640,7 @@ function renderRealm() {
   var nextName = getNextStageName(info);
   // 专注够了但证道不够时，进度条停在100%，不再往下一阶累加
   var displayProgress = info.pendingEnlighten ? 1 : info.progress;
-  var remain = info.pendingEnlighten ? 0 : (PER_STAGE_MINUTES - (info.total % PER_STAGE_MINUTES));
+  var remain = info.pendingEnlighten ? 0 : (info.remain != null ? info.remain : 0);
   var enlightenHtml = '';
   if (info.pendingEnlighten) {
     enlightenHtml = '<div style="font-size:10px;color:var(--cinnabar-light);text-align:center;margin-top:2px;">⏳ 专注已足，还需证道 ' + info.enlightenNeeded + ' 次方可入境</div>';
@@ -6775,13 +6803,16 @@ function updateEnlightenUI() {
   if (totalEl) totalEl.textContent = gameState.enlightenCount || 0;
   if (!btn || !status) return;
   var streak = gameState.enlightenStreak || 0;
-  var nextRealm = getEnlightenReqForRealm(getRealmInfo().idx + 1);
-  var need = Math.max(0, nextRealm - (gameState.enlightenCount || 0));
+  var realmNow = getRealmInfo();
+  var need = realmNow.isMortal ? 0 : Math.max(0, getEnlightenReqForRealm(realmNow.idx + 1) - (gameState.enlightenCount || 0));
+  var realmNeedTxt = realmNow.isMortal
+    ? '专注于 <b style="color:var(--gold-light);">500</b> 分钟即可入境'
+    : '距下一境界还需 <b style="color:var(--purple);">' + need + '</b> 次证道（每境 7 天）';
   if (dailyState.enlightenedToday) {
     btn.disabled = true;
     btn.style.opacity = '0.5';
     btn.textContent = '✓ 今日已证道';
-    status.innerHTML = '连续 <b style="color:var(--gold-light);">' + streak + '</b> 天 · 距下一境界还需 <b style="color:var(--purple);">' + need + '</b> 次证道';
+    status.innerHTML = '连续 <b style="color:var(--gold-light);">' + streak + '</b> 天 · ' + realmNeedTxt;
     status.style.color = 'var(--jade-light)';
   } else {
     btn.disabled = false;
@@ -6926,6 +6957,7 @@ function challengeHeartDemon() {
   prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
   startBattle(heartDemon, { baseAtk: 55, baseHp: 220, context: 'heartDemon', onWin: onHeartDemonWin, onLose: onHeartDemonLose });
 }
 function onHeartDemonWin(bs) {
@@ -8465,54 +8497,99 @@ function updateSpiritBar() {
     btn.disabled = p.spirit < cost;
   });
 }
+var BT_ICONS = {
+  sword:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X4cIbHkPqoELP3xXVNsc8CKIn1b',
+  swords:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ur0rbJ2Ofoag0mxblj5cJse7nX4',
+  slash:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D9qnbwFibofxvFxgpK0ctVc0nYe',
+  fire:     'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EnlpbHrBwoA4GvxfuuTcfrzSnzf',
+  thunder:  'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RKtXbI5e0oZ6Rbx2KLkckDE0nre',
+  ice:      'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VRdLbubG0oJFqfxhBwecTmNtnZe',
+  meditate: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WcmzbV49MoNL4yxrpHEcZ9ItnQ1',
+  beast:    'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZFpnbPFzMoTBuExdHphc1kTzngg',
+  gongfa:   'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E5iobQ3jNo6Eq8x7rk9cyUc1nhd'
+};
+function btIconUrl(key){ return BT_ICONS[key] || BT_ICONS.gongfa; }
+/* 按「·」结构化拆名：前半招式名一行、后半剑名/身法名一行；无「·」则整体一行 */
+function splitSkillName(name){
+  var s = (name || '').indexOf('·');
+  return s < 0 ? [name || ''] : [name.slice(0, s), name.slice(s + 1)];
+}
+function nameLinesHtml(name){
+  return splitSkillName(name).map(function(pt){
+    return '<span class="aa-line">' + pt + '</span>';
+  }).join('');
+}
+function skillIconKey(sk){
+  if (!sk) return 'gongfa';
+  var el = sk.element || '';
+  if (el === 'fire') return 'fire';
+  if (el === 'thunder' || el === 'electric') return 'thunder';
+  if (el === 'ice' || el === 'water') return 'ice';
+  if (sk.type === 'heal') return 'meditate';
+  if (sk.type === 'burst') return 'fire';
+  if (sk.type === 'slash' || sk.type === 'multihit') return 'slash';
+  return 'gongfa';
+}
 function renderActions() {
   const container = document.getElementById('battleActions');
   const p = battleState.player;
   const swords = battleState.availableSwords || [];
+  var selIdx = battleState.selectedSwordIdx || 0;
+  if (selIdx >= swords.length) selIdx = 0;
+  const curSword = swords[selIdx];
   let html = '';
-  // 挥剑：如果有多把剑，显示选择器
+
+  // 选剑行：携带多把剑时，可点选当前出手的佩剑
   if (swords.length > 1) {
-    html += '<div style="grid-column:1/-1;margin-bottom:4px;">';
+    html += '<div class="bt-sword-row">';
     swords.forEach(function(sw, i) {
-      var elemName = sw.element ? (ELEMENT_EFFECTS[sw.element] ? ELEMENT_EFFECTS[sw.element].name : '') + '属性' : '无属性';
-      html += '<button class="battle-action-btn" style="padding:6px 10px;font-size:12px;' + (battleState.selectedSwordIdx === i ? 'border-color:var(--gold-light);background:rgba(212,175,55,0.15);' : '') + '" onclick="selectSword(' + i + ')">' +
-        '<span class="aa-name" style="font-size:13px;">' + sw.name + '</span>' +
-        '<span class="aa-sub" style="font-size:10px;">' + elemName + '</span>' +
-        '</button>';
+      var on = i === selIdx;
+      var shortName = (sw.name || '佩剑').length > 6 ? (sw.name.slice(0, 5) + '…') : sw.name;
+      html += '<button class="bt-sword-chip' + (on ? ' on' : '') + '" onclick="selectSword(' + i + ')" title="' + (sw.name || '') + '">' +
+        '<span class="sc-ico" style="background-image:url(\'' + btIconUrl('sword') + '\')"></span>' +
+        '<span class="sc-nm">' + shortName + '</span></button>';
     });
     html += '</div>';
-    html += '<button class="battle-action-btn" onclick="playerAct(\'basic\')">' +
-      '<span class="aa-name">挥剑·' + (swords[battleState.selectedSwordIdx] ? swords[battleState.selectedSwordIdx].name : '') + '</span>' +
-      '<span class="aa-sub">攻击 · +15灵</span></button>';
-  } else {
-    html += '<button class="battle-action-btn" onclick="playerAct(\'basic\')">' +
-      '<span class="aa-name">挥剑</span><span class="aa-sub">攻击 · +15灵</span></button>';
   }
-  // 万剑齐发：第3回合解锁，所有剑一起攻击
+
+  // 攻击栏第一格：固定挥剑大按钮，显示当前选中剑名
+  var basicName = curSword ? ('挥剑·' + curSword.name) : '挥剑';
+  html += '<button class="battle-action-btn bt-btn-sword" onclick="playerAct(\'basic\')">' +
+    '<span class="aa-ico" style="background-image:url(\'' + btIconUrl('sword') + '\')"></span>' +
+    '<span class="aa-name">' + nameLinesHtml(basicName) + '</span>' +
+    '<span class="aa-sub">攻击·+15灵</span></button>';
+
+  // 万剑齐发：携带 ≥2 把剑且第3回合解锁，所有剑一起攻击，每场1次
   if (swords.length >= 2 && battleState.round >= 3 && !battleState.allSwordsUsed) {
-    html += '<button class="battle-action-btn" style="border-color:var(--gold-light);background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(212,175,55,0.05));" onclick="playerAct(\'allSwords\')">' +
-      '<span class="aa-name">⚔ 万剑齐发</span>' +
-      '<span class="aa-sub">' + swords.length + '剑齐攻 · 每场1次</span></button>';
+    html += '<button class="battle-action-btn bt-btn-array" onclick="playerAct(\'allSwords\')">' +
+      '<span class="aa-ico" style="background-image:url(\'' + btIconUrl('swords') + '\')"></span>' +
+      '<span class="aa-name">' + nameLinesHtml('万剑齐发') + '</span>' +
+      '<span class="aa-sub">每场1次</span></button>';
   }
   battleState.skills.forEach((sk, i) => {
     var cd = battleState.skillCooldowns[i] || 0;
     var onCd = cd > 0;
     var cdText = onCd ? `冷却 ${cd}回合` : `灵力 ${sk.cost}`;
+    var ik = skillIconKey(sk);
     html += `
-      <button class="battle-action-btn skill" onclick="playerAct('skill', ${i})" data-cost="${sk.cost}" ${onCd ? 'disabled style="opacity:0.5;filter:grayscale(0.5);"' : ''}>
-        <span class="aa-name">${sk.name}</span><span class="aa-cost">${cdText}</span>
+      <button class="battle-action-btn skill" onclick="playerAct('skill', ${i})" data-cost="${sk.cost}" ${onCd ? 'disabled' : ''}>
+        <span class="aa-ico" style="background-image:url('${btIconUrl(ik)}')"></span>
+        <span class="aa-name">${nameLinesHtml(sk.name)}</span><span class="aa-sub">${onCd ? '冷却' : '神通'}</span><span class="aa-cost">${cdText}</span>
       </button>`;
   });
   html += `
     <button class="battle-action-btn defensive" onclick="playerAct('meditate')">
-      <span class="aa-name">凝神调息</span><span class="aa-sub">回灵 · 凝盾</span>
+      <span class="aa-ico" style="background-image:url('${btIconUrl('meditate')}')"></span>
+      <span class="aa-name">${nameLinesHtml('凝神调息')}</span><span class="aa-sub">回灵凝盾</span>
     </button>`;
   // 神兽大招按钮
   (battleState.beastUlts || []).forEach(function(bu, i) {
     var ready = battleState.round >= 3 && !bu.used;
-    html += '<button class="battle-action-btn" style="border-color:var(--jade);" onclick="useBeastUlt(' + i + ')" ' + (ready ? '' : 'disabled') + '>' +
-      '<span class="aa-name">' + (bu.icon || '🐉') + ' ' + bu.name + '</span>' +
-      '<span class="aa-sub">' + (bu.used ? '已使用' : (battleState.round >= 3 ? '可释放' : '第3回合解锁')) + '</span>' +
+    var beastSub = bu.used ? '已用' : (battleState.round >= 3 ? '可释放' : '未解锁');
+    html += '<button class="battle-action-btn bt-btn-beast" onclick="useBeastUlt(' + i + ')" ' + (ready ? '' : 'disabled') + '>' +
+      '<span class="aa-ico" style="background-image:url(\'' + btIconUrl('beast') + '\')"></span>' +
+      '<span class="aa-name">' + nameLinesHtml(bu.name) + '</span>' +
+      '<span class="aa-sub">' + beastSub + '</span>' +
     '</button>';
   });
   container.innerHTML = html;
@@ -8625,6 +8702,7 @@ function launchNianLayer() {
   prepareState.selectedGongfa = allGongfa;
   prepareState.selectedPermanent = allPerm;
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
   // 关闭旧的战斗结果面板
   document.getElementById('battleOverlay').style.display = 'none';
   startBattle(nianMonster, { baseAtk: baseAtk, baseHp: baseHp, focusMinutes: minutes, note: '念·第' + layer + '层', isNian: true, context: 'nian' });
@@ -8705,7 +8783,7 @@ function startBattle(monsterInput, opts) {
   }
   var equipBonus = 0, critBonus = 0;
   var usedEquips = [];
-  prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedConsumable).forEach(function(id) {
+  prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedSword || [], prepareState.selectedConsumable).forEach(function(id) {
     var eq = gameState.equipment.gongfa.concat(gameState.equipment.permanent, gameState.equipment.consumable).find(function(e) { return e.id === id; });
     if (eq) {
       if (eq.type === 'gongfa') {
@@ -8783,15 +8861,9 @@ function startBattle(monsterInput, opts) {
   }
   battleState.skills = buildGongfaSkills();
   battleState.beastUlts = getBeastBonus().ults;
-  // 收集可用的剑（永久法宝中分类名称为"剑"的）
-  var swordCatIds = (gameState.categories.permanent || []).filter(function(c) {
-    return c.name === '剑' || c.name === '神剑' || c.name === '名剑';
-  }).map(function(c) { return c.id; });
-  // 也包含默认的cat_sword
-  if (swordCatIds.indexOf('cat_sword') < 0) swordCatIds.push('cat_sword');
-  battleState.availableSwords = (usedEquips || []).filter(function(e) {
-    return e.type === 'permanent' && swordCatIds.indexOf(e.categoryId) >= 0;
-  });
+  // 收集可用的剑（角色界面「佩剑」组中携带的剑类法宝）
+  battleState.availableSwords = (window.CHAR && typeof CHAR.carriedSwords === 'function')
+    ? CHAR.carriedSwords() : [];
   battleState.selectedSwordIdx = 0;
   battleState.allSwordsUsed = false;
   if (aff.shield > 0) applyStatus('player', { type: 'shield', value: aff.shield, duration: 99 });
@@ -9733,6 +9805,7 @@ function startMapMonsterBattle(x, y, isElite) {
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
 
   var monsterObj = {
     id: m.id, name: m.name, tier: m.tier,
@@ -9770,6 +9843,7 @@ function startMapBossBattle(x, y) {
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
 
   var monsterObj = {
     id: m.id, name: m.name, tier: 8,
@@ -9827,6 +9901,7 @@ function startNestChain(x, y, count) {
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
 
   var monsterObj = {
     id: m.id, name: m.name + '(1/' + count + ')', tier: 3,
@@ -10093,6 +10168,7 @@ function fogMonsterBattle(x, y) {
   prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
   prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
   prepareState.selectedConsumable = [];
+  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
   var monsterObj = { id: m.id, name: m.name, tier: 4, image: m.image };
   startBattle(monsterObj, {
     onWin: function(bs) {
@@ -10227,7 +10303,7 @@ function doAllSwordsAttack() {
   var swords = battleState.availableSwords || [];
   if (swords.length < 2 || battleState.allSwordsUsed) { runMonsterTurn(); return; }
   battleState.allSwordsUsed = true;
-  addLog('system', '⚔ 万剑齐发！' + swords.length + '把神剑同时出鞘！');
+  addLog('system', '万剑齐发！' + swords.length + '把神剑同时出鞘！');
   playArrowRain(); // 箭雨特效
   var totalDmg = 0;
   var swordIdx = 0;
@@ -10763,6 +10839,7 @@ function finishBattle(result) {
     prepareState.selectedGongfa = [];
     prepareState.selectedPermanent = [];
     prepareState.selectedConsumable = [];
+    prepareState.selectedSword = [];
   }
   // 回调优先（宗门/擂台自定义结算）
   var cb = (result === 'win' && battleState.onWin) ? battleState.onWin : (result === 'lose' && battleState.onLose ? battleState.onLose : null);
@@ -17260,12 +17337,13 @@ function wmInjectEntry() {
   var GLYPH = { ident:'籍', realm:'境', focus:'香', power:'锋', gongfa:'卷', fabao:'宝', talis:'符' };
 
   /* ---------- 携带上限 ---------- */
-  var LIMIT = { gongfa: 2, permanent: 4, consumable: Infinity };
-  var TYPE_LABEL = { gongfa: '修行功法', permanent: '永久法宝', consumable: '消耗法宝' };
+  var LIMIT = { gongfa: 2, permanent: 4, consumable: Infinity, sword: 3 };
+  var TYPE_LABEL = { gongfa: '修行功法', permanent: '永久法宝', consumable: '消耗法宝', sword: '佩剑' };
   var TYPE_LIMIT_TIP = {
     gongfa: '修行功法最多同时运转 2 部，先卸下一部再换',
     permanent: '永久法宝最多佩 4 件，先卸下一件再换',
-    consumable: '消耗法宝不限件数'
+    consumable: '消耗法宝不限件数',
+    sword: '佩剑最多携带 3 把，先卸下一把再换'
   };
 
   var DEFAULT_GOAL = 180;
@@ -17290,9 +17368,14 @@ function wmInjectEntry() {
     if (!prepareState) return [];
     if (t === 'gongfa') return prepareState.selectedGongfa;
     if (t === 'permanent') return prepareState.selectedPermanent;
+    if (t === 'sword') return prepareState.selectedSword;
     return prepareState.selectedConsumable;
   }
   function invOf(t){
+    if (t === 'sword'){
+      var perm = (gameState && gameState.equipment && gameState.equipment.permanent) || [];
+      return perm.filter(function(eq){ return formOf(eq) === FORMS.sword; });
+    }
     return (gameState && gameState.equipment && gameState.equipment[t]) || [];
   }
   function itemOf(t, id){
@@ -17345,11 +17428,30 @@ function wmInjectEntry() {
   }
 
   /* 首次进入 / 老存档补齐：只填空位，绝不覆盖玩家已选 */
+  function migrateSwords(){
+    /* 旧存档迁移：原先挂在「永久法宝」里的剑类，划入「佩剑」组，并从永久法宝中剔除 */
+    var moved = false;
+    if (!gameState.carrySeeded.__swordMigrated){
+      var perm = prepareState.selectedPermanent || [];
+      var swordArr = prepareState.selectedSword || (prepareState.selectedSword = []);
+      for (var i = perm.length - 1; i >= 0; i--){
+        var eq = itemOf('permanent', perm[i]);
+        if (eq && formOf(eq) === FORMS.sword){
+          perm.splice(i, 1);
+          if (swordArr.length < LIMIT.sword && swordArr.indexOf(eq.id) < 0) swordArr.push(eq.id);
+          moved = true;
+        }
+      }
+      gameState.carrySeeded.__swordMigrated = 1;
+    }
+    return moved;
+  }
+
   function ensureDefaultCarry(silent){
     if (!gameState || !prepareState) return;
     if (!gameState.carrySeeded || typeof gameState.carrySeeded !== 'object') gameState.carrySeeded = {};
-    var changed = false;
-    ['gongfa', 'permanent', 'consumable'].forEach(function(t){
+    var changed = migrateSwords();
+    ['gongfa', 'permanent', 'sword', 'consumable'].forEach(function(t){
       var arr = arrOf(t);
       var inv = invOf(t);
       var valid = inv.map(function(e){ return e.id; });
@@ -17374,6 +17476,8 @@ function wmInjectEntry() {
         }
         gameState.carrySeeded[t] = 1;
         if (filled > 0) changed = true;
+      } else if (t === 'sword'){
+        gameState.carrySeeded[t] = 1;
       }
     });
     if (changed) {
@@ -17424,12 +17528,24 @@ function wmInjectEntry() {
   var EL_NAME = { light:'光', dark:'暗', fire:'火', water:'水', electric:'电', wood:'木',
                   ice:'冰', thunder:'雷', wind:'风', earth:'土', none:'灵' };
 
-  /* 战斗内可发动的法宝清单（永久 + 消耗；消耗不限件数） */
+  /* 法宝栏槽位上限：2 + floor(境界阶数/9)。凡人 2、铸炉境起 3、龙门境起 4、仙人境起 5。
+     境界阶数取自全局 getRealmInfo().stage；异常时回落凡人档 2。 */
+  function fabaoSlotLimit(){
+    try {
+      var ri = (typeof getRealmInfo === 'function') ? getRealmInfo() : null;
+      var st = (ri && typeof ri.stage === 'number') ? ri.stage : 0;
+      return 2 + Math.floor(Math.max(0, st) / 9);
+    } catch(e){ return 2; }
+  }
+
+  /* 战斗内可发动的法宝清单（永久 + 消耗；消耗不限件数）。
+     数据构建与下方渲染拆开：下一轮替换数据源时只需改这里。 */
   function buildFabaoItems(){
     var out = [];
     ['permanent', 'consumable'].forEach(function(t){
       carriedItems(t).forEach(function(eq){
         var f = formOf(eq);
+        if (f === FORMS.sword) return; /* 佩剑只出现在上方攻击栏，不进底部法宝栏 */
         out.push({ eq: eq, form: f, key: formKey(eq), type: t });
       });
     });
@@ -17462,6 +17578,11 @@ function wmInjectEntry() {
         used.push(eq);
       });
       carriedItems('permanent').forEach(function(eq){
+        equipAtk += (eq.power || 0);
+        equipCrit += (eq.crit || 0);
+        used.push(eq);
+      });
+      carriedItems('sword').forEach(function(eq){
         equipAtk += (eq.power || 0);
         equipCrit += (eq.crit || 0);
         used.push(eq);
@@ -17522,7 +17643,7 @@ function wmInjectEntry() {
     var full = info.fullName || (info.name ? info.name : '凡人');
     var next = '';
     try { if (typeof getNextStageName === 'function') next = getNextStageName(info); } catch(e){}
-    var remain = info.pendingEnlighten ? 0 : Math.max(0, per - (total % per));
+    var remain = info.pendingEnlighten ? 0 : Math.max(0, (info.remain != null ? info.remain : 0));
     return {
       primary: full,
       isMortal: isMortal,
@@ -17560,7 +17681,7 @@ function wmInjectEntry() {
       ? '<img src="' + esc(eq.image) + '" alt="">'
       : esc((eq.name || '器').charAt(0));
     var sub = '攻+' + (eq.power || 0) + ' · 暴+' + (eq.crit || 0) + '%';
-    if (type !== 'gongfa') sub += ' · ' + f.name;
+    if (type !== 'gongfa' && type !== 'sword') sub += ' · ' + f.name;
     return '<div class="ch-slot filled" data-type="' + type + '" data-id="' + esc(eq.id) + '" onclick="chFocusBag(\'' + type + '\')">' +
       '<span class="ic">' + thumb + '</span>' +
       '<span class="tx"><b>' + esc(eq.name) + '</b><i>' + sub + '</i></span>' +
@@ -17603,7 +17724,7 @@ function wmInjectEntry() {
       var blocked = !on && limitFull(type);
       var thumb = eq.image ? '<img src="' + esc(eq.image) + '" alt="">' : esc((eq.name || '器').charAt(0));
       var sub = '攻+' + (eq.power || 0) + ' · 暴+' + (eq.crit || 0) + '%';
-      if (type !== 'gongfa') sub += ' · ' + f.name;
+      if (type !== 'gongfa' && type !== 'sword') sub += ' · ' + f.name;
       else sub += ' · ' + (function(){ try { var c = GONGFA_SKILL_CONFIG[gongfaTypeOf(eq)]; return c.name; } catch(e){ return ''; } })();
       return '<div class="ch-b-item' + (on ? ' on' : '') + (blocked ? ' limit' : '') + '" onclick="chToggleCarry(\'' + type + '\',\'' + esc(eq.id) + '\')">' +
         '<span class="bi-ic">' + thumb + '</span>' +
@@ -17696,20 +17817,21 @@ function wmInjectEntry() {
         '<div class="ch-card">' +
           '<div class="ch-card-h">' + medalHtml('realm') + '<b>携带 · 出战配置</b><span>点槽位或背包项即可换装</span></div>' +
           slotGroup('gongfa', 'g2', '选功法') +
+          slotGroup('sword', 'g3', '选佩剑') +
           slotGroup('permanent', 'g4', '佩法宝') +
           slotGroup('consumable', 'free', '加符箓') +
         '</div>' +
         '<div class="ch-card" id="chBagCard">' +
           '<div class="ch-card-h">' + medalHtml('ident') + '<b>背包挑选</b><span>' + TYPE_LABEL[bagTab] + '</span></div>' +
           '<div class="ch-bag-tabs">' +
-            ['gongfa', 'permanent', 'consumable'].map(function(t){
+            ['gongfa', 'sword', 'permanent', 'consumable'].map(function(t){
               return '<div class="ch-bag-tab' + (bagTab === t ? ' active' : '') + '" onclick="chTab(\'' + t + '\')">' +
                 TYPE_LABEL[t] + '<span class="n">' + countOf(t) + (isFinite(LIMIT[t]) ? '/' + LIMIT[t] : '') + '</span></div>';
             }).join('') +
           '</div>' +
           '<div class="ch-bag-list">' + bagListHtml(bagTab) + '</div>' +
           '<div class="ch-bag-foot">' +
-            '<span>规则：<b>功法 ≤ 2</b> · <b>永久法宝 ≤ 4</b> · <b>消耗法宝不限</b></span>' +
+            '<span>规则：<b>功法 ≤ 2</b> · <b>佩剑 ≤ 3</b> · <b>永久法宝 ≤ 4</b> · <b>消耗法宝不限</b></span>' +
             '<span style="margin-left:auto;">消耗法宝改为战斗中发动，不再计入常驻攻击</span>' +
           '</div>' +
         '</div>' +
@@ -17724,7 +17846,9 @@ function wmInjectEntry() {
           '<div class="ch-bless-line">' +
             (rl.isMortal
               ? '专注累积满 ' + (rl.remain || 500) + ' 分钟即可踏入修行第一境'
-              : '证道 ' + rl.enlightenCount + ' 次 · 每阶圆满需证道 ' + (rl.enlightenNeeded || 4) + ' 次 · 距' + esc(rl.next || '下一阶') + '还需 ' + rl.remain + ' 分') +
+              : (rl.pending
+                  ? '证道 ' + rl.enlightenCount + ' 次 · 专注已足，还需证道 ' + (rl.enlightenNeeded || 7) + ' 次方可跨入' + esc(rl.next || '下一境')
+                  : '证道 ' + rl.enlightenCount + ' 次 · 跨一境需 7 天证道（同境内升阶不限）· 距' + esc(rl.next || '下一阶') + '还需 ' + rl.remain + ' 分')) +
           '</div>' +
         '</div>' +
       '</div>';
@@ -17872,35 +17996,51 @@ function wmInjectEntry() {
     setTimeout(function(){ if (el.parentNode) el.remove(); }, 1250);
   }
 
+  /* 取法宝列表：缓存到 battleState.fabaoItems，数据源由 buildFabaoItems() 提供 */
+  function resolveFabaoItems(){
+    if (!battleState.fabaoItems) battleState.fabaoItems = buildFabaoItems();
+    return battleState.fabaoItems;
+  }
+
+  /* 单个法宝胶囊 HTML；origIdx 指向完整列表下标，与 chFabaoAct 口径一致 */
+  function fabaoChipHtml(it, origIdx){
+    var id = it.eq.id;
+    var cd = (battleState.fabaoCd && battleState.fabaoCd[id]) || 0;
+    var used = !!(battleState.fabaoUsed && battleState.fabaoUsed[id]);
+    var dot = used ? 'spent' : (cd > 0 ? 'cd' : '');
+    var sub = used ? '已用' : (cd > 0 ? '冷却 ' + cd : it.form.name);
+    var el = elementOf(it.eq, it.form);
+    var bg = it.eq.image ? ' style="background-image:url(\'' + esc(it.eq.image) + '\')"' : '';
+    return '<button class="fabao-chip" onclick="chFabaoAct(' + origIdx + ')" title="' + esc(it.eq.name + ' · ' + it.form.name + ' · ' + it.form.tag) + '">' +
+      '<span class="fc-ic"' + bg + '></span>' +
+      '<span class="fc-dot ' + dot + '"></span>' +
+      '<span class="fc-el">' + (EL_NAME[el] || '灵') + '</span>' +
+      '<span class="fc-nm">' + esc(it.eq.name) + '</span>' +
+      '<span class="fc-sub">' + sub + '</span>' +
+    '</button>';
+  }
+
+  /* 渲染法宝栏：items 为完整列表，limit 为上限；超出部分不渲染，仅留极小 +N 提示 */
+  function renderFabaoRail(box, items, limit){
+    var visible = items.slice(0, Math.max(0, limit));
+    var extra = items.length - visible.length;
+    var chips = visible.map(fabaoChipHtml).join('');
+    var more = extra > 0 ? '<span class="fr-more">+' + extra + '</span>' : '';
+    var rail = document.createElement('div');
+    rail.className = 'fabao-rail';
+    rail.innerHTML = '<span class="fr-tag">法宝</span>' + chips + more;
+    box.appendChild(rail);
+  }
+
   function injectFabaoBar(){
     if (!battleState) return;
     var box = document.getElementById('battleActions');
     if (!box) return;
     var old = box.querySelector('.fabao-rail');
     if (old) old.parentNode.removeChild(old);
-    var items = battleState.fabaoItems;
-    if (!items) { items = battleState.fabaoItems = buildFabaoItems(); }
+    var items = resolveFabaoItems();
     if (!items.length) return;
-    var chips = items.map(function(it, i){
-      var id = it.eq.id;
-      var cd = (battleState.fabaoCd && battleState.fabaoCd[id]) || 0;
-      var used = !!(battleState.fabaoUsed && battleState.fabaoUsed[id]);
-      var dot = used ? 'spent' : (cd > 0 ? 'cd' : '');
-      var sub = used ? '已用' : (cd > 0 ? '冷却 ' + cd : it.form.name);
-      var el = elementOf(it.eq, it.form);
-      var bg = it.eq.image ? ' style="background-image:url(\'' + esc(it.eq.image) + '\')"' : '';
-      return '<button class="fabao-chip" onclick="chFabaoAct(' + i + ')" title="' + esc(it.eq.name + ' · ' + it.form.name + ' · ' + it.form.tag) + '">' +
-        '<span class="fc-ic"' + bg + '></span>' +
-        '<span class="fc-dot ' + dot + '"></span>' +
-        '<span class="fc-el">' + (EL_NAME[el] || '灵') + '</span>' +
-        '<span class="fc-nm">' + esc(it.eq.name) + '</span>' +
-        '<span class="fc-sub">' + sub + '</span>' +
-      '</button>';
-    }).join('');
-    var rail = document.createElement('div');
-    rail.className = 'fabao-rail';
-    rail.innerHTML = '<span class="fr-tag">法宝</span>' + chips;
-    box.appendChild(rail);
+    renderFabaoRail(box, items, fabaoSlotLimit());
   }
 
   function applyFormExtra(key, form, m, p){
@@ -18216,6 +18356,8 @@ function wmInjectEntry() {
   window.CHAR = {
     LIMIT: LIMIT, FORMS: FORMS, ICON: ICON,
     render: renderChar, toggle: toggleCarry, stats: charStats,
+    carriedSwords: function(){ return carriedItems('sword'); },
+    allSwordIds: function(){ return invOf('sword').map(function(e){ return e.id; }); },
     setIcons: function(map){
       Object.keys(map || {}).forEach(function(k){ if (ICON.hasOwnProperty(k)) ICON[k] = map[k]; });
       try { renderChar(); refreshEntries(); } catch(e){}
@@ -18449,6 +18591,128 @@ function wmInjectEntry() {
   .dg-card-go{display:none}
 }
 
+</style>
+
+<!-- ============ 战斗页 UI 最终接管（bt-ui-final）：窄卡牌 + 图标 + 选剑 chips + 敌人血条 ============ -->
+<style id="bt-ui-final">
+/* —— 动作栏容器：单行不横向溢出，允许换行排法宝条 —— */
+#view-battle .battle-actions{
+  flex:1; display:flex; flex-wrap:wrap; align-items:flex-end; gap:6px;
+  min-width:0; overflow-x:hidden; overflow-y:visible; padding-bottom:2px;
+}
+#view-battle .battle-actions > div{ display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap; }
+
+/* —— 技能/攻击按钮：窄而高的卡牌，覆盖旧的宽砖规则 —— */
+#view-battle .battle-action-btn{
+  flex:0 0 auto !important;
+  width:56px !important; min-width:52px !important; max-width:58px !important;
+  height:66px !important; min-height:60px !important;
+  border-radius:9px !important; padding:6px 3px 5px !important; gap:3px !important;
+  display:flex !important; flex-direction:column; align-items:center; justify-content:center !important;
+  white-space:normal !important; text-align:center;
+}
+#view-battle .battle-action-btn .aa-ico{
+  width:23px; height:23px; flex:0 0 auto; border-radius:50%;
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+  box-shadow:inset 0 0 0 1px rgba(216,184,118,.55), 0 0 8px rgba(232,198,122,.16);
+}
+/* 名字：按「·」拆成两行，整词不切断、不出孤字；超长整词省略 */
+#view-battle .battle-action-btn .aa-name{
+  flex:0 0 auto; min-width:0; width:100%;
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+}
+#view-battle .battle-action-btn .aa-line{
+  display:block; width:100%; text-align:center;
+  font-size:9.5px !important; line-height:1.12 !important; letter-spacing:.2px;
+  white-space:nowrap !important; word-break:keep-all; overflow:hidden; text-overflow:ellipsis;
+}
+#view-battle .battle-action-btn .aa-sub{
+  flex:0 0 auto; min-width:0; width:100%; text-align:center;
+  font-size:8px !important; line-height:1.1 !important; opacity:.85;
+  white-space:nowrap !important; overflow:hidden; text-overflow:clip; letter-spacing:.2px;
+}
+/* 四类卡片低饱和配色：挥剑=青玉鎏金 / 神通=紫 / 调息=墨绿 / 法宝=青灰 */
+#view-battle .bt-btn-sword,
+#view-battle .bt-btn-array{
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(226,238,214,.26), rgba(226,238,214,0) 62%),
+    linear-gradient(180deg,#3f6b5e,#25453c 70%,#162822) !important;
+  border-color:rgba(216,184,118,.55) !important;
+}
+#view-battle .battle-action-btn.skill{
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(206,172,248,.28), rgba(206,172,248,0) 62%),
+    linear-gradient(180deg,#56407c,#322650 70%,#1d1834) !important;
+  border-color:rgba(168,140,220,.45) !important;
+}
+#view-battle .battle-action-btn.defensive{
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(150,235,190,.26), rgba(150,235,190,0) 62%),
+    linear-gradient(180deg,#2e634f,#1f4233 70%,#13271e) !important;
+  border-color:rgba(120,190,160,.4) !important;
+}
+#view-battle .bt-btn-beast{
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(226,196,150,.26), rgba(226,196,150,0) 62%),
+    linear-gradient(180deg,#6b5436,#3d2f1e 70%,#221a10) !important;
+  border-color:rgba(216,184,118,.5) !important;
+}
+/* 费用角标：收在左上，不压图标或名字 */
+#view-battle .battle-action-btn .aa-cost{
+  top:-4px !important; left:-4px !important; min-width:16px !important; height:16px !important;
+  padding:0 3px !important; font-size:9px !important; line-height:1; z-index:3;
+}
+#view-battle .battle-action-btn.skill::before{ content:none !important; }
+#view-battle .battle-action-btn:disabled{ opacity:.45; filter:grayscale(.6); cursor:not-allowed; }
+
+/* —— 选剑 chips 行 —— */
+#view-battle .bt-sword-row{ flex:1 1 100%; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#view-battle .bt-sword-chip{
+  flex:0 0 auto; display:flex; align-items:center; gap:4px; height:26px; padding:0 9px;
+  border-radius:13px; border:1px solid rgba(240,215,154,.35);
+  background:rgba(16,26,34,.6); color:#e8dcc0; cursor:pointer;
+  transition:border-color .12s ease, background .12s ease, box-shadow .12s ease;
+}
+#view-battle .bt-sword-chip .sc-ico{ width:16px; height:16px; background-repeat:no-repeat; background-position:center; background-size:contain; }
+#view-battle .bt-sword-chip .sc-nm{
+  font-size:9.5px; max-width:72px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:.2px;
+}
+#view-battle .bt-sword-chip.on{
+  border-color:#e8c67a !important; background:rgba(212,175,55,.18) !important; color:#ffe9b8;
+  box-shadow:0 0 10px rgba(217,178,95,.45), inset 0 0 0 1px rgba(240,220,160,.5);
+}
+
+/* —— 敌人血条：显式露出，压在立绘之上，不被名牌/头像/意图条遮挡 —— */
+#view-battle #monsterCombatant{ position:relative !important; align-items:flex-end; }
+#view-battle .bt-foe-bars{
+  position:relative; z-index:5; width:190px !important; margin-bottom:4px;
+  display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+}
+#view-battle .bt-foe-bars .hp-bar-container{ width:190px !important; height:13px !important; }
+#view-battle .bt-foe-bars .hp-text{ font-size:9px !important; z-index:5; }
+#view-battle .bt-foe-wrap{ position:relative; z-index:1; }
+
+/* —— 底部法宝条：窄一点，不挤占主按钮行；青灰胶囊 —— */
+#view-battle .fabao-rail{ max-width:min(46vw,430px); gap:6px; flex-wrap:nowrap !important; align-items:center; }
+#view-battle .fabao-chip{
+  width:56px !important; height:60px !important; justify-content:flex-end;
+  padding:13px 2px 4px !important;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgba(208,220,226,.16), rgba(208,220,226,0) 62%),
+    linear-gradient(180deg,#3a444c,#222a30 70%,#151a1e) !important;
+  border-color:rgba(160,180,190,.35) !important;
+}
+#view-battle .fabao-chip .fc-nm{
+  font-size:8.5px !important; width:100%; max-width:52px;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  white-space:normal !important; word-break:break-word; overflow-wrap:break-word; text-overflow:ellipsis;
+}
+#view-battle .fabao-chip .fc-sub{ white-space:nowrap !important; }
+#view-battle .fabao-rail .fr-more{
+  flex:0 0 auto; height:60px; border-radius:9px; display:flex; align-items:center;
+  font-size:8px; color:#c9b98f; letter-spacing:.3px; padding:0 7px;
+  border:1px dashed rgba(240,215,154,.28); background:rgba(10,14,12,.45); line-height:1;
+}
 </style>
 
 <!-- ====================================================================
