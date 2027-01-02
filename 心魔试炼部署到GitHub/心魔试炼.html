@@ -685,54 +685,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 .result-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:7px;margin:10px 0}
 .result-stat-row{background:rgba(255,232,190,.06);border:1px solid rgba(201,161,90,.3);border-radius:9px;padding:7px}
 .result-actions{display:flex;gap:8px;justify-content:center}
-
-/* ============ 深色场景：冒险地图 ============ */
-#view-adventure{
-  --gold-light:#e9cd93; --text-primary:#f4ead3; --text-secondary:#c3b28e; --text-dim:#95835f;
-  --border-gold:rgba(201,161,90,.4); --border-gold-strong:rgba(201,161,90,.65);
-  --bg-panel:linear-gradient(180deg,rgba(28,24,19,.94),rgba(16,14,11,.96));
-  color:#f4ead3;
-}
-.map-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-.map-title{font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:3px;color:#ffd98a}
-.map-weather{font-size:11px;color:#c3b28e;letter-spacing:1px}
-.map-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:7px;margin-bottom:8px}
-.map-stat{background:rgba(255,232,190,.06);border:1px solid rgba(201,161,90,.3);border-radius:9px;padding:6px;text-align:center}
-.map-stat-value{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;color:#ffd98a}
-.map-stat-label{font-size:10px;color:#c3b28e;letter-spacing:1px}
-.map-container{
-  position:relative;border-radius:12px;padding:8px;
-  background:radial-gradient(ellipse at 50% 40%,rgba(60,48,34,.7),rgba(10,9,7,.9));
-  border:1px solid var(--border-gold-strong);box-shadow:inset 0 0 50px rgba(0,0,0,.8);
-  margin-bottom:8px;
-}
-.map-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.map-cell{
-  position:relative;aspect-ratio:1/1;border-radius:6px;cursor:pointer;
-  display:grid;place-items:center;font-size:13px;
-  background:linear-gradient(135deg,rgba(60,48,34,.8),rgba(20,16,12,.9));
-  border:1px solid rgba(201,161,90,.25);transition:transform .14s ease,border-color .2s;
-}
-.map-cell:active{transform:scale(.94)}
-.map-cell-icon{font-size:13px;line-height:1}
-.map-cell.unexplored{filter:saturate(.3) brightness(.7)}
-.map-cell.explored{border-color:rgba(201,161,90,.55);background:linear-gradient(135deg,rgba(88,70,44,.75),rgba(30,24,17,.9))}
-.map-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:#c3b28e}
-.map-legend-item{display:flex;align-items:center;gap:4px}
-.map-legend-icon{font-size:11px}
-.map-event-panel{
-  border-radius:12px;padding:11px;
-  background:linear-gradient(180deg,rgba(40,32,24,.96),rgba(18,15,11,.98));
-  border:1.3px solid var(--border-gold-strong);box-shadow:0 8px 24px rgba(0,0,0,.55);
-  margin-bottom:8px;
-}
-.map-event-title{font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:2px;color:#ffd98a;margin-bottom:5px}
-.map-event-desc{font-size:11.5px;color:#c3b28e;line-height:1.6}
-.map-event-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.map-event-buttons .btn{background:linear-gradient(180deg,rgba(90,72,48,.9),rgba(40,32,22,.95));color:#f4ead3;border-color:rgba(201,161,90,.55)}
-.map-buff-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.map-buff-tag{font-size:10.5px;padding:3px 9px;border-radius:9px;background:rgba(110,190,150,.14);border:1px solid rgba(110,190,150,.4);color:#a7e0c6}
-
 /* ============ 深色场景：副本秘境 / 剑气长城 / 神兽 ============ */
 #view-swordwall,#view-dungeon,#view-dungeon-folder,#view-dungeon-book,#view-beast,#view-infinity,#view-sect,#view-sect-detail,#view-zhoumu{
   --gold-light:#8a6220; --text-primary:#2b2620; --text-secondary:#584b3a; --text-dim:#857255;
@@ -973,15 +925,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   color:#f4ead3;
 }
 .sheet.full .panel-title,.sheet.dark .panel-title{color:#f0e2c4}
-#view-adventure .btn-primary{
-  background:linear-gradient(180deg,#9b4038,#6f2620);border-color:rgba(201,161,90,.6);
-  color:#ffeede;
-}
-#view-adventure .btn-ghost{
-  background:linear-gradient(180deg,rgba(70,58,42,.7),rgba(32,26,20,.8));
-  color:#d9c9a6;border-color:rgba(201,161,90,.5);
-}
-
 /* ============================================================
    准备页 / 凶兽卡片 / 细节修正（二）
    ============================================================ */
@@ -1029,9 +972,6 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
   background:linear-gradient(180deg,#fdf2d6,#ecd8a9);border-color:#a87c34;color:#3b3125;font-weight:700;
   box-shadow:0 0 0 2px rgba(201,161,90,.4);
 }
-
-/* 冒险地图区域标签压缩 */
-#view-adventure .btn-sm{height:32px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 
 /* 小屏两列收紧 */
 @media (max-height:420px){
@@ -4646,7 +4586,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   </div>
   <!-- 右侧栏 -->
   <div class="rail right">
-    <div class="rail-item" onclick="openPanel('adventure')"><div class="ico ico-maoxian"></div><div class="txt">冒险</div></div>
+    <div class="rail-item" onclick="openPanel('worldmap')"><div class="ico ico-maoxian"></div><div class="txt">十域</div></div>
     <div class="rail-item" onclick="openPanel('dungeon')"><div class="ico ico-fuben"></div><div class="txt">副本</div></div>
     <div class="rail-item" onclick="openPanel('sect')"><div class="ico ico-zongmen"></div><div class="txt">宗门</div></div>
     <div class="rail-item" onclick="openPanel('arena')"><div class="ico ico-leitai"></div><div class="txt">擂台</div></div>
@@ -5228,10 +5168,6 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
       </div>
       <div class="empty-state" id="historyEmpty" style="display:none;">尚无战报，去开启第一场试炼吧</div>
     </div>
-  </div>
-  <!-- ========== 冒险地图 ========== -->
-  <div id="view-adventure" class="view">
-    <div id="adventureContent"></div>
   </div>
 
   <!-- ========== 周目殿 ========== -->
@@ -6089,6 +6025,20 @@ function xmBreathHint(rate) {
   if (rate > 90) return { text: '此兽气息微弱', cls: 'wr-near' };
   return null;
 }
+// 各入口战前预览：入参必须是「这一场真正要打的那一只」+ 与 startBattle 完全同源的 opts，
+// 只复用上面的分档，不另算难度、不做任何数值推断。
+function xmBreathOf(monster, opts) {
+  if (!monster) return null;
+  try { var est = estimateWinRate(monster, opts || {}); return xmBreathHint(est ? est.rate : null); } catch (e) { return null; }
+}
+function xmBreathChip(monster, opts) {
+  var h = xmBreathOf(monster, opts);
+  return h ? '<span class="xm-breath ' + h.cls + '">' + h.text + '</span>' : '';
+}
+function xmBreathText(monster, opts) {
+  var h = xmBreathOf(monster, opts);
+  return h ? h.text : '';
+}
 const DEFAULT_MONSTERS = [
   { id:'m1', name:'朱厌',   tier:1, reqMinutes:0,   desc:'白猿凶兽，现则天下大乱', image:'https://aka.doubaocdn.com/s/tUOlUrUx0F' },
   { id:'m2', name:'穷奇',   tier:2, reqMinutes:30,  desc:'有翼猛虎，食人凶兽',     image:'https://aka.doubaocdn.com/s/KVNJXHIOm3' },
@@ -6638,7 +6588,6 @@ function navigate(view) {
   if (view === 'arena') renderArena();
   if (view === 'zhoumu') renderZhoumu();
   if (view === 'pool' && typeof renderPool === 'function') renderPool();
-  if (view === 'adventure') renderAdventureMap();
   if (view === 'dungeon') renderDungeonList();
   if (view === 'dungeon-folder') renderDungeonFolder();
   if (view === 'dungeon-book') renderBookDungeon();
@@ -9702,8 +9651,8 @@ function startNianChallenge() {
   nianState.running = true;
   launchNianLayer();
 }
-function launchNianLayer() {
-  var layer = nianState.layer;
+/* 念的对手与 opts 唯一来源：launchNianLayer 与周目殿气息预览共用 */
+function nianSetup(layer) {
   var tier = Math.min(10, 2 + Math.floor(layer / 2));
   var nianMonster = {
     id: 'nian_' + layer,
@@ -9718,6 +9667,12 @@ function launchNianLayer() {
     image: '',
     isNian: true,
   };
+  return { monster: nianMonster,
+    opts: { context: 'nian', mode: 'nian', layer: layer, useRealPower: true, isNian: true, note: '念·第' + layer + '层' } };
+}
+function launchNianLayer() {
+  var layer = nianState.layer;
+  var nianMonster = nianSetup(layer).monster;
   var allGongfa = gameState.equipment.gongfa.map(function(e){ return e.id; });
   var allPerm = gameState.equipment.permanent.map(function(e){ return e.id; });
   prepareState.selectedGongfa = allGongfa;
@@ -9726,7 +9681,7 @@ function launchNianLayer() {
   prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
   // 关闭旧的战斗结果面板
   document.getElementById('battleOverlay').style.display = 'none';
-  startBattle(nianMonster, { context: 'nian', mode: 'nian', layer: layer, useRealPower: true, isNian: true, note: '念·第' + layer + '层' });
+  startBattle(nianMonster, nianSetup(layer).opts);
 }
 function onNianVictory() {
   var layer = nianState.layer;
@@ -10437,6 +10392,8 @@ function renderZhoumu() {
   h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">念 · 无尽挑战</span>' +
         '<span class="zm-note">历史最高 第 ' + (s.nianBestLayer||0) + ' 层</span></div>' +
         '<div class="zm-hint" style="margin-bottom:8px;">不死不灭之念，每日从第 1 层起打，层数越高回合越多、攻击越猛；每破一层 +2 积分。</div>' +
+        (function(){ var nh=''; try{ var ns0=nianSetup(1); nh = ns0 ? xmBreathChip(ns0.monster, ns0.opts) : ''; }catch(e){ nh=''; }
+          return nh ? '<div class="zm-breath">' + nh + '</div>' : ''; })() +
         '<button class="zm-btn ghost" style="width:100%;" onclick="startNianChallenge()">挑战「念」</button></div>';
 
   /* ===== 赏格 ===== */
@@ -10525,833 +10482,6 @@ function toggleZhoumuRules() {
 }
 // ========== 周目殿渲染结束 ==========
 
-// ========== 冒险地图系统 ==========
-var MAP_WEATHERS = [
-  { id: 'sunny', name: '☀️ 晴天', desc: '暴击率+5%', atkBonus: 0, critBonus: 0.05 },
-  { id: 'rainy', name: '🌧️ 雨天', desc: '水属性+20%，火属性-20%', atkBonus: 0, critBonus: 0 },
-  { id: 'foggy', name: '🌫️ 雾天', desc: '闪避+10%，命中-5%', atkBonus: 0, critBonus: 0 },
-  { id: 'storm', name: '⛈️ 雷暴', desc: '电属性+30%', atkBonus: 0, critBonus: 0 },
-  { id: 'windy', name: '💨 大风', desc: '风属性+25%', atkBonus: 0, critBonus: 0 },
-];
-
-// 格子类型定义
-var CELL_TYPES = {
-  start:    { icon: '🏠', name: '起点',   class: 'start' },
-  monster:  { icon: '👹', name: '凶兽',   class: 'monster' },
-  elite:    { icon: '💀', name: '精英怪', class: 'elite' },
-  boss:     { icon: '🐉', name: 'BOSS',  class: 'boss' },
-  treasure: { icon: '📦', name: '宝箱',   class: 'treasure' },
-  spirit:   { icon: '✨', name: '灵气',   class: 'spirit' },
-  trap:     { icon: '⚠️', name: '陷阱',   class: 'trap' },
-  question: { icon: '❓', name: '问号',   class: 'question' },
-  merchant: { icon: '🏪', name: '商人',   class: 'merchant' },
-  elder:    { icon: '🧙', name: '老者',   class: 'elder' },
-  portal:   { icon: '🌀', name: '传送阵', class: 'portal' },
-  fog:      { icon: '🌫️', name: '迷雾',   class: 'fog' },
-  nest:     { icon: '🏚️', name: '凶兽巢穴', class: 'nest' },
-  hidden:   { icon: '❔', name: '隐藏',   class: 'hidden' },
-  empty:    { icon: '·',  name: '空地',   class: 'empty' },
-};
-
-// 地图配置：10×10 = 100格
-var ADVENTURE_MAPS = {};   /* 旧 10×10 探索格数据已移除：地图由十域总图接管（见 WM-MAP-MODULE） */
-
-var CELL_TYPE_MAP = {
-  0: 'empty', 1: 'monster', 2: 'elite', 3: 'boss', 4: 'treasure',
-  5: 'spirit', 6: 'trap', 7: 'question', 8: 'merchant', 9: 'elder',
-  10: 'portal', 11: 'fog', 12: 'nest', 13: 'hidden'
-};
-
-function getActionPoints() {
-  var todayFocus = getTodayFocus();
-  var totalAp = Math.floor(todayFocus / 30);
-  var spent = gameState.adventure.apSpent || 0;
-  var today = getTodayStr();
-  if (gameState.adventure.apSpentDate !== today) {
-    gameState.adventure.apSpentDate = today;
-    gameState.adventure.apSpent = 0;
-    spent = 0;
-  }
-  return Math.max(0, Math.min(totalAp, 50) - spent);
-}
-
-function getMapWeather() {
-  if (!gameState.adventure.weather) {
-    var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-    var pool = map ? map.weatherPool : ['sunny'];
-    gameState.adventure.weather = pool[Math.floor(Math.random() * pool.length)];
-    saveGame();
-  }
-  return MAP_WEATHERS.find(function(w) { return w.id === gameState.adventure.weather; }) || MAP_WEATHERS[0];
-}
-
-function getCellType(x, y) {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  if (!map) return 'empty';
-  var val = map.layout[y] ? map.layout[y][x] : 0;
-  return CELL_TYPE_MAP[val] || 'empty';
-}
-
-function getCellState(x, y) {
-  var mapId = gameState.adventure.currentMap;
-  var key = x + ',' + y;
-  if (!gameState.adventure.mapState[mapId]) gameState.adventure.mapState[mapId] = {};
-  if (!gameState.adventure.mapState[mapId][key]) {
-    gameState.adventure.mapState[mapId][key] = { cleared: false, revealed: false };
-  }
-  return gameState.adventure.mapState[mapId][key];
-}
-
-function getExplorationRate() {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  if (!map) return 0;
-  var total = map.size * map.size;
-  var explored = Object.keys(gameState.adventure.explored).length;
-  return Math.round(explored / total * 100);
-}
-
-function renderAdventureMap() {
-  var container = document.getElementById('adventureContent');
-  if (!container) return;
-  var mapId = gameState.adventure.currentMap;
-  var map = ADVENTURE_MAPS[mapId];
-  if (!map) { container.innerHTML = '<div class="panel">地图不存在</div>'; return; }
-
-  var weather = getMapWeather();
-  var ap = getActionPoints();
-  var playerPos = gameState.adventure.playerPos;
-  var exploreRate = getExplorationRate();
-  var isCleared = gameState.adventure.clearedMaps.indexOf(mapId) >= 0;
-
-  var html = '';
-  // 地图选择
-  html += '<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">';
-  Object.keys(ADVENTURE_MAPS).forEach(function(mid) {
-    var m = ADVENTURE_MAPS[mid];
-    var locked = m.locked && gameState.adventure.clearedMaps.indexOf('desert') < 0;
-    var isCurrent = mid === mapId;
-    html += '<button class="btn btn-sm ' + (isCurrent ? 'btn-primary' : 'btn-ghost') + '" style="flex:1;min-width:100px;" ' + (locked ? 'disabled' : 'onclick="switchAdventureMap(\'' + mid + '\')"') + '>';
-    html += (locked ? '🔒 ' : '') + m.name;
-    if (gameState.adventure.clearedMaps.indexOf(mid) >= 0) html += ' ✓';
-    html += '</button>';
-  });
-  html += '</div>';
-
-  // 地图容器
-  html += '<div class="map-container">';
-  html += '<div class="map-header">';
-  html += '<div class="map-title">' + map.name + '</div>';
-  html += '<div class="map-weather">' + weather.name + ' · ' + weather.desc + '</div>';
-  html += '</div>';
-
-  // 状态栏
-  html += '<div class="map-stats">';
-  html += '<div class="map-stat"><div class="map-stat-value">' + ap + '</div><div class="map-stat-label">行动力</div></div>';
-  html += '<div class="map-stat"><div class="map-stat-value">' + exploreRate + '%</div><div class="map-stat-label">探索度</div></div>';
-  html += '<div class="map-stat"><div class="map-stat-value">' + (isCleared ? '已通关' : '未通关') + '</div><div class="map-stat-label">地图状态</div></div>';
-  html += '</div>';
-
-  // 地图buff
-  if (gameState.adventure.mapBuffs && gameState.adventure.mapBuffs.length > 0) {
-    html += '<div class="map-buff-list">';
-    gameState.adventure.mapBuffs.forEach(function(b) {
-      html += '<span class="map-buff-tag">' + b.name + '(' + b.duration + ')</span>';
-    });
-    html += '</div>';
-  }
-
-  // 地图格子
-  html += '<div class="map-grid">';
-  for (var y = 0; y < map.size; y++) {
-    for (var x = 0; x < map.size; x++) {
-      var key = x + ',' + y;
-      var isPlayer = playerPos.x === x && playerPos.y === y;
-      var isExplored = !!gameState.adventure.explored[key];
-      var cellState = getCellState(x, y);
-      var cellType = getCellType(x, y);
-      var typeInfo = CELL_TYPES[cellType] || CELL_TYPES.empty;
-      var isAdjacent = Math.abs(playerPos.x - x) + Math.abs(playerPos.y - y) === 1;
-      var isStart = x === map.start.x && y === map.start.y;
-      var isEnd = x === map.end.x && y === map.end.y;
-
-      var cellClass = 'map-cell';
-      if (isPlayer) cellClass += ' player';
-      else if (isExplored) {
-        cellClass += ' explored ' + typeInfo.class;
-        if (cellState.cleared) cellClass += ' cleared';
-      } else if (isAdjacent) {
-        cellClass += ' adjacent';
-        // 相邻格子显示类型（除了迷雾和隐藏）
-        if (cellType === 'fog' || cellType === 'hidden') {
-          cellClass += ' unexplored';
-        } else {
-          cellClass += ' ' + typeInfo.class;
-        }
-      } else {
-        cellClass += ' unexplored';
-      }
-      if (isEnd && !isPlayer) cellClass += ' boss';
-
-      var icon = '';
-      if (isPlayer) icon = '🧙';
-      else if (isExplored || isAdjacent) {
-        if (cellType === 'fog' && !isExplored) icon = '🌫️';
-        else if (cellType === 'hidden' && !cellState.revealed) icon = '❔';
-        else if (isStart) icon = '🏠';
-        else if (isEnd) icon = '🐉';
-        else icon = typeInfo.icon;
-      } else {
-        icon = '·';
-      }
-
-      var clickable = isAdjacent && !isPlayer;
-      html += '<div class="' + cellClass + '" ' + (clickable ? 'onclick="moveToMapCell(' + x + ',' + y + ')"' : '') + '>';
-      html += '<span class="map-cell-icon">' + icon + '</span>';
-      html += '</div>';
-    }
-  }
-  html += '</div>';
-
-  // 图例
-  html += '<div class="map-legend">';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🧙</span>你</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">👹</span>凶兽</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">💀</span>精英</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🐉</span>BOSS</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">📦</span>宝箱</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">✨</span>灵气</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">⚠️</span>陷阱</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">❓</span>问号</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🏪</span>商人</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🧙</span>老者</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🌀</span>传送</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🌫️</span>迷雾</div>';
-  html += '<div class="map-legend-item"><span class="map-legend-icon">🏚️</span>巢穴</div>';
-  html += '</div>';
-  html += '</div>';
-
-  // 操作按钮
-  html += '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">';
-  html += '<button class="btn btn-ghost btn-sm" onclick="resetAdventureMap()">🔄 重置地图</button>';
-  html += '<button class="btn btn-ghost btn-sm" onclick="showMapDex()">📖 凶兽图鉴</button>';
-  html += '<div style="flex:1;"></div>';
-  html += '<div style="font-size:11px;color:var(--text-dim);align-self:center;">每专注30分钟=1行动力 · 已探索格子可免费回溯</div>';
-  html += '</div>';
-
-  // 事件面板
-  html += '<div id="mapEventPanel" style="display:none;margin-top:12px;"></div>';
-
-  container.innerHTML = html;
-}
-
-function switchAdventureMap(mapId) {
-  var map = ADVENTURE_MAPS[mapId];
-  if (!map) return;
-  if (map.locked && gameState.adventure.clearedMaps.indexOf('desert') < 0) {
-    showToast('需先通关前一域', 'error');
-    return;
-  }
-  var prevMap = gameState.adventure.currentMap;
-  gameState.adventure.currentMap = mapId;
-  // 只有首次进入该地图时才重置位置和天气
-  var mapState = gameState.adventure.mapState[mapId];
-  var hasProgress = mapState && Object.keys(mapState).length > 0;
-  if (!hasProgress) {
-    gameState.adventure.playerPos = { x: map.start.x, y: map.start.y };
-    gameState.adventure.weather = '';
-  }
-  // 切换地图时清空临时buff
-  gameState.adventure.mapBuffs = [];
-  saveGame();
-  renderAdventureMap();
-  showToast('进入' + map.name, 'info');
-}
-
-function resetAdventureMap() {
-  if (!confirm('确定重置当前地图？所有进度将清空。')) return;
-  var mapId = gameState.adventure.currentMap;
-  var map = ADVENTURE_MAPS[mapId];
-  gameState.adventure.playerPos = { x: map.start.x, y: map.start.y };
-  gameState.adventure.explored = {};
-  gameState.adventure.mapState[mapId] = {};
-  gameState.adventure.weather = '';
-  gameState.adventure.mapBuffs = [];
-  saveGame();
-  renderAdventureMap();
-  showToast('地图已重置', 'info');
-}
-
-function moveToMapCell(x, y) {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  var playerPos = gameState.adventure.playerPos;
-  var dx = Math.abs(x - playerPos.x);
-  var dy = Math.abs(y - playerPos.y);
-  if (dx + dy !== 1) { showToast('只能移动到相邻格子', 'error'); return; }
-
-  var key = x + ',' + y;
-  var cellState = getCellState(x, y);
-  var isCleared = cellState.cleared;
-  var isStart = x === map.start.x && y === map.start.y;
-
-  // 已清理或起点不消耗行动力
-  if (!isCleared && !isStart) {
-    var ap = getActionPoints();
-    if (ap <= 0) { showToast('行动力不足，专注30分钟可获得1点', 'error'); return; }
-    var today = getTodayStr();
-    if (gameState.adventure.apSpentDate !== today) {
-      gameState.adventure.apSpentDate = today;
-      gameState.adventure.apSpent = 0;
-    }
-    gameState.adventure.apSpent = (gameState.adventure.apSpent || 0) + 1;
-  }
-
-  gameState.adventure.playerPos = { x: x, y: y };
-  gameState.adventure.explored[key] = true;
-
-  var cellType = getCellType(x, y);
-  if (!isCleared && !isStart) {
-    handleMapCellEvent(cellType, x, y);
-  } else if (isCleared || isStart) {
-    showToast('已探索区域，免费回溯', 'info');
-  }
-  saveGame();
-  renderAdventureMap();
-}
-
-function markCellCleared(x, y) {
-  var cellState = getCellState(x, y);
-  cellState.cleared = true;
-  saveGame();
-}
-
-function handleMapCellEvent(cellType, x, y) {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  var isEnd = x === map.end.x && y === map.end.y;
-
-  switch(cellType) {
-    case 'monster':
-      startMapMonsterBattle(x, y, false);
-      break;
-    case 'elite':
-      startMapMonsterBattle(x, y, true);
-      break;
-    case 'boss':
-    case 'empty':
-      if (isEnd) startMapBossBattle(x, y);
-      else markCellCleared(x, y);
-      break;
-    case 'treasure':
-      openMapTreasure(x, y);
-      break;
-    case 'spirit':
-      getMapSpirit(x, y);
-      break;
-    case 'trap':
-      triggerMapTrap(x, y);
-      break;
-    case 'question':
-      triggerMapQuestion(x, y);
-      break;
-    case 'merchant':
-      openMapMerchant(x, y);
-      break;
-    case 'elder':
-      meetMapElder(x, y);
-      break;
-    case 'portal':
-      useMapPortal(x, y);
-      break;
-    case 'fog':
-      enterMapFog(x, y);
-      break;
-    case 'nest':
-      startMapNestBattle(x, y);
-      break;
-    case 'hidden':
-      discoverHiddenRoom(x, y);
-      break;
-    default:
-      markCellCleared(x, y);
-  }
-}
-
-function getMapMonster(tier, isElite, isBoss) {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  var candidates = map.monsters.filter(function(m) {
-    if (isBoss) return m.isBoss;
-    if (isElite) return m.isElite;
-    return !m.isBoss && !m.isElite && m.tier <= tier;
-  });
-  if (candidates.length === 0) candidates = map.monsters.filter(function(m) { return !m.isBoss; });
-  var m = candidates[Math.floor(Math.random() * candidates.length)];
-  return {
-    id: 'map_' + m.name + '_' + Date.now(),
-    name: m.name + (isElite ? '·精英' : ''),
-    tier: m.tier,
-    image: m.image,
-    isElite: isElite,
-    isBoss: isBoss,
-  };
-}
-
-function startMapMonsterBattle(x, y, isElite) {
-  var tier = isElite ? 5 : 3;
-  var m = getMapMonster(tier, isElite, false);
-  // 记录图鉴
-  gameState.adventure.monsterDex[m.name] = true;
-  // 全装备战斗
-  prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
-  prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
-  prepareState.selectedConsumable = [];
-  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
-
-  var monsterObj = {
-    id: m.id, name: m.name, tier: m.tier,
-    image: m.image,
-    skill: isElite ? { name: '狂暴', type: 'enrage', atkBonus: 0.3, triggerHp: 0.5, once: true, text: m.name + '狂暴了，攻击力大幅提升！' } : null,
-  };
-  // 精英怪额外+1 tier难度
-  if (isElite) monsterObj.tier = Math.min(10, m.tier + 1);
-
-  startBattle(monsterObj, {
-    onWin: function(bs) {
-      markCellCleared(x, y);
-      var frag = isElite ? 7 : 4;
-      addFrag(frag, '地图凶兽');
-      addSeasonScore('beast', isElite ? 4 : 2);
-      showBattleOverlay('战胜 ' + m.name, '地图凶兽已击败',
-        '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">' + frag + '枚</span></div>' +
-        '<div class="result-stat-row"><span class="label">赛季积分</span><span class="value">+' + (isElite ? 4 : 2) + '</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    },
-    onLose: function(bs) {
-      showBattleOverlay('挑战失败', m.name + '过于强大',
-        '<div class="result-stat-row"><span class="label">提示</span><span class="value">提升专注时长和装备后再来</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    }
-  });
-}
-
-function startMapBossBattle(x, y) {
-  var m = getMapMonster(7, false, true);
-  gameState.adventure.monsterDex[m.name] = true;
-  prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
-  prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
-  prepareState.selectedConsumable = [];
-  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
-
-  var monsterObj = {
-    id: m.id, name: m.name, tier: 8,
-    image: m.image,
-    skill: { name: '狂暴吞噬', type: 'enrage', atkBonus: 0.5, triggerHp: 0.4, once: true, text: m.name + '进入狂暴状态，攻击力暴涨！' },
-  };
-
-  startBattle(monsterObj, {
-    onWin: function(bs) {
-      markCellCleared(x, y);
-      var mapId = gameState.adventure.currentMap;
-      if (gameState.adventure.clearedMaps.indexOf(mapId) < 0) {
-        gameState.adventure.clearedMaps.push(mapId);
-      }
-      addFrag(20, '通关');
-      gameState.bonusFocus += 100;
-      saveDaily();
-      addSeasonScore('beast', 5);
-      showBattleOverlay('🎉 通关 ' + ADVENTURE_MAPS[mapId].name + '！', '终点BOSS已被击败',
-        '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">50枚</span></div>' +
-        '<div class="result-stat-row"><span class="label">修为经验</span><span class="value">+100分钟</span></div>' +
-        '<div class="result-stat-row"><span class="label">赛季积分</span><span class="value">+5</span></div>' +
-        '<div class="result-stat-row"><span class="label">探索度</span><span class="value">' + getExplorationRate() + '%</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    },
-    onLose: function(bs) {
-      showBattleOverlay('挑战失败', m.name + '过于强大',
-        '<div class="result-stat-row"><span class="label">提示</span><span class="value">提升专注时长和装备后再来</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    }
-  });
-}
-
-function startMapNestBattle(x, y) {
-  // 连战模式：连续打2-3只凶兽
-  var count = 2 + Math.floor(Math.random() * 2);
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  var monsters = [];
-  for (var i = 0; i < count; i++) {
-    var m = getMapMonster(3 + i, false, false);
-    monsters.push(m);
-  }
-  showMapEvent('🏚️ 凶兽巢穴', '发现一处凶兽巢穴，里面有' + count + '只凶兽！连续战斗，中间不恢复生命。',
-    [{ label: '挑战（连战' + count + '场）', action: 'startNestChain(' + x + ',' + y + ',' + count + ')', primary: true },
-     { label: '离开', action: 'closeMapEvent()' }]
-  );
-}
-
-function startNestChain(x, y, count) {
-  closeMapEvent();
-  var m = getMapMonster(3, false, false);
-  gameState.adventure.monsterDex[m.name] = true;
-  prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
-  prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
-  prepareState.selectedConsumable = [];
-  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
-
-  var monsterObj = {
-    id: m.id, name: m.name + '(1/' + count + ')', tier: 3,
-    image: m.image,
-  };
-
-  startBattle(monsterObj, {
-    onWin: function(bs) {
-      if (count > 1) {
-        showBattleOverlay('击败第1只！', '还有' + (count-1) + '只凶兽，继续战斗！',
-          '<div class="result-stat-row"><span class="label">生命保留</span><span class="value">' + Math.round(bs.player.hp) + '/' + bs.player.maxHp + '</span></div>',
-          [{ label: '继续战斗', action: 'continueNestChain(' + x + ',' + y + ',' + (count-1) + ')', primary: true }]
-        );
-      } else {
-        finishNestBattle(x, y);
-      }
-    },
-    onLose: function(bs) {
-      showBattleOverlay('巢穴挑战失败', '凶兽巢穴太过凶险',
-        '<div class="result-stat-row"><span class="label">提示</span><span class="value">提升实力后再来</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    }
-  });
-}
-
-function continueNestChain(x, y, remaining) {
-  document.getElementById('battleOverlay').style.display = 'none';
-  var m = getMapMonster(3 + (3-remaining), false, false);
-  gameState.adventure.monsterDex[m.name] = true;
-  var monsterObj = {
-    id: m.id, name: m.name + '(' + (4-remaining) + '/3)', tier: 3 + (3-remaining),
-    image: m.image,
-  };
-  // 保留上一场的生命值
-  var prevHp = battleState ? battleState.player.hp : 273;
-  startBattle(monsterObj, {
-    onWin: function(bs) {
-      if (remaining > 1) {
-        showBattleOverlay('击败第' + (4-remaining) + '只！', '还有' + (remaining-1) + '只凶兽！',
-          '<div class="result-stat-row"><span class="label">剩余生命</span><span class="value">' + Math.round(bs.player.hp) + '/' + bs.player.maxHp + '</span></div>',
-          [{ label: '继续战斗', action: 'continueNestChain(' + x + ',' + y + ',' + (remaining-1) + ')', primary: true }]
-        );
-      } else {
-        finishNestBattle(x, y);
-      }
-    },
-    onLose: function(bs) {
-      showBattleOverlay('巢穴挑战失败', '凶兽巢穴太过凶险',
-        '<div class="result-stat-row"><span class="label">提示</span><span class="value">提升实力后再来</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    }
-  });
-  // 设置保留的生命值
-  setTimeout(function() {
-    if (battleState) {
-      battleState.player.hp = Math.min(prevHp, battleState.player.maxHp);
-      updateBattleUI();
-    }
-  }, 100);
-}
-
-function finishNestBattle(x, y) {
-  markCellCleared(x, y);
-  addFrag(12, '巢穴');
-  gameState.bonusFocus += 50;
-  saveDaily();
-  addSeasonScore('beast', 4);
-  showBattleOverlay('🎉 巢穴清空！', '连续击败所有凶兽',
-    '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">30枚</span></div>' +
-    '<div class="result-stat-row"><span class="label">修为经验</span><span class="value">+50分钟</span></div>' +
-    '<div class="result-stat-row"><span class="label">赛季积分</span><span class="value">+4</span></div>',
-    [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-  );
-}
-
-function openMapTreasure(x, y) {
-  var frag = 5 + Math.floor(Math.random() * 8);
-  var cult = 20 + Math.floor(Math.random() * 30);
-  addFrag(frag, '宝箱');
-  gameState.bonusFocus += cult;
-  saveDaily();
-  markCellCleared(x, y);
-  showMapEvent('📦 发现宝箱！', '打开宝箱，获得了' + frag + '枚心魔碎片和' + cult + '分钟修为经验。',
-    [{ label: '收下', action: 'closeMapEvent()', primary: true }]
-  );
-}
-
-function getMapSpirit(x, y) {
-  // 恢复状态或获得临时buff
-  gameState.adventure.mapBuffs.push({ name: '灵气护体', type: 'atk', value: 0.1, duration: 3 });
-  markCellCleared(x, y);
-  showMapEvent('✨ 灵气汇聚', '浓郁的灵气涌入体内，攻击力+10%（持续3场战斗）。',
-    [{ label: '继续', action: 'closeMapEvent()', primary: true }]
-  );
-}
-
-function triggerMapTrap(x, y) {
-  var dmg = 30 + Math.floor(Math.random() * 30);
-  markCellCleared(x, y);
-  showMapEvent('⚠️ 触发陷阱！', '你触发了隐藏陷阱，受到' + dmg + '点伤害。（仅作记录，不影响实际战斗）',
-    [{ label: '继续', action: 'closeMapEvent()', primary: true }]
-  );
-}
-
-function triggerMapQuestion(x, y) {
-  var events = [
-    { title: '❓ 神秘遗迹', desc: '发现一处古老遗迹，里面似乎藏着什么。', options: [
-      { label: '探索（可能有惊喜）', action: 'questionReward(' + x + ',' + y + ')', primary: true },
-      { label: '离开', action: 'closeMapEvent()' }
-    ]},
-    { title: '❓ 迷路旅人', desc: '遇到一位迷路的旅人，他似乎需要帮助。', options: [
-      { label: '帮助他（获得好感）', action: 'questionReward(' + x + ',' + y + ')', primary: true },
-      { label: '无视', action: 'closeMapEvent()' }
-    ]},
-    { title: '❓ 古老石碑', desc: '一块刻满符文的石碑，似乎记载着什么。', options: [
-      { label: '研读（获得感悟）', action: 'questionReward(' + x + ',' + y + ')', primary: true },
-      { label: '离开', action: 'closeMapEvent()' }
-    ]},
-  ];
-  var evt = events[Math.floor(Math.random() * events.length)];
-  showMapEvent(evt.title, evt.desc, evt.options);
-}
-
-function questionReward(x, y) {
-  closeMapEvent();
-  var rand = Math.random();
-  markCellCleared(x, y);
-  if (rand < 0.4) {
-    var frag = 6 + Math.floor(Math.random() * 7);
-    addFrag(frag, '迷雾');
-    showToast('获得' + frag + '枚碎片！', 'success');
-  } else if (rand < 0.7) {
-    gameState.bonusFocus += 40;
-    showToast('获得40分钟修为经验！', 'success');
-  } else {
-    gameState.adventure.mapBuffs.push({ name: '奇遇之力', type: 'crit', value: 0.1, duration: 5 });
-    showToast('获得临时buff：暴击率+10%（5场）', 'success');
-  }
-  renderAdventureMap();
-}
-
-function openMapMerchant(x, y) {
-  showMapEvent('🏪 神秘商人', '"道友，看看我这有什么好东西？"',
-    [
-      { label: '买攻击符（30碎片，攻击+15%/3场）', action: 'buyMapItem(\'atk\',' + x + ',' + y + ')' },
-      { label: '买暴击符（30碎片，暴击+15%/3场）', action: 'buyMapItem(\'crit\',' + x + ',' + y + ')' },
-      { label: '买显形符（20碎片，驱散周围迷雾）', action: 'buyMapItem(\'reveal\',' + x + ',' + y + ')' },
-      { label: '离开', action: 'closeMapEvent()' }
-    ]
-  );
-}
-
-function buyMapItem(type, x, y) {
-  var costs = { atk: 30, crit: 30, reveal: 20 };
-  var cost = costs[type];
-  if (dailyState.fragments < cost) { showToast('碎片不足', 'error'); return; }
-  dailyState.fragments -= cost;
-  saveDaily();
-  if (type === 'atk') {
-    gameState.adventure.mapBuffs.push({ name: '攻击符', type: 'atk', value: 0.15, duration: 3 });
-    showToast('获得攻击符！', 'success');
-  } else if (type === 'crit') {
-    gameState.adventure.mapBuffs.push({ name: '暴击符', type: 'crit', value: 0.15, duration: 3 });
-    showToast('获得暴击符！', 'success');
-  } else if (type === 'reveal') {
-    // 驱散周围迷雾
-    var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-    for (var dy = -2; dy <= 2; dy++) {
-      for (var dx = -2; dx <= 2; dx++) {
-        var nx = x + dx, ny = y + dy;
-        if (nx >= 0 && nx < map.size && ny >= 0 && ny < map.size) {
-          var cs = getCellState(nx, ny);
-          cs.revealed = true;
-        }
-      }
-    }
-    showToast('周围迷雾已驱散！', 'success');
-  }
-  markCellCleared(x, y);
-  closeMapEvent();
-  renderAdventureMap();
-}
-
-function meetMapElder(x, y) {
-  showMapEvent('🧙 奇遇老者', '"年轻人，我看你骨骼清奇，可愿接受我的指点？"',
-    [
-      { label: '请教攻击之道（攻击+15%/5场）', action: 'elderBuff(\'atk\',' + x + ',' + y + ')', primary: true },
-      { label: '请教暴击之道（暴击+15%/5场）', action: 'elderBuff(\'crit\',' + x + ',' + y + ')' },
-      { label: '请教防御之道（生命+20%/5场）', action: 'elderBuff(\'hp\',' + x + ',' + y + ')' },
-      { label: '告辞', action: 'closeMapEvent()' }
-    ]
-  );
-}
-
-function elderBuff(type, x, y) {
-  closeMapEvent();
-  var names = { atk: '攻击之道', crit: '暴击之道', hp: '防御之道' };
-  gameState.adventure.mapBuffs.push({ name: names[type], type: type, value: type === 'hp' ? 0.2 : 0.15, duration: 5 });
-  markCellCleared(x, y);
-  showToast('老者传授了' + names[type] + '！', 'success');
-  renderAdventureMap();
-}
-
-function useMapPortal(x, y) {
-  var map = ADVENTURE_MAPS[gameState.adventure.currentMap];
-  // 随机传送到一个未探索的格子
-  var candidates = [];
-  for (var ty = 0; ty < map.size; ty++) {
-    for (var tx = 0; tx < map.size; tx++) {
-      var key = tx + ',' + ty;
-      if (!gameState.adventure.explored[key] && !(tx === map.end.x && ty === map.end.y)) {
-        candidates.push({ x: tx, y: ty });
-      }
-    }
-  }
-  if (candidates.length > 0) {
-    var target = candidates[Math.floor(Math.random() * candidates.length)];
-    gameState.adventure.playerPos = { x: target.x, y: target.y };
-    gameState.adventure.explored[target.x + ',' + target.y] = true;
-    markCellCleared(x, y);
-    showToast('传送阵激活！被传送到了新的位置', 'info');
-    var cellType = getCellType(target.x, target.y);
-    handleMapCellEvent(cellType, target.x, target.y);
-  } else {
-    markCellCleared(x, y);
-    showToast('传送阵失效了', 'info');
-  }
-  saveGame();
-  renderAdventureMap();
-}
-
-function enterMapFog(x, y) {
-  // 迷雾格子：随机事件
-  var rand = Math.random();
-  markCellCleared(x, y);
-  if (rand < 0.3) {
-    // 遇到凶兽
-    showMapEvent('🌫️ 迷雾中...', '迷雾中传来低吼，一只凶兽扑了出来！',
-      [{ label: '迎战', action: 'fogMonsterBattle(' + x + ',' + y + ')', primary: true }]
-    );
-  } else if (rand < 0.6) {
-    // 发现宝物
-    var frag = 5 + Math.floor(Math.random() * 8);
-    addFrag(frag, '迷雾包裹');
-    showMapEvent('🌫️ 迷雾中...', '在迷雾中发现了一个包裹，获得' + frag + '枚碎片！',
-      [{ label: '继续', action: 'closeMapEvent()', primary: true }]
-    );
-  } else {
-    // 什么都没发生
-    showMapEvent('🌫️ 迷雾中...', '迷雾散去，什么都没有发生。',
-      [{ label: '继续', action: 'closeMapEvent()', primary: true }]
-    );
-  }
-}
-
-function fogMonsterBattle(x, y) {
-  closeMapEvent();
-  var m = getMapMonster(4, false, false);
-  gameState.adventure.monsterDex[m.name] = true;
-  prepareState.selectedGongfa = (gameState.equipment.gongfa || []).map(function(e){ return e.id; });
-  prepareState.selectedPermanent = (gameState.equipment.permanent || []).map(function(e){ return e.id; });
-  prepareState.selectedConsumable = [];
-  prepareState.selectedSword = (window.CHAR && typeof CHAR.allSwordIds === 'function') ? CHAR.allSwordIds() : [];
-  var monsterObj = { id: m.id, name: m.name, tier: 4, image: m.image };
-  startBattle(monsterObj, {
-    onWin: function(bs) {
-      addFrag(8, '迷雾凶兽');
-      addSeasonScore('beast', 3);
-      showBattleOverlay('战胜 ' + m.name, '迷雾中的凶兽被击败',
-        '<div class="result-stat-row"><span class="label">获得碎片</span><span class="value">12枚</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    },
-    onLose: function(bs) {
-      showBattleOverlay('挑战失败', '迷雾中的凶兽逃走了',
-        '<div class="result-stat-row"><span class="label">提示</span><span class="value">提升实力后再来</span></div>',
-        [{ label: '继续探索', action: 'closeBattleAndGoToMap()', primary: true }]
-      );
-    }
-  });
-}
-
-function discoverHiddenRoom(x, y) {
-  var cs = getCellState(x, y);
-  cs.revealed = true;
-  markCellCleared(x, y);
-  // 隐藏房间：高额奖励
-  var frag = 15 + Math.floor(Math.random() * 11);
-  addFrag(frag, '隐藏房间');
-  gameState.bonusFocus += 60;
-  saveDaily();
-  showMapEvent('❔ 发现隐藏房间！', '你发现了一个隐藏的密室，里面有大量宝物！获得' + frag + '枚碎片和60分钟修为经验。',
-    [{ label: '收下宝物', action: 'closeMapEvent()', primary: true }]
-  );
-}
-
-function showMapEvent(title, desc, buttons) {
-  var panel = document.getElementById('mapEventPanel');
-  if (!panel) return;
-  var html = '<div class="map-event-panel">';
-  html += '<div class="map-event-title">' + title + '</div>';
-  html += '<div class="map-event-desc">' + desc + '</div>';
-  html += '<div class="map-event-buttons">';
-  buttons.forEach(function(b) {
-    html += '<button class="btn btn-sm ' + (b.primary ? 'btn-primary' : 'btn-ghost') + '" onclick="' + b.action + '">' + b.label + '</button>';
-  });
-  html += '</div></div>';
-  panel.innerHTML = html;
-  panel.style.display = 'block';
-}
-
-function closeMapEvent() {
-  var panel = document.getElementById('mapEventPanel');
-  if (panel) panel.style.display = 'none';
-  renderAdventureMap();
-}
-
-function closeBattleAndGoToMap() {
-  document.getElementById('battleOverlay').style.display = 'none';
-  battleState = null;
-  battleRunning = false;
-  navigate('adventure');
-}
-
-function showMapDex() {
-  var dex = gameState.adventure.monsterDex || {};
-  var names = Object.keys(dex);
-  var html = '<div class="map-event-panel">';
-  html += '<div class="map-event-title">📖 凶兽图鉴</div>';
-  if (names.length === 0) {
-    html += '<div class="map-event-desc">尚未发现任何凶兽，去地图中探索吧！</div>';
-  } else {
-    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
-    names.forEach(function(name) {
-      html += '<div style="padding:8px;background:rgba(0,0,0,0.3);border-radius:6px;text-align:center;">';
-      html += '<div style="font-size:14px;">👹</div>';
-      html += '<div style="font-size:11px;color:var(--gold-light);">' + name + '</div>';
-      html += '</div>';
-    });
-    html += '</div>';
-  }
-  html += '<div style="margin-top:10px;"><button class="btn btn-ghost btn-sm" onclick="closeMapEvent()">关闭</button></div>';
-  html += '</div>';
-  var panel = document.getElementById('mapEventPanel');
-  if (panel) {
-    panel.innerHTML = html;
-    panel.style.display = 'block';
-  }
-}
-
-// ========== 冒险地图系统结束 ==========
 
 // ========== 赛季周目系统结束 ==========
 function getActiveElement() {
@@ -12422,8 +11552,11 @@ function onArenaBattleWin(bs) {
       '剩余生命：<b style="color:var(--jade-light);">' + bs.player.hp + '/' + bs.player.maxHp + '</b><br>' +
       '下一轮：<b style="color:' + (next.elite ? 'var(--cinnabar-light)' : 'var(--gold-light)') + ';">' + (next.elite ? '【精英】' : '') + next.name + '</b>' + (function(){
         var cs = null; try { cs = calcMonsterStats(next, { mode: 'arena', layer: arenaRun.round }); } catch (e) { cs = null; }
-        if (!cs) return '';
-        return '（' + (cs.tierName || '') + ' · 血 ' + cs.maxHp + ' · 攻 ' + cs.attack + '）';
+        // 与 startArenaBattle 完全同源的 opts；对手就是 arenaRun.nextEnemy 这只
+        var bt = xmBreathText(next, { context: 'arena', mode: 'arena', layer: arenaRun.round, useRealPower: true });
+        var head = cs ? '（' + (cs.tierName || '') + ' · 血 ' + cs.maxHp + ' · 攻 ' + cs.attack + '）' : '';
+        if (!head && !bt) return '';
+        return head + (bt ? (head ? ' · ' : '') + bt : '');
       })() + '<br>' +
       '本轮已获法宝：' + arenaRun.rewardsThisRun + ' 件' +
     '</div>',
@@ -15098,6 +14231,27 @@ function deleteCurrentGroup() {
     return html;
   }
 
+  // 宗门开战对象与 opts 的唯一来源：sdFightNext 与详情页气息预览共用，禁止各写一套
+  function sdSetup(s, st, ei) {
+    var e = st.entries[ei] || st.entries[0];
+    var dm = DIFF[diffKeyOf(s.id)].mult;
+    var monster = {
+      id: 'sd_' + s.id + '_' + st.idx + '_' + ei,
+      name: e.name,
+      tier: st.tier,
+      image: ICON[(RANK[e.rank] || RANK.servant).icon],
+      skill: (typeof skillFromPreset === 'function' ? skillFromPreset(e.skillKey) : null),
+      desc: (ELEM[planOf(s).el].quote[e.rank] || ''),
+      difficulty: '守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label
+    };
+    var opts = {
+      context: 'sect', mode: 'sect', useRealPower: true,
+      reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1,
+      isMaster: (e.rank === 'master'), rank: e.rank
+    };
+    return { monster: monster, opts: opts, entry: e };
+  }
+
   function sdVsHTML(s, st) {
     var el = planOf(s).el, E = ELEM[el];
     var pv = stagePreview(s, st);
@@ -15116,6 +14270,12 @@ function deleteCurrentGroup() {
         + '<div class="ds">三星额外 +25%，悬赏宗门翻倍</div></div></div>';
     }
     var lockNote = lockedStage(s, st.idx) ? '<div class="sd-tip">⚠ 需先击败第' + (st.idx - 1) + '关守关者，方可登阶。</div>' : '';
+    // 气息预览：本关首战那只（与 sdFight 开战同源），仅一行，接在登阶挑战按钮上方
+    var sdBreath = '';
+    try {
+      var sdFix = sdSetup(s, st, 0);
+      sdBreath = xmBreathChip(sdFix.monster, sdFix.opts);
+    } catch (e) { sdBreath = ''; }
     var chips = '';
     ['wen', 'zhan', 'ni'].forEach(function (k) {
       chips += '<div class="chip' + (k === dk ? ' on' : '') + '" onclick="sdSetDiff(\'' + k + '\')">' + DIFF[k].label + '<small>' + DIFF[k].sub + '</small></div>';
@@ -15145,6 +14305,7 @@ function deleteCurrentGroup() {
       + '</div>'
       + rewardHTML
       + '<div class="sd-diff">' + chips + '</div>'
+      + (sdBreath ? '<div class="sd-breathrow">' + sdBreath + '</div>' : '')
       + '<div class="sd-btnrow">'
       + '<button class="btn btn-primary" onclick="sdFight()">' + (st.boss ? '登殿挑战' : '登阶挑战') + '</button>'
       + sweepBtn
@@ -15270,25 +14431,12 @@ function deleteCurrentGroup() {
   function sdFightNext() {
     var s = getSectorById(sdRun.sectId);
     var st = stageAt(s, sdRun.stageIdx);
-    var e = st.entries[sdRun.ei] || st.entries[0];
-    var dm = DIFF[diffKeyOf(s.id)].mult;
-    var isMaster = (e.rank === 'master');
-    var monster = {
-      id: 'sd_' + s.id + '_' + st.idx + '_' + sdRun.ei,
-      name: e.name,
-      tier: st.tier,
-      image: ICON[(RANK[e.rank] || RANK.servant).icon],
-      skill: (typeof skillFromPreset === 'function' ? skillFromPreset(e.skillKey) : null),
-      desc: (ELEM[planOf(s).el].quote[e.rank] || ''),
-      difficulty: '守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label
-    };
-    startBattle(monster, {
-      context: 'sect', mode: 'sect', useRealPower: true,
-      reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1,
-      isMaster: isMaster, rank: e.rank,
+    var setup = sdSetup(s, st, sdRun.ei);
+    var e = setup.entry;
+    startBattle(setup.monster, Object.assign({}, setup.opts, {
       initialPlayerHp: sdRun.hp,
       onWin: sdWin, onLose: sdLose
-    });
+    }));
     sdTune(st, e);
   }
 
@@ -15884,7 +15032,6 @@ function deleteCurrentGroup() {
     'battle':['生死相搏','回合制 · 血战'],
     'inventory':['法宝背包','功法 · 永久 · 丹药'],
     'history':['战绩录','每一次出手都算数'],
-    'adventure':['冒险地图','十方秘境 · 步步危机'],
     'zhoumu':['周目殿','赛季 · 称号 · 头像'],
     'pool':['奖池','专注得赏 · 命里有份'],
     'dungeon':['副本秘境','书卷 · 书架'],
@@ -15902,7 +15049,7 @@ function deleteCurrentGroup() {
     'char':['道籍','境界 · 携带 · 今日专注']
   };
   var WIDE = {'swordwall':1,'infinity':1,'dungeon-book':1,'sect-detail':1,'beast':1,'shop':1,'worldmap':1,'pool':1};
-  var FULL = {'battle':1,'adventure':1};
+  var FULL = {'battle':1};
 
   var layer, sheet, titleEl, subEl, bodyEl;
   var booted = false, userIntent = false;
@@ -17831,9 +16978,10 @@ function wmSettleStory(r, ev, choiceIdx) {
 }
 
 /* ---------- 域内凶兽试炼（复用现有战斗） ---------- */
-function wmFightMon(regionId, mon) {
+/* 域内战斗的对手与 opts 唯一来源：wmFightMon 与事件卡气息预览共用 */
+function wmMonSetup(regionId, mon) {
   var r = wmGetRegion(regionId);
-  if (!r || !mon) return;
+  if (!r || !mon) return null;
   var pen = wmRegionPenalty(regionId);
   var m = mon;
   var fightTier = Math.min(10, (m.tier || 3) + (pen.tierAdd || 0));
@@ -17854,9 +17002,15 @@ function wmFightMon(regionId, mon) {
     tier: fightTier,
     difficulty: stats.tierName
   };
-  startBattle(monObj, {
-    context: 'world', mode: 'world', useRealPower: true,
-    note: r.name + ' · ' + r.tag,
+  return { r:r, pen:pen, m:m, monster:monObj, stats:stats, tierName:stats.tierName,
+    opts:{ context:'world', mode:'world', useRealPower:true, note:r.name + ' · ' + r.tag } };
+}
+
+function wmFightMon(regionId, mon) {
+  var setup = wmMonSetup(regionId, mon);
+  if (!setup) return;
+  var r = setup.r, pen = setup.pen, stats = setup.stats, m = setup.m;
+  startBattle(setup.monster, Object.assign({}, setup.opts, {
     onWin: function(bs) {
       var coef = wmTierCoef();
       var frag = Math.max(1, Math.round((3 + Math.floor(r.order / 2)) * coef));
@@ -17878,7 +17032,7 @@ function wmFightMon(regionId, mon) {
         '<div class="result-stat-row"><span class="label">提示</span><span class="value">专注越久、境界越高，胜算越大</span></div>',
         [{ label:'回本域', action:"wmGo('region')", primary:true }]);
     }
-  });
+  }));
   /* 本域攻罚：只作用本场战斗玩家攻击，离域即解 */
   if (pen.atkMult !== 1 && typeof battleState !== 'undefined' && battleState && battleState.player) {
     battleState.player.attack = Math.max(1, Math.floor(battleState.player.attack * pen.atkMult));
@@ -17906,15 +17060,17 @@ function wmFightChoice(regionId) {
   var r = wmGetRegion(regionId);
   if (!r) return;
   var ms = r.monsters || [];
-  var m = wmPick(ms.length ? ms : [{ name:'无名凶兽', tier:3, skill:'none' }]);
+  /* 事件卡已预抽并示过气息：沿用同一只 */
+  var m = p.ev.pickMon || wmPick(ms.length ? ms : [{ name:'无名凶兽', tier:3, skill:'none' }]);
   WM_PENDING = null;
   wmFightMon(regionId, m);
 }
 
 /* ---------- 终局 BOSS ---------- */
-function wmFightBoss(regionId) {
+// 终局BOSS 的对手与 opts 唯一来源：wmFightBoss 与域页面气息预览共用
+function wmBossSetup(regionId) {
   var r = wmGetRegion(regionId);
-  if (!r) return;
+  if (!r) return null;
   var main = (r.story && r.story.main) || [];
   var finalNode = main[main.length - 1] || {};
   var bossCfg = finalNode.boss || {};
@@ -17932,9 +17088,18 @@ function wmFightBoss(regionId) {
     name: bossObj.name, maxHp: stats.maxHp, attack: stats.attack,
     image: WORLD_MONSTER_IMG, skill: skillFn, tier: bossTier, difficulty: stats.tierName
   };
-  startBattle(monObj, {
+  var opts = {
     context:'world', mode:'boss', useRealPower:true, rounds:12,
-    hpMult:(window.__bossHpMult||WM_BOSS_HP_MULT), atkMult:(window.__bossAtkMult||WM_BOSS_ATK_MULT),
+    hpMult:(window.__bossHpMult||WM_BOSS_HP_MULT), atkMult:(window.__bossAtkMult||WM_BOSS_ATK_MULT)
+  };
+  return { r: r, bossObj: bossObj, stats: stats, monObj: monObj, opts: opts };
+}
+
+function wmFightBoss(regionId) {
+  var setup = wmBossSetup(regionId);
+  if (!setup) return;
+  var r = setup.r, bossObj = setup.bossObj, stats = setup.stats, monObj = setup.monObj;
+  startBattle(monObj, Object.assign({}, setup.opts, {
     note:'终局 · 需专注 ' + WM_BOSS_R + ' 分钟以上',
     onWin: function(bs) {
       wmCompleteRegion(r);
@@ -17948,7 +17113,7 @@ function wmFightBoss(regionId) {
         '<div class="result-stat-row"><span class="label">进度</span><span class="value">探索度保留，可再战终局</span></div>',
         [{ label:'回本域', action:"wmGo('region')", primary:true }]);
     }
-  });
+  }));
 }
 
 /* ---------- 总图 ---------- */
@@ -18185,6 +17350,10 @@ function renderRegionDetail() {
     if (ps.done) {
       h += '<span class="rg-done-tip">已探明 · 下一域已开</span>';
     } else if (ps.pendingFinal) {
+      // 气息预览：终局那只（wmBossSetup 与 wmFightBoss 同源），一行、在按钮上方
+      var wmBreath = '';
+      try { var wmFix = wmBossSetup(r.id); wmBreath = wmFix ? xmBreathChip(wmFix.monObj, wmFix.opts) : ''; } catch (e) { wmBreath = ''; }
+      if (wmBreath) h += '<div class="wm-breath">' + wmBreath + '</div>';
       h += '<button class="rg-roam" onclick="wmFightBoss(\'' + r.id + '\')">再战终局</button>';
     } else {
       h += '<button class="rg-roam" onclick="wmRoam(\'' + r.id + '\')"' + (act > 0 ? '' : ' disabled') + '>' + (act > 0 ? '游历此地' : '先专注 ' + WM_FOCUS_PER_ACT + ' 分钟') + '</button>';
@@ -18249,12 +17418,27 @@ function renderRegionDetail() {
 
 /* 事件卡渲染：通用 / 专属抉择 / 主线 / 支线 */
 function wmRenderEventCard(r, ev) {
+  /* 气息预览：对手就是这一战真实要打的那一只（wmMonSetup 与 wmFightMon 同源） */
+  var wmEvHint = '';
+  try {
+    var evMon = null;
+    if (ev.type === 'beast' || ev.type === 'xinmo') evMon = ev.mon;
+    else if (ev.type === 'choice' && (ev.options || []).some(function(o){ return o.fight; })) {
+      if (!ev.pickMon) {
+        var ms0 = (r.monsters || []);
+        ev.pickMon = wmPick(ms0.length ? ms0 : [{ name:'无名凶兽', tier:3, skill:'none' }]);
+      }
+      evMon = ev.pickMon;
+    }
+    if (evMon) { var s0 = wmMonSetup(r.id, evMon); wmEvHint = s0 ? xmBreathChip(s0.monster, s0.opts) : ''; }
+  } catch (e) { wmEvHint = ''; }
   var h = '<div class="rg-event rg-ev-' + ev.type + '">';
   var title = ev.title || (ev.story && ev.story.title) || '';
   var text = ev.text || (ev.story && ev.story.text) || '';
   h += '<div class="rg-ev-h"><i></i>' + title + '</div>';
   h += '<div class="rg-ev-t">' + text + '</div>';
   h += '<div class="rg-ev-b">';
+  if (wmEvHint) h += '<div class="wm-breath" style="flex-basis:100%;">' + wmEvHint + '</div>';
   if (ev.type === 'beast' || ev.type === 'xinmo') {
     h += '<button class="rg-ev-btn primary" onclick="wmFightEvent(\'' + r.id + '\')">交锋</button>';
     h += '<button class="rg-ev-btn" onclick="wmSettle(\'flee\')">绕行</button>';
@@ -18411,28 +17595,16 @@ function wmHookNav() {
   return true;
 }
 
-/* ---------- 冒险页顶部入口（兼容其它处的跳转） ---------- */
-function wmInjectEntry() {
-  var v = document.getElementById('view-adventure');
-  if (!v || v.querySelector('.adv-map-entry')) return;
-  var d = document.createElement('div');
-  d.className = 'adv-map-entry';
-  d.setAttribute('onclick', "openPanel('worldmap')");
-  d.innerHTML = '<span class="ico"><i>域</i></span>' +
-                '<span class="tx"><b>十域总图</b><i>前秦修仙大陆 · 逐域探明</i></span>' +
-                '<span class="go">›</span>';
-  v.insertBefore(d, v.firstChild);
-}
 
 /* ---------- 自举 ---------- */
 (function wmBoot(tries) {
   wmEnsureViews();
   var ok = wmHookNav();
-  wmInjectEntry();
+
   if (!ok && tries > 0) setTimeout(function() { wmBoot(tries - 1); }, 200);
 })(25);
 [500, 1200, 2200, 3600, 5200, 8000].forEach(function(t) {
-  setTimeout(function() { wmEnsureViews(); wmHookNav(); wmInjectEntry(); }, t);
+  setTimeout(function() { wmEnsureViews(); wmHookNav(); }, t);
 });
 })();
 </script>
@@ -25654,6 +24826,16 @@ window.playerCritMult = playerCritMult;
 .wr-battle{ font-size:10px; letter-spacing:.5px; color:#c9b48a; text-align:center; line-height:1.4; }
 .wr-battle.wr-far{ color:#e8a08a; }
 .wr-battle.wr-near{ color:#9be8c4; }
+/* 战前气息提示（各入口共用；无提示时整块不输出，不占位、不改容器高度） */
+.xm-breath{
+  display:inline-block; padding:0 7px; font-size:10px; letter-spacing:.4px; line-height:1.6;
+  border-radius:7px; border:1px solid transparent; text-wrap:balance;
+}
+.xm-breath.wr-far{ color:#ffe2d8; background:rgba(168,56,47,.28); border-color:rgba(255,179,160,.52); }
+.xm-breath.wr-near{ color:#e8fff6; background:rgba(47,82,72,.32); border-color:rgba(155,232,196,.50); }
+.sd-breathrow{ margin:0 0 6px; }
+.wm-breath{ margin:0 0 4px; }
+.zm-breath{ margin:0 0 6px; }
 .bt-spd-tag{ font-size:10px; color:#9be8c4; letter-spacing:.5px; }
 #battleFirstStrike.me-first{ color:#9be8c4; }
 #battleFirstStrike.foe-first{ color:#e8a08a; }
