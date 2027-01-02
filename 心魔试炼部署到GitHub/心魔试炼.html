@@ -4796,7 +4796,10 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
                 <input type="number" class="form-input" id="customDiffInput" style="width:84px;" placeholder="自定义" min="0.1" max="5" step="0.1" oninput="var v=parseFloat(this.value); if(v>0) setDifficulty(v)" onblur="var v=parseFloat(this.value); if(v>0) setDifficulty(v)">
               </div>
             </div>
-            <div class="form-label">功法神通参数（按类别配置，战斗中实时生效）</div>
+            <div class="form-row" style="justify-content:space-between;">
+              <div class="form-label" style="margin-bottom:0;">功法神通参数（按类别配置，战斗中实时生效）</div>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="openGongfaConfigSheet()">⚙ 参数面板</button>
+            </div>
             <div id="gongfaSkillConfig"></div>
           </div>
         </div>
@@ -5973,13 +5976,10 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 function togglePasteImport() {
-  var el = document.getElementById('pasteImportArea');
-  if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-  if (el.style.display === 'block') {
-    document.getElementById('pasteImportText').value = '';
-    document.getElementById('pasteImportText').focus();
-  }
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'pasteImportArea') { xmSheet.close(); return; }
+  document.getElementById('pasteImportText').value = '';
+  xmSheet.open({ title: '粘贴导入存档', formId: 'pasteImportArea' });
+  document.getElementById('pasteImportText').focus();
 }
 function importFromText() {
   var text = document.getElementById('pasteImportText').value.trim();
@@ -6043,8 +6043,9 @@ function navigate(view) {
   // 切换页面时自动关闭融合面板
   var fp = document.getElementById('fusionPanel');
   if (fp && fp.style.display === 'block') fp.style.display = 'none';
-  // 切换页面时关闭所有编辑表单
-  ['createBookForm','createFolderForm','monsterForm','newEquipForm','realmEditorHome','pasteImportArea','carveForm'].forEach(function(fid) {
+  // 切换页面时关闭编辑弹层（内嵌表单已改为 xmSheet 全屏弹层）
+  if (window.xmSheet && xmSheet.isOpen()) xmSheet.close();
+  ['createBookForm','createFolderForm','monsterForm','addEquipForm','realmEditorHome','pasteImportArea','carveForm'].forEach(function(fid) {
     var el = document.getElementById(fid);
     if (el) el.style.display = 'none';
   });
@@ -6114,28 +6115,24 @@ function renderMonsterSelector() {
   }).join('');
 }
 function toggleMonsterForm() {
-  const form = document.getElementById('monsterForm');
-  form.style.display = form.style.display === 'none' ? 'block' : 'none';
-  if (form.style.display === 'block') {
-    editingMonsterId = null;
-    document.getElementById('monsterFormTitle').textContent = '新增凶兽';
-    document.getElementById('submitMonsterBtn').textContent = '保存凶兽';
-    document.getElementById('newMonsterName').value = '';
-    document.getElementById('newMonsterTier').value = '3';
-    document.getElementById('newMonsterReqMinutes').value = '0';
-    document.getElementById('newMonsterDesc').value = '';
-    document.getElementById('newMonsterImage').value = '';
-    document.getElementById('newMonsterFragReward').value = '';
-    document.getElementById('newMonsterCultReward').value = '';
-    document.getElementById('newMonsterElement').value = '';
-  }
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'monsterForm') { xmSheet.close(); return; }
+  editingMonsterId = null;
+  document.getElementById('monsterFormTitle').textContent = '新增凶兽';
+  document.getElementById('submitMonsterBtn').textContent = '保存凶兽';
+  document.getElementById('newMonsterName').value = '';
+  document.getElementById('newMonsterTier').value = '3';
+  document.getElementById('newMonsterReqMinutes').value = '0';
+  document.getElementById('newMonsterDesc').value = '';
+  document.getElementById('newMonsterImage').value = '';
+  document.getElementById('newMonsterFragReward').value = '';
+  document.getElementById('newMonsterCultReward').value = '';
+  document.getElementById('newMonsterElement').value = '';
+  xmSheet.open({ title: '新增凶兽', formId: 'monsterForm' });
 }
 function editMonster(id) {
   const m = getMonsterById(id);
   if (!m) return;
   editingMonsterId = id;
-  const form = document.getElementById('monsterForm');
-  form.style.display = 'block';
   document.getElementById('monsterFormTitle').textContent = '编辑凶兽';
   document.getElementById('submitMonsterBtn').textContent = '保存修改';
   document.getElementById('newMonsterName').value = m.name;
@@ -6146,7 +6143,7 @@ function editMonster(id) {
   document.getElementById('newMonsterFragReward').value = m.fragReward || '';
   document.getElementById('newMonsterCultReward').value = m.cultReward || '';
   document.getElementById('newMonsterElement').value = m.element || '';
-  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  xmSheet.open({ title: '编辑凶兽', formId: 'monsterForm' });
 }
 function uploadMonsterImage() {
   var input = document.createElement('input');
@@ -6295,8 +6292,7 @@ function renderSwordWall() {
 }
 
 function hideCarveForm() {
-  var f = document.getElementById('carveForm');
-  if (f) f.style.display = 'none';
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'carveForm') xmSheet.close();
 }
 function swCarveInput() {
   var el = document.getElementById('carveText');
@@ -6313,12 +6309,11 @@ function swCarveInput() {
 }
 
 function showCarveForm() {
-  var f = document.getElementById('carveForm');
-  if (f) f.style.display = 'block';
   var t = document.getElementById('carveText');
-  if (t) { t.value = ''; t.focus(); }
+  if (t) { t.value = ''; }
   swCarveInput();
-  if (f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  xmSheet.open({ title: '刻字入墙', formId: 'carveForm' });
+  if (t) t.focus();
 }
 
 var carveImageData = '';
@@ -6358,6 +6353,7 @@ function doCarve() {
   gameState.inscriptionHpBonus = (gameState.inscriptionHpBonus || 0) + 50;
   carveImageData = '';
   saveGame();
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'carveForm') xmSheet.close();
   renderSwordWall();
   showToast('已刻入剑气长城 · 攻击+3 生命+50', 'success');
 }
@@ -6924,6 +6920,10 @@ function renderGongfaSkillConfig() {
   }).join('');
   container.innerHTML = rows;
 }
+function openGongfaConfigSheet() {
+  renderGongfaSkillConfig();
+  xmSheet.open({ title: '功法神通参数', formId: 'gongfaSkillConfig' });
+}
 // ========== 境界修为系统（剑来 · 十四境，每境前/中/后期） ==========
 // 十四境次序：铜皮→草根→柳筋→骨气→铸炉→洞府→观海→龙门→金丹→元婴→玉璞→仙人→飞升→合道
 // 每境分 前期 / 中期 / 后期 三阶；前期→中期 200 分钟、中期→后期 300 分钟、后期→下一境前期 500 分钟
@@ -6981,12 +6981,9 @@ function loadRealmNames() {
 }
 function saveRealmNames() { localStorage.setItem('xinmo_realms_v2', JSON.stringify(REALM_NAMES)); }
 function toggleRealmEditor() {
-  var el = document.getElementById('realmEditorHome');
-  if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-  if (el.style.display === 'block') {
-    document.getElementById('realmNamesInputHome').value = REALM_NAMES.join('\n');
-  }
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'realmEditorHome') { xmSheet.close(); return; }
+  document.getElementById('realmNamesInputHome').value = REALM_NAMES.join('\n');
+  xmSheet.open({ title: '编辑境界名', formId: 'realmEditorHome' });
 }
 function saveRealmNamesFromHome() {
   var ta = document.getElementById('realmNamesInputHome');
@@ -7000,7 +6997,7 @@ function saveRealmNamesFromHome() {
   REALM_NAMES = names;
   saveRealmNames();
   renderRealm();
-  document.getElementById('realmEditorHome').style.display = 'none';
+  xmSheet.close();
   showToast('境界设置已保存（十四境 · 每境前中后期）', 'success');
 }
 function getTotalFocus() {
@@ -7089,7 +7086,7 @@ function renderRealm() {
   var el = document.getElementById('realmDisplay');
   if (!el) return;
   var editorEl = document.getElementById('realmEditorHome');
-  if (editorEl && editorEl.style.display === 'block') {
+  if (editorEl && (editorEl.style.display === 'block' || (window.xmSheet && xmSheet.currentFormId() === 'realmEditorHome'))) {
     document.getElementById('realmNamesInputHome').value = REALM_NAMES.join('\n');
   }
   var info = getRealmInfo();
@@ -8417,12 +8414,12 @@ function getBookInfo(bookId) {
 
 // ===== 副本文件夹/书籍创建 =====
 function showCreateFolderForm() {
-  document.getElementById('createFolderForm').style.display = 'block';
   document.getElementById('newFolderName').value = '';
   document.getElementById('newFolderDesc').value = '';
+  xmSheet.open({ title: '开辟新秘境', formId: 'createFolderForm' });
 }
 function hideCreateFolderForm() {
-  document.getElementById('createFolderForm').style.display = 'none';
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'createFolderForm') xmSheet.close();
 }
 function createDungeonFolder() {
   var name = document.getElementById('newFolderName').value.trim();
@@ -8444,18 +8441,18 @@ function showCreateBookForm() {
   currentEditingBookId = null;
   document.getElementById('createBookFormTitle').textContent = '新建副本';
   document.getElementById('submitBookBtn').textContent = '创建';
-  document.getElementById('createBookForm').style.display = 'block';
   document.getElementById('newBookName').value = '';
   document.getElementById('newBookDesc').value = '';
   document.getElementById('newBookBossNames').value = '';
-  document.getElementById('newBookRewardDesc').value = '';
+  var rd = document.getElementById('newBookRewardDesc'); if (rd) rd.value = '';
+  var rt = document.getElementById('newBookRewardType'); if (rt) rt.value = 'fragment';
   document.getElementById('newBookDifficulty').value = 'normal';
-  document.getElementById('newBookRewardType').value = 'fragment';
   document.getElementById('newBookVolumes').value = '5';
   document.getElementById('newBookReadReq').value = '120';
+  xmSheet.open({ title: '新建副本', formId: 'createBookForm' });
 }
 function hideCreateBookForm() {
-  document.getElementById('createBookForm').style.display = 'none';
+  if (xmSheet.isOpen() && xmSheet.currentFormId() === 'createBookForm') xmSheet.close();
 }
 function createBookInFolder() {
   var name = document.getElementById('newBookName').value.trim();
@@ -8592,8 +8589,7 @@ function editBookInFolder(bookId) {
     if (b.rewardDesc) line += ' ' + b.rewardDesc;
     return line;
   }).join('\n');
-  document.getElementById('createBookForm').style.display = 'block';
-  document.getElementById('createBookForm').scrollIntoView({ behavior: 'smooth' });
+  xmSheet.open({ title: '编辑副本', formId: 'createBookForm' });
 }
 // 删除自定义文件夹
 function deleteDungeonFolder(folderId) {
@@ -12127,7 +12123,6 @@ function editEquipment(id) {
   // 修改表单标题和按钮文本
   document.getElementById('addFormTitle').textContent = '编辑法宝';
   document.getElementById('submitEquipBtn').textContent = '保存修改';
-  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 // ---------- 战绩页 ----------
 function renderHistory() {
@@ -12184,7 +12179,7 @@ function init() {
   // 同步难度按钮状态
   setDifficulty(difficultyMult);
   // 关闭所有编辑表单（防止刷新后残留）
-  var _forms = ['createBookForm','createFolderForm','monsterForm','newEquipForm','gongfaSkillConfig','realmEditorHome','pasteImportArea','carveForm'];
+  var _forms = ['createBookForm','createFolderForm','monsterForm','addEquipForm','gongfaSkillConfig','realmEditorHome','pasteImportArea','carveForm'];
   _forms.forEach(function(fid) {
     var el = document.getElementById(fid);
     if (el) el.style.display = 'none';
@@ -23727,6 +23722,194 @@ window.playerCritMult = playerCritMult;
   .sd-erow2{row-gap:6px}
   .sd-erow2 input:not([type=number]){min-width:70px}
 }
+</style>
+
+<style id="xm-fix-sheet-css">
+/* ===== 通用编辑弹层壳（xmSheet）：纸金底 · 全屏遮罩 · 右上关闭 · 内部表单自带底部按钮 ===== */
+.xms-mask{
+  position:fixed;inset:0;z-index:132;display:flex;align-items:center;justify-content:center;
+  padding:12px;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:env(safe-area-inset-left,0px);
+  padding-right:env(safe-area-inset-right,0px);
+  background:rgba(10,7,4,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.xms-panel{
+  width:min(680px,96vw);max-height:min(88vh,calc(100vh - 24px));
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:16px;border:1.5px solid rgba(201,161,90,.85);
+  background:
+    radial-gradient(ellipse at 50% -8%,rgba(255,255,255,.92),rgba(255,255,255,0) 55%),
+    linear-gradient(178deg,#faf3e2 0%,#f2e6c9 46%,#ecdcbb 100%);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.5);
+  color:#3b3125;font-family:"Noto Sans SC",system-ui,sans-serif;
+}
+.xms-head{display:flex;align-items:center;gap:10px;padding:11px 14px 9px;border-bottom:1px solid rgba(168,124,52,.28);flex:0 0 auto}
+.xms-head h3{margin:0;font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:1px;color:#2f2418;font-weight:700}
+.xms-sp{flex:1}
+.xms-x{
+  width:30px;height:30px;border-radius:50%;border:1px solid rgba(168,124,52,.6);
+  background:rgba(255,250,238,.7);color:#7a5a24;font-size:15px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+}
+.xms-x:hover{background:rgba(255,245,224,.95)}
+.xms-body{
+  padding:12px 14px 16px;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;
+}
+/* 弹层内：剥离原内嵌卡片/面板的底色、描边与间距，让表单落在纸金底上 */
+.xms-body .add-equip-form,.xms-body .panel,.xms-body .dg-form,.xms-body .sw-form{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;border-top:none!important;border-radius:0!important;
+}
+.xms-body .panel-title{margin-bottom:10px}
+/* 弹层头部已展示标题，隐藏表单内重复的小标题（仅视觉隐藏，id 与取值逻辑保留） */
+.xms-body .panel-title,.xms-body .dg-form-h{display:none}
+.xms-body .form-group{margin-bottom:9px}
+@media (max-width:600px){
+  .xms-panel{width:100%;max-height:92vh}
+  .xms-body{padding:10px 12px 14px}
+}
+
+/* ===== 小卡去花纹 · 高对比：文字落在纯色纸底上（不缩小字号） ===== */
+.diff-btn,.equip-item,.inventory-card,.dg-card,.sector-card{
+  background-color:#fbf6e8;
+}
+.diff-btn{color:#4b3d29}
+.equip-item{background-color:rgba(255,251,240,.72)}
+.inventory-card{background-color:#fbf6e8}
+.inventory-card-name{color:#2f2418}
+.inventory-card-effect{color:#4b3d29}
+.dg-card-name{color:#2f2418}
+.dg-card-desc{color:#4b3d29}
+.sector-name{color:#2f2418}
+.sector-desc{color:#584b3a}
+</style>
+
+<script id="xm-fix-sheet-js">
+/* ===== 通用全屏编辑弹层壳（xmSheet） =====
+ * 复用仙市「编排货架」范式：纸金底、fixed 全屏遮罩、右上关闭、内部表单自带底部按钮。
+ * 现有表单节点整体搬进弹层，input/select 的 id 与事件绑定原样保留。
+ */
+(function(){
+  var mask=null, bodyEl=null, titleEl=null;
+  var active=false, activeFormId=null, savedHome=null;
+  var prevBodyOverflow='', mainScroller=null, savedWinScroll=0, savedMainScroll=0;
+
+  function mainScrollEl(){
+    return document.querySelector('.sheet-body') || document.getElementById('sheetBody') || null;
+  }
+  function ensure(){
+    if(mask) return;
+    mask=document.createElement('div');
+    mask.id='xmSheetMask'; mask.className='xms-mask';
+    mask.innerHTML=
+      '<div class="xms-panel" role="dialog" aria-modal="true">'+
+        '<div class="xms-head"><h3 id="xmsTitle"></h3><span class="xms-sp"></span><span class="xms-x" id="xmsClose" title="关闭">✕</span></div>'+
+        '<div class="xms-body" id="xmsBody"></div>'+
+      '</div>';
+    document.body.appendChild(mask);
+    bodyEl=mask.querySelector('#xmsBody');
+    titleEl=mask.querySelector('#xmsTitle');
+    mask.querySelector('#xmsClose').addEventListener('click', close);
+    // 遮罩空白处不误关：背景不可点（仅右上关闭 / 取消按钮 / Esc 可关闭）
+    mask.addEventListener('click', function(e){ if(e.target===mask){ /* noop */ } });
+    document.addEventListener('keydown', function(e){
+      if(active && (e.key==='Escape' || e.keyCode===27)){ close(); }
+    });
+  }
+
+  function open(opts){
+    opts=opts||{};
+    ensure();
+    var form=opts.formId?document.getElementById(opts.formId):null;
+    // 记录打开前滚动位（本页主滚动容器为 .sheet-body，body 本身 overflow:hidden）
+    savedWinScroll=window.scrollY||window.pageYOffset||0;
+    mainScroller=mainScrollEl();
+    savedMainScroll=mainScroller?mainScroller.scrollTop:0;
+    prevBodyOverflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    if(mainScroller) mainScroller.style.overflow='hidden';
+
+    active=true; activeFormId=opts.formId||null;
+    if(form){
+      savedHome={ parent:form.parentNode, next:form.nextSibling };
+      bodyEl.appendChild(form);
+      form.style.display='block';
+      form.style.marginTop='0';
+    }
+    titleEl.textContent=opts.title||'';
+    mask.style.display='flex';
+    bodyEl.scrollTop=0;
+  }
+
+  function close(){
+    if(!active) return;
+    var form=activeFormId?document.getElementById(activeFormId):null;
+    if(form){
+      // 若文档里已存在同 id 的新节点（如刻字墙重渲染后），丢弃弹层内的旧节点，不回挂
+      var dup=document.querySelector('#'+activeFormId);
+      var regenerated = dup && dup!==form;
+      // 若原挂载点仍在文档内，把节点放回原位；否则留在弹层内随下次渲染重建
+      if(!regenerated && savedHome && savedHome.parent && document.contains(savedHome.parent)){
+        if(savedHome.next && savedHome.next.parentNode===savedHome.parent) savedHome.parent.insertBefore(form, savedHome.next);
+        else savedHome.parent.appendChild(form);
+      }
+      form.style.display='none';
+    }
+    mask.style.display='none';
+    // 恢复滚动：body overflow 与主滚动容器滚动位精确还原
+    document.body.style.overflow=prevBodyOverflow||'';
+    if(mainScroller) mainScroller.style.overflow='';
+    window.scrollTo(0, savedWinScroll);
+    if(mainScroller) mainScroller.scrollTop=savedMainScroll;
+    active=false; activeFormId=null; savedHome=null; mainScroller=null;
+  }
+
+  function isOpen(){ return active; }
+  function currentFormId(){ return activeFormId; }
+
+  window.xmSheet={ open:open, close:close, isOpen:isOpen, currentFormId:currentFormId };
+})();
+</script>
+
+<style id="xm-fix-card2-css">
+/* ===== ⑫ 小卡去花纹（选中态也不叠梅花底图）：纯色朱砂/纸底 + 高对比文字 ===== */
+.diff-btn,.diff-btn.active,.diff-btn.is-active,
+.equip-item,.equip-item.active,.equip-item.is-active,
+.inventory-card,.inventory-card.active,
+.dg-card,.dg-card.active,
+.sector-card,.sector-card.active{
+  background-image:none !important;
+  background-repeat:no-repeat !important;
+}
+.diff-btn:not(.active):not(.is-active){background-color:#fbf6e8 !important;color:#3f3324 !important}
+.diff-btn .diff-name{color:#2f2418 !important}
+.diff-btn .diff-stats{color:#6d5420 !important}
+.diff-btn .diff-req{color:#6b5626 !important}
+/* 选中卡：纯色朱砂实底 + 亮金内描边，文字反白（不再有梅花枝压字） */
+.diff-btn.active,.diff-btn.is-active{
+  background-color:#8f2f22 !important;
+  color:#fff6e6 !important;
+  border-color:rgba(246,214,142,.95) !important;
+  box-shadow:inset 0 0 0 2px rgba(250,216,152,.42),0 4px 12px rgba(90,30,12,.34) !important;
+}
+.diff-btn.active .diff-name,.diff-btn.active .diff-stats,.diff-btn.active .diff-req,
+.diff-btn.active small,.diff-btn.active .num,.diff-btn.active .row2{
+  color:#fff6e6 !important;text-shadow:0 1px 2px rgba(40,10,4,.85) !important;
+}
+.diff-btn.active .diff-stats{color:#ffd9a8 !important}
+.diff-btn.active img{box-shadow:0 0 0 1px rgba(255,226,170,.5) !important}
+/* 锁定/禁用卡：不再糊成灰雾，保证文字可读 */
+.diff-btn.monster-locked:not(.active),.diff-btn[disabled]:not(.active){
+  opacity:.92 !important;filter:none !important;
+  background-color:#f3ead6 !important;
+}
+#monsterSelector .diff-btn.monster-locked .diff-name,.diff-btn.monster-locked .diff-name{color:#463c2c !important}
+#monsterSelector .diff-btn.monster-locked .diff-stats{color:#6d5420 !important}
+#monsterSelector .diff-btn.monster-locked .diff-req{color:#6b5626 !important}
 </style>
 </body>
 </html>
