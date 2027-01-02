@@ -4809,7 +4809,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
           <div class="form-group">
             <label class="form-label">选择试炼凶兽（可自定义）</label>
             <div class="difficulty-selector" id="monsterSelector"></div>
-            <div class="focus-tip">专注越多胜率越高，约 300 分钟可稳过中等关卡</div>
+            <div class="focus-tip">专注愈多则敌气愈弱；气息示警只窥两端，中段变数自负</div>
           </div>
           <div class="form-group">
             <label class="form-label">参战神兽（最多2只，未解锁在神兽阁查看）</label>
@@ -5685,7 +5685,7 @@ var EQUIP_CREDIT = 0.50;
 // 难度手感曲线（rho = 玩家等效专注 m_eff / 所需专注 R）。
 // 注意：这是「手感/难度」系数表，不是胜负硬判定；实际每回合仍由暴击/技能/每日波动/单场扰动决定，
 // 不允许出现 m<R 必败、m≥R 必胜的死公式。表内按 rho 线性插值，两端按端点值外推。
-// 表由 300 组实测反解标定（每档独立二分 hpK 命中目标胜率），hpK 随 rho 单调↑（准备越足敌人相对越肉），
+// 表由 300 组实测反解标定（每档独立二分 hpK 命中目标通过率），hpK 随 rho 单调↑（准备越足敌人相对越肉），
 // atkK 恒 1.0（攻击走固定反推式），越级惩罚另由 POWER_UNDER 叠加。
 var POWER_CURVE = [
   { rho: 0.10, hpK: 1.750, atkK: 1.00 },
@@ -5909,7 +5909,7 @@ function calcMonsterStats(monster, opts) {
   return b;
 }
 
-// ===== 第16项：旁路蒙特卡洛胜率预估（纯函数，不动随机种子/存档/DOM） =====
+// ===== 第16项：旁路蒙特卡洛预估（纯函数，不动随机种子/存档/DOM；仅供内部平衡校准与气息示警分档） =====
 // 逐回合复刻真实规则：玩家先手普攻 → 敌人普攻/技能；rng 由外部注入（默认 Math.random）
 function xmWinRateCore(pStat, mStat, mods, rng) {
   mods = mods || {};
@@ -6032,29 +6032,44 @@ function estimateWinRate(monster, opts) {
     var mEff = effFocusMinutes(minutes);
     // 与 startBattle 完全同一组口径：玩家 = resolvePlayerCombat(effFocus)，敌人 = calcMonsterStats(同 opts)
     var pc = resolvePlayerCombat(mEff);
-    var cs = calcMonsterStats(monster, {
+    // 只取基线（不含 calcMonsterStats 的单场随机扰动），血攻扰动改由下面的 5×5 求积表覆盖
+    var cs = calcMonsterBase(monster, {
       mode: opts.mode || opts.context || 'normal', layer: opts.layer, reqFocus: opts.reqFocus, readReq: opts.readReq,
       diffMult: opts.diffMult, atkF: opts.atkF, rounds: opts.rounds,
       hpMult: opts.hpMult, atkMult: opts.atkMult, isMaster: opts.isMaster, rank: opts.rank
     });
+    if (cs.rho == null) cs.rho = 1;
     var R = reqFocusFor(monster, opts);
     var key = (monster.id || monster.name || '') + '|' + R + '|' + mEff + '|' + getTodayStr() + '|' + ((opts.diffMult != null) ? opts.diffMult : difficultyMult);
     if (__xmWrCache.day === getTodayStr() && __xmWrCache.key === key && __xmWrCache.value) return __xmWrCache.value;
     var sk = monster.skill || (typeof MONSTER_SKILLS !== 'undefined' ? MONSTER_SKILLS[monster.id] : null) || (monster.custom ? JSON.parse(JSON.stringify(DEFAULT_MONSTER_SKILL)) : null);
     var pStat = { atk: pc.atk, hp: pc.maxHp, crit: pc.crit, critMult: (typeof playerCritMult === 'function' ? playerCritMult() : 2), aff: pc.aff, pass: pc.pass };
     // 敌人用「这一场真正要打的那一只」：单次 calcMonsterStats 结果固定不变，不再每跑重掷
-    var RUNS = 200, wins = 0, diag = { roundSum: 0, n: 0 };
-    for (var i = 0; i < RUNS; i++) {
-      // 战前展示的是「这一档敌人在 ±12% 单场波动下的期望」：每场按同一分布重掷血攻
-      var mStat = { maxHp: Math.max(1, Math.floor(cs.maxHp * battleJitter())), attack: Math.max(8, Math.floor(cs.attack * battleJitter())), skill: sk };
-      if (xmWinRateCore(pStat, mStat, { rho: cs.rho, diffMult: opts.diffMult,
-        // 同一套先手规则：玩家速 vs 敌人速（基准 + 单场 ±jitter），和 startBattle 排序同源
-        firstStrike: { pSpd: pc.spd, mSpdBase: cs.spd, jitter: (typeof SPD_CFG !== 'undefined' ? SPD_CFG.enemyBattleJitter : 1.6) },
-        diag: diag }, Math.random)) wins++;
+    // 展示用期望：取「无单场扰动」的基线（calcMonsterBase），再按 battleJitter 的 5 点求积覆盖 ±12% 血攻，
+    // 每格 20 次、共 500 次。这样同一日内不随刷新漂移（原来取一次 calcMonsterStats 会自带一次随机扰动，
+    // 在相柳这种 12~13 回合的贴脸局里会被非线性放大成 11%~67% 的乱跳）。
+    var RUNS = 0, wins = 0, diag = { roundSum: 0, n: 0 };
+    var GRID = [0.88, 0.94, 1.00, 1.06, 1.12];
+    var PER = 20;
+    for (var gi = 0; gi < GRID.length; gi++) {
+      for (var gj = 0; gj < GRID.length; gj++) {
+        var mStatG = {
+          maxHp: Math.max(1, Math.floor(cs.maxHp * GRID[gi])),
+          attack: Math.max(8, Math.floor(cs.attack * GRID[gj])),
+          skill: sk
+        };
+        for (var i = 0; i < PER; i++) {
+          RUNS++;
+          if (xmWinRateCore(pStat, mStatG, { rho: cs.rho, diffMult: opts.diffMult,
+            // 同一套先手规则：玩家速 vs 敌人速（基准 + 单场 ±jitter），和 startBattle 排序同源
+            firstStrike: { pSpd: pc.spd, mSpdBase: cs.spd, jitter: (typeof SPD_CFG !== 'undefined' ? SPD_CFG.enemyBattleJitter : 1.6) },
+            diag: diag }, Math.random)) wins++;
+        }
+      }
     }
-    var rawRate = Math.round(wins / RUNS * 100);
+    var rawRate = Math.round(wins / Math.max(1, RUNS) * 100);
     // 长盘修正：回合越长，核心「确定性均值」与实际战斗的累积偏差越大；
-    // 只在高胜率区（≥80%）折减，短盘（≤6 回合，如饕餮/梼杌满专注）不动，保证弱档不被压坏
+    // 只在高通过率区（≥80%）折减，短盘（≤6 回合，如饕餮/梼杌满专注）不动，保证弱档不被压坏
     var avgRounds = diag.n ? (diag.roundSum / diag.n) : 0;
     var longFightCut = Math.max(0, Math.min(14, Math.round((avgRounds - 6) * 3)));
     var shown = rawRate;
@@ -6065,6 +6080,14 @@ function estimateWinRate(monster, opts) {
   } catch (e) {
     return { rate: null, runs: 0, error: String((e && e.message) || e) };
   }
+}
+// 气息示警分档：只管两端，中段（15~90）完全留白，把悬念交给战场。
+// rate 只作内部平衡标定用，永不进入玩家可见文本。
+function xmBreathHint(rate) {
+  if (rate == null || isNaN(rate)) return null;
+  if (rate < 15) return { text: '此兽气息远胜于你', cls: 'wr-far' };
+  if (rate > 90) return { text: '此兽气息微弱', cls: 'wr-near' };
+  return null;
 }
 const DEFAULT_MONSTERS = [
   { id:'m1', name:'朱厌',   tier:1, reqMinutes:0,   desc:'白猿凶兽，现则天下大乱', image:'https://aka.doubaocdn.com/s/tUOlUrUx0F' },
@@ -8303,7 +8326,7 @@ function isMonsterUnlocked(m) {
 function isMonsterAtReq(m) {
   return getTodayFocus() >= reqOf(m);
 }
-// 覆盖 renderMonsterSelector：信息态标签（今日 X / 需 Y）+ 胜率预估，不阻止点击
+// 覆盖 renderMonsterSelector：信息态标签（今日 X / 需 Y）+ 气息示警，不阻止点击
 var origRenderMonsterSelector = renderMonsterSelector;
 renderMonsterSelector = function() {
   var container = document.getElementById('monsterSelector');
@@ -8326,11 +8349,12 @@ renderMonsterSelector = function() {
     var labelText = atReq ? ('今日 ' + todayFocus + ' / 需 ' + req + ' · 可战') : ('今日 ' + todayFocus + ' / 需 ' + req + ' · 越级挑战');
     var labelHtml = '<div class="monster-lock-overlay ' + labelCls + '">' + labelText + '</div>';
     if (todayCnt >= 2) labelHtml = '<div class="monster-lock-overlay wr-limit">今日已挑战2次</div>';
-    // 旁路胜率预估（失败则不显示筹码）
+    // 旁路气息示警（估算仅供内部；界面只报两端，中段留白，不出数字）
     var wrHtml = '';
     try {
       var wr = estimateWinRate(m, { mode: 'default' });
-      if (wr && wr.rate != null) wrHtml = '<span class="wr-chip">预计胜率 ' + wr.rate + '%</span>';
+      var hint = xmBreathHint(wr && wr.rate);
+      if (hint) wrHtml = '<span class="wr-chip ' + hint.cls + '">' + hint.text + '</span>';
     } catch (e) { wrHtml = ''; }
     // 越级通关标记
     var autoCleared = gameState.autoCleared && gameState.autoCleared.date === todayD && gameState.autoCleared.ids[m.id];
@@ -9915,16 +9939,26 @@ function initBattleUI() {
   document.getElementById('monsterName').textContent = battleState.monster.name;
   var mre = document.getElementById('monsterRealm');
   if (mre) mre.textContent = battleState.monster.difficulty || '';
-  // 旁路胜率预估（estimateWinRate 抛错则隐藏该行，不报错）
+  // 旁路气息示警（估算仅供内部；中段留白，不报数字；抛错则隐藏该行，不报错）
   var wrEl = document.getElementById('battleWinRate');
   if (wrEl) {
     try {
       var wr = estimateWinRate(battleState.sourceMonster || battleState.monster, battleState.wrOpts || {});
-      if (wr && wr.rate != null) {
-        wrEl.textContent = '预计胜率 ' + wr.rate + '% · ' + wr.runs + ' 次模拟';
+      var hint = xmBreathHint(wr && wr.rate);
+      if (hint) {
+        wrEl.textContent = hint.text;
+        wrEl.className = 'wr-battle ' + hint.cls;
         wrEl.style.display = '';
-      } else { wrEl.style.display = 'none'; }
-    } catch (e) { wrEl.style.display = 'none'; }
+      } else {
+        wrEl.textContent = '';
+        wrEl.className = 'wr-battle';
+        wrEl.style.display = 'none';
+      }
+    } catch (e) {
+      wrEl.textContent = '';
+      wrEl.className = 'wr-battle';
+      wrEl.style.display = 'none';
+    }
   }
   document.getElementById('monsterImage').src = battleState.monster.image;
   // 修士自定义头像
@@ -9950,7 +9984,7 @@ function initBattleUI() {
   renderStatuses();
   addLog('system', `【第1回合】${battleState.monster.name}现身！${battleState.monster.desc}。试炼开始！`);
   addLog('system', '回合制战斗：挥剑无消耗，施展神通消耗灵力，凝神调息可回灵并凝出灵盾。');
-  addLog('system', '专注越多胜率越高，约 300 分钟可稳过中等关卡。');
+  addLog('system', '专注愈多则敌气愈弱；气息示警只窥两端，中段变数自负。');
   if (battleState.monster.skill && battleState.monster.skill.triggerHp === 1.0) {
     addLog('system', `你隐约察觉 ${battleState.monster.name} 身上弥漫着不祥的气息……`);
   }
@@ -25593,7 +25627,7 @@ window.playerCritMult = playerCritMult;
 </style>
 
 <style id="xm-rlabel-css">
-/* 第16项：R 信息标签 + 胜率筹码（独立块，选择器仅作用于凶兽卡与战斗页，不外溢） */
+/* 第16项：R 信息标签 + 气息示警筹码（独立块，选择器仅作用于凶兽卡与战斗页，不外溢） */
 #monsterSelector .monster-item{ position:relative; }
 #monsterSelector .monster-lock-overlay{
   display:block !important;
@@ -25606,12 +25640,20 @@ window.playerCritMult = playerCritMult;
 #monsterSelector .monster-lock-overlay.wr-ok{ color:#2F5248; background:rgba(47,82,72,.10); border-color:rgba(47,82,72,.38); }
 #monsterSelector .monster-lock-overlay.wr-limit{ color:#a8382f; background:rgba(168,56,47,.08); border-color:rgba(168,56,47,.30); }
 #monsterSelector .wr-chip{
-  display:inline-block; margin-top:2px; padding:0 7px; font-size:9.5px; letter-spacing:.4px;
+  display:inline-block; margin-top:2px; padding:0 5px; font-size:9.5px; letter-spacing:.4px;
+  text-wrap:balance; line-height:1.35;
   color:#6b5626; background:rgba(160,124,66,.12); border:1px solid rgba(160,124,66,.30); border-radius:6px;
   pointer-events:none;
 }
+#monsterSelector .wr-chip.wr-far{ color:#a8382f; background:rgba(168,56,47,.10); border-color:rgba(168,56,47,.34); }
+#monsterSelector .wr-chip.wr-near{ color:#2F5248; background:rgba(47,82,72,.10); border-color:rgba(47,82,72,.34); }
+/* 选中卡为朱砂底（文字强制反白），气息示警改用底色+描边区分，保证两端仍可辨 */
+#monsterSelector .diff-btn.active .wr-chip.wr-far{ color:#ffefea !important; background:rgba(84,10,6,.42) !important; border-color:#ffb3a0 !important; text-shadow:none !important; }
+#monsterSelector .diff-btn.active .wr-chip.wr-near{ color:#f2fff9 !important; background:rgba(16,66,52,.46) !important; border-color:#9be8c4 !important; text-shadow:none !important; }
 #monsterSelector .focus-tip{ font-size:10px; color:#8d6a2f; letter-spacing:.4px; margin-top:5px; }
 .wr-battle{ font-size:10px; letter-spacing:.5px; color:#c9b48a; text-align:center; line-height:1.4; }
+.wr-battle.wr-far{ color:#e8a08a; }
+.wr-battle.wr-near{ color:#9be8c4; }
 .bt-spd-tag{ font-size:10px; color:#9be8c4; letter-spacing:.5px; }
 #battleFirstStrike.me-first{ color:#9be8c4; }
 #battleFirstStrike.foe-first{ color:#e8a08a; }
