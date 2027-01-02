@@ -23939,5 +23939,83 @@ window.playerCritMult = playerCritMult;
 /* 圆章承载：沿用图标配方的金环（细、贴边、不压主体） */
 #hudAvatar{border-color:#c9a15a;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 14px rgba(201,161,90,.38),inset 0 0 10px rgba(0,0,0,.5)}
 </style>
+
+<style id="xm-fix-rail-css">
+/* ============================================================
+   ⑭ 右侧导航右移 + 左右导航圆整体放大一档
+   1) 右内缩沿用另一套 safe-x 变量，右导航与右侧 HUD 共用同一公式（只改 --safe-x-r）
+   2) 圆径仍走 clamp()（按视口高度/宽度），四档都能落进 HUD 与 dock 之间，左右同尺寸
+   3) 边框/光晕/文字标签/红点 全部按圆径等比，图案 background-size 百分比随圆一起放大
+   ============================================================ */
+:root{
+  /* 右侧内缩下移一档：桌面 12px，带安全区设备仍自动加 env() 余量 */
+  --safe-x-r: calc(6px + max(env(safe-area-inset-right), 6px));
+  /* 圆径（含 .rail-item 的 4px padding 余量在内，5 枚不溢出安全区） */
+  /* 5 枚 × (圆径 + 8 上下 padding) + 4 段 gap 全部落进 HUD 底(66) 与 dock 顶(774) 之间的安全区 */
+  --rail-ico: clamp(52px, calc((100vh - 220px) / 5), 124px);
+  --rail-gap: clamp(3px, calc(var(--rail-ico) * .07), 8px);
+  --rail-bw:  clamp(1.6px, calc(var(--rail-ico) * .034), 4.4px);
+}
+
+/* 竖向安全区：上避 HUD、下避 dock */
+.rail{
+  padding: clamp(44px, 9.5vh, 56px) 0 clamp(54px, 10vh, 70px) !important;
+  gap: var(--rail-gap) !important;
+}
+.rail-item{ flex:0 0 auto; padding:4px !important; }
+
+/* 导航圆：尺寸、描边、光晕、底图同步放大 */
+.rail-item .ico{
+  width: var(--rail-ico) !important;
+  height: var(--rail-ico) !important;
+  border-width: var(--rail-bw) !important;
+  background-size: 120% 120% !important;
+  background-position: center 48% !important;
+  box-shadow:
+    0 0 0 1px rgba(6,8,10,.6),
+    0 calc(var(--rail-ico) * .045) calc(var(--rail-ico) * .12) rgba(0,0,0,.55),
+    0 0 calc(var(--rail-ico) * .13) rgba(232,198,122,.30),
+    inset 0 0 calc(var(--rail-ico) * .16) rgba(6,8,10,.55),
+    inset 0 1px 0 rgba(255,236,196,.28) !important;
+}
+.rail-item:hover .ico{
+  box-shadow:
+    0 0 0 1px rgba(6,8,10,.6),
+    0 calc(var(--rail-ico) * .05) calc(var(--rail-ico) * .14) rgba(0,0,0,.6),
+    0 0 calc(var(--rail-ico) * .2) rgba(255,220,150,.62),
+    inset 0 0 calc(var(--rail-ico) * .14) rgba(6,8,10,.45) !important;
+}
+/* 红点跟着圆径走 */
+.rail-item .dot{
+  left: calc(var(--rail-ico) * .72) !important;
+  top: 2px !important;
+  width: calc(var(--rail-ico) * .085 + 5px) !important;
+  height: calc(var(--rail-ico) * .085 + 5px) !important;
+}
+/* 竖排标签字号随圆径等比（上限 12.5px，不抢主体） */
+.rail-item .txt{
+  font-size: clamp(9px, calc(var(--rail-ico) * .105), 12.5px) !important;
+  letter-spacing: clamp(1.4px, calc(var(--rail-ico) * .02), 2.6px) !important;
+}
+
+/* 矮横屏：收一档但仍在安全区内 */
+@media (max-height:700px){
+  :root{ --rail-ico: clamp(40px, calc((100vh - 188px) / 5), 86px); }
+  .rail{ padding: 72px 0 76px !important; --rail-gap: 5px; }
+  .rail-item{ padding: 2px !important; }
+}
+/* 更矮（844×390 这类）：保住五枚不溢出、不压 dock */
+@media (max-height:430px){
+  :root{ --rail-ico: clamp(34px, calc((100vh - 166px) / 5), 46px); }
+  .rail{ padding: 62px 0 68px !important; --rail-gap: 4px; }
+  .rail-item{ padding: 2px !important; }
+}
+/* 竖屏窄机：按宽度定档，左右同尺寸 */
+@media (max-width:480px){
+  /* 竖屏：HUD 占两行(104)、dock 70，圆径按高度算，左右同尺寸 */
+  :root{ --rail-ico: clamp(38px, calc((100vh - 246px) / 5), 60px); }
+  .rail{ padding: 112px 0 78px !important; --rail-gap: 7px; }
+}
+</style>
 </body>
 </html>
