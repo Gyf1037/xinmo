@@ -2620,6 +2620,7 @@ body.sheet-open .sheet{transform:translateY(0) scale(1);opacity:1}
 .rail-item .ico.ico-zongmen{ background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q3Lcbi5wwoNu4IxfZpMchLVXnNE") !important; }
 .rail-item .ico.ico-leitai{ background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TXFHbzEWPoFAkOxeHwAcWmYHntb") !important; }
 .rail-item .ico.ico-zhoumu{ background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rmnnbg7v0oCKgOxeyVBcFl9zn0c") !important; }
+.rail-item .ico.ico-jiangchi{ background-image:url("https://aka.doubaocdn.com/s/2nzcTr8BsF") !important; background-size:130% 130% !important; background-position:center 46% !important; }
 
 /* 文字标签压在图案下方，加一层暗底保证可读 */
 .rail-item .txt{
@@ -4412,6 +4413,149 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   .zm-crest{ width:46px; height:46px; }
   .zm-sec{ padding:8px 10px; margin-bottom:7px; }
 }
+
+/* ==================== 奖池 · 与周目殿/仙市同一纸金朱玉体系 ==================== */
+#view-pool .zm-wrap{ padding:0 2px 6px; }
+.pl-crest{
+  width:58px;height:58px;border-radius:50%;flex:0 0 auto;background-color:rgba(10,13,15,.5);
+  background-image:url('https://aka.doubaocdn.com/s/2nzcTr8BsF'); background-size:126%; background-position:center 44%;
+  border:1.6px solid rgba(201,161,90,.9);
+  box-shadow:0 3px 10px rgba(60,40,10,.28),inset 0 0 12px rgba(0,0,0,.45);
+}
+.pl-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.pl-ring{ position:relative; width:112px; height:112px; flex:0 0 auto; }
+.pl-ring svg{ width:100%; height:100%; display:block; transform:rotate(-90deg); }
+.pl-ring .trk{ fill:none; stroke:rgba(160,124,66,.20); stroke-width:9; }
+.pl-ring .bar{ fill:none; stroke:url(#plGrad); stroke-width:9; stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
+.pl-ring-in{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  pointer-events:none;
+}
+.pl-ring-in b{
+  font-family:"Noto Serif SC",serif; font-size:22px; line-height:1.05; color:#8a6220;
+  font-variant-numeric:tabular-nums; letter-spacing:.5px;
+}
+.pl-ring-in small{ font-size:9px; color:#8a7350; letter-spacing:1.2px; margin-top:2px; }
+.pl-ring-in .em{ color:#a8382f; }
+.pl-body{ flex:1 1 190px; min-width:0; }
+.pl-kv{ display:flex; align-items:baseline; gap:6px; font-size:10.5px; color:#7d6b4e; letter-spacing:.3px; margin-bottom:5px; }
+.pl-kv b{ font-family:"Noto Serif SC",serif; font-size:15px; color:#8a6220; font-variant-numeric:tabular-nums; }
+.pl-kv b.red{ color:#a8382f; }
+.pl-tip{ font-size:10px; color:#8a7350; line-height:1.6; letter-spacing:.3px; }
+.pl-tip b{ color:#a8382f; }
+.pl-award{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.pl-amt{
+  display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(242,230,203,.95));
+  border:1px solid rgba(160,124,66,.45);
+  font-family:"Noto Serif SC",serif; font-size:12px; color:#8a6220; letter-spacing:.6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.pl-amt i{
+  width:14px;height:14px;border-radius:50%;display:grid;place-items:center;font-style:normal;
+  font-size:8px;color:#1b1408;font-family:"Noto Serif SC",serif;
+  background:radial-gradient(circle at 34% 30%,#fff3d0,#cf9f42 72%,#86601c);
+}
+.pl-btn{
+  flex:0 0 auto; min-height:42px; padding:0 20px; border-radius:11px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; letter-spacing:2px; color:#fff6e6;
+  background:linear-gradient(180deg,#b9483e,#8d2c25); border:1px solid #8d5b2c;
+  box-shadow:0 4px 12px rgba(141,44,37,.3),inset 0 1px 0 rgba(255,200,180,.4);
+}
+.pl-btn:active{ transform:translateY(1px); filter:brightness(.97); }
+.pl-btn.dim{
+  background:linear-gradient(180deg,#e9dcc0,#ddcbab); color:#9a8763; border-color:rgba(160,124,66,.4);
+  box-shadow:none; cursor:not-allowed;
+}
+
+/* 抽奖占位：签筒 */
+.pl-lot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.pl-tube{
+  width:74px; height:96px; flex:0 0 auto; position:relative;
+  border-radius:8px 8px 12px 12px;
+  background:linear-gradient(180deg,#f4e6c6,#dcc492 62%,#c2a468);
+  border:1.4px solid rgba(160,124,66,.75);
+  box-shadow:0 4px 12px rgba(120,90,40,.2),inset 0 1px 0 rgba(255,255,255,.85);
+  overflow:visible;
+}
+.pl-tube::before{
+  content:''; position:absolute; left:6px; right:6px; top:-2px; height:8px; border-radius:5px;
+  background:linear-gradient(90deg,#b9483e,#f0d59c,#b9483e); opacity:.75;
+  box-shadow:0 1px 3px rgba(120,60,40,.3);
+}
+.pl-tube::after{
+  content:''; position:absolute; left:0; right:0; top:22px; bottom:10px;
+  border-radius:4px; opacity:.5;
+  background:repeating-linear-gradient(180deg,rgba(160,124,66,.28) 0 1px,rgba(0,0,0,0) 1px 13px);
+}
+.pl-stick{
+  position:absolute; bottom:38px; width:7px; height:58px; border-radius:3px;
+  background:linear-gradient(180deg,#fdf6e4,#e3cfa4 70%,#b99a63);
+  border:1px solid rgba(160,124,66,.5);
+  box-shadow:0 1px 2px rgba(120,90,40,.25);
+}
+.pl-stick:nth-child(1){ left:19px; transform:rotate(-9deg); }
+.pl-stick:nth-child(2){ left:33px; height:64px; transform:rotate(2deg); }
+.pl-stick:nth-child(3){ left:47px; transform:rotate(10deg); height:54px; }
+.pl-stick::after{
+  content:''; position:absolute; left:1px; right:1px; top:6px; height:12px;
+  background:linear-gradient(180deg,rgba(168,56,47,.85),rgba(168,56,47,.25));
+  border-radius:2px;
+}
+.pl-lot-meta{ flex:1 1 190px; min-width:0; }
+.pl-lot-chip{
+  display:inline-flex; align-items:center; gap:5px; font-size:10px; letter-spacing:.6px;
+  color:#a8382f; border:1px dashed rgba(168,56,47,.5); background:rgba(168,56,47,.06);
+  border-radius:6px; padding:2px 7px;
+}
+.pl-lot-line{ font-size:10.5px; color:#7d6b4e; line-height:1.7; margin-top:6px; letter-spacing:.25px; }
+.pl-lot-line b{ color:#8a6220; }
+
+@media (max-width:600px){
+  .pl-crest{ width:50px; height:50px; }
+  .pl-ring{ width:96px; height:96px; }
+  .pl-btn{ width:100%; }
+  .pl-award{ width:100%; }
+}
+@media (max-height:520px){
+  .pl-ring{ width:94px; height:94px; }
+  .pl-tube{ height:84px; width:66px; }
+}
+
+/* ==================== 仙市 · 五品阶视觉标签（黄/玄/地/天/神 · 纸金朱玉） ==================== */
+.shop-card.r1{ --rar:linear-gradient(#c8b596,#8b7a5d); }
+.shop-card.r2{ --rar:linear-gradient(#8fc4b2,#2f5248); }
+.shop-card.r3{ --rar:linear-gradient(#d8a960,#7a4a22); }
+.shop-card.r4{ --rar:linear-gradient(#f0b86a,#a8382f); }
+.shop-card.r5{ --rar:linear-gradient(#f0d59c,#6a4a86); }
+.shop-card.r1 .sc-seal{ background-color:#6d6152; }
+.shop-card.r2 .sc-seal{ background-color:#3f6b5b; }
+.shop-card.r3 .sc-seal{ background-color:#8d5b2c; }
+.shop-card.r4 .sc-seal{ background-color:#a3482f; }
+.shop-card.r5 .sc-seal{ background-color:#5b3f75; }
+.sc-rar{ border-width:1px; }
+.sc-rar.r1{ color:#7d6b4e; border-color:rgba(139,122,93,.6); background:rgba(139,122,93,.10); }
+.sc-rar.r2{ color:#2f5248; border-color:rgba(47,82,72,.5);  background:rgba(47,82,72,.09); }
+.sc-rar.r3{ color:#7a4a22; border-color:rgba(122,74,34,.55); background:rgba(122,74,34,.10); }
+.sc-rar.r4{ color:#a8382f; border-color:rgba(168,56,47,.55); background:rgba(168,56,47,.09); }
+.sc-rar.r5{ color:#5b3f75; border-color:rgba(91,63,117,.55); background:rgba(91,63,117,.10); }
+.shop-card.r4 .sc-effect{ color:#a8382f; }
+.shop-card.r5 .sc-effect{ color:#5b3f75; }
+/* 天品凭证与限购 */
+.sc-credits{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+.sc-seal-need{
+  display:inline-flex; align-items:center; gap:3px; padding:0 5px; border-radius:4px;
+  font-size:8.5px; letter-spacing:.3px; color:#a8382f;
+  border:1px solid rgba(168,56,47,.45); background:rgba(168,56,47,.08);
+}
+.sc-weekcap{ font-size:8.5px; color:#a08a63; letter-spacing:.3px; }
+.sc-weekcap.full{ color:#a8382f; }
+.sc-fragleft{ font-size:8.5px; color:#2f5248; letter-spacing:.3px; }
+.sc-tier-note{
+  margin:2px 0 8px; padding:7px 10px; border-radius:9px; font-size:10px; line-height:1.65;
+  color:#7d6b4e; background:rgba(160,124,66,.07); border:1px dashed rgba(160,124,66,.32);
+}
+.sc-tier-note b{ color:#8a6220; }
 </style>
 </head>
 <body>
@@ -4498,6 +4642,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
     <div class="rail-item" onclick="openPanel('history')"><div class="ico ico-zhanji"></div><div class="txt">战绩</div></div>
     <div class="rail-item" onclick="openPanel('swordwall')"><div class="ico ico-jianqi"></div><div class="txt">剑气</div></div>
     <div class="rail-item" data-shop onclick="openPanel('shop')"><div class="ico ico-shangdian"></div><div class="txt">商店</div></div>
+    <div class="rail-item" data-pool onclick="openPanel('pool')"><div class="ico ico-jiangchi"></div><div class="txt">奖池</div></div>
   </div>
   <!-- 右侧栏 -->
   <div class="rail right">
@@ -4664,6 +4809,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
           <div class="form-group">
             <label class="form-label">选择试炼凶兽（可自定义）</label>
             <div class="difficulty-selector" id="monsterSelector"></div>
+            <div class="focus-tip">专注越多胜率越高，约 300 分钟可稳过中等关卡</div>
           </div>
           <div class="form-group">
             <label class="form-label">参战神兽（最多2只，未解锁在神兽阁查看）</label>
@@ -4835,12 +4981,15 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
         </div>
         <div class="bt-center">
           <div class="bt-round" id="roundIndicator">回合 1/15</div>
+          <div id="battleWinRate" class="wr-battle" style="display:none;"></div>
+          <div id="battleFirstStrike" class="wr-battle"></div>
           <div class="bt-vs"><i>VS</i></div>
         </div>
         <div class="bt-side foe">
           <div class="bt-plate foe">
             <b id="monsterName">朱厌</b>
             <span id="monsterRealm">妖兽</span>
+            <span id="monsterSpd" class="bt-spd-tag"></span>
             <div class="bt-foe-bars">
               <div class="hp-bar-container">
                 <div class="hp-bar monster" id="monsterHpBar" style="width:100%"></div>
@@ -4869,7 +5018,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
                 <div class="hp-text" id="playerHpText">100/100</div>
               </div>
             </div>
-            <div class="bt-attr">攻 <b id="battlePlayerAtk">--</b> · 暴 <b id="battlePlayerCrit">--</b></div>
+            <div class="bt-attr">攻 <b id="battlePlayerAtk">--</b> · 暴 <b id="battlePlayerCrit">--</b> · <span id="playerSpd"></span></div>
             <div class="status-list" id="playerStatuses"></div>
           </div>
 
@@ -4904,6 +5053,7 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
           <button class="bt-pill" id="btAutoBtn" onclick="toggleAutoBattle()">自动</button>
           <button class="bt-pill" onclick="navigate('prepare')">跳过</button>
         </div>
+        <div id="battleRuleHint">每回合双方各行动一次；使用道具/法宝同样消耗本回合行动。</div>
       </div>
 
       <!-- 结算遮罩 -->
@@ -4992,6 +5142,16 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
           </select>
         </div>
       </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">速度加成</label>
+          <input type="number" class="form-input" id="newEquipSpd" placeholder="例如：3" min="0" max="20" value="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">持续回合（消耗品，0=整场）</label>
+          <input type="number" class="form-input" id="newEquipDuration" placeholder="例如：3" min="0" max="30" value="0">
+        </div>
+      </div>
       <div class="form-group">
         <label class="form-label">特效描述（可选）</label>
         <input type="text" class="form-input" id="newEquipEffect" placeholder="例如：攻击时有几率触发剑气">
@@ -5077,6 +5237,11 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
   <!-- ========== 周目殿 ========== -->
   <div id="view-zhoumu" class="view">
     <div id="zhoumuContent"></div>
+  </div>
+
+  <!-- ========== 奖池 ========== -->
+  <div id="view-pool" class="view">
+    <div id="poolContent"></div>
   </div>
 
   <!-- ========== 副本列表页 ========== -->
@@ -5491,49 +5656,378 @@ function dailySeed(prefix, key) {
   return (h >>> 0) / 4294967296;
 }
 
+// ===== 第16项：难度标定常数（集中管理；后续 spd 先手体系替换时只改这里） =====
+var POWER_ATK_K = 1.10;          // 敌人攻击校准系数（1.0 附近，与曲线 atkK 相乘）
+// 装备补偿：敌人在基准剖面 p_bare(R) 之上按玩家战力比加压，上限 EQUIP_CAP，折算系数 EQUIP_CREDIT
+// （第16项规格「装备提供真实但受限的优势」：上限 +20%，即最多抵掉一半装备优势）
+var EQUIP_CAP = 0.40;
+// 越级惩罚参数（rho 低于 rho0 时血量按 (rho0/rho)^exp 放大）
+var POWER_UNDER = { rho0: 0.50, exp: 0.60 };
+
+// ===== 第18项：速度（出手顺序）体系 —— 全局契约，A~E 五个分支只读不改 =====
+// 字段名统一 spd；玩家 spd 只由 resolvePlayerCombat() 出，敌人 spd 只由 calcMonsterStats() 出。
+// 先手不是「谁大谁先」的断崖，而是 logistic 概率，每回合独立掷一次；高速度也不许连动/多打。
+var SPD_CFG = {
+  playerBase: 50, playerFocusRate: 0.15,      // 50 + floor(专注*0.15)
+  enemyBase: 35,  enemyR: 0.25, enemyTier: 2, // 35 + R*0.25 + tier*2
+  enemyDaily: [0.92, 1.08],
+  enemyCoef: { arena: 1.00, sect: 1.00, sectMaster: 1.10, world: 1.00, boss: 1.15, bookBoss: 1.00, map: 1.00, heartDemon: 1.00, nian: 1.00, default: 1.00 },
+  // 敌人速度：锚「同专注玩家裸速度」8+floor(mEff/60)，按 rho 给档位微差，再乘每日 ±5% 与单场扰动
+  enemyRhoStep: 3.0, enemyTierStep: 0.06,     // 裸速 + (rho-1)*3 + tier*0.06
+  enemySpdOffset: -0.2,                        // 微差基线：rho=1 时敌人略快，先手率≈50%
+  enemyDailyRange: 0.05,                      // 每日 ±5%
+  enemyBattleJitter: 1.6,                     // 单场 ±1.6：贴近同速时呈 50% 混合，不写死先后
+  clampMin: 30, clampMax: 400
+};
+function clampSpd(v){ return Math.max(SPD_CFG.clampMin, Math.min(SPD_CFG.clampMax, Math.round(v))); }
+var EQUIP_CREDIT = 0.50;
+
+// 难度手感曲线（rho = 玩家等效专注 m_eff / 所需专注 R）。
+// 注意：这是「手感/难度」系数表，不是胜负硬判定；实际每回合仍由暴击/技能/每日波动/单场扰动决定，
+// 不允许出现 m<R 必败、m≥R 必胜的死公式。表内按 rho 线性插值，两端按端点值外推。
+// 表由 300 组实测反解标定（每档独立二分 hpK 命中目标胜率），hpK 随 rho 单调↑（准备越足敌人相对越肉），
+// atkK 恒 1.0（攻击走固定反推式），越级惩罚另由 POWER_UNDER 叠加。
+var POWER_CURVE = [
+  { rho: 0.10, hpK: 1.750, atkK: 1.00 },
+  { rho: 0.40, hpK: 2.000, atkK: 1.00 },
+  { rho: 0.60, hpK: 2.450, atkK: 1.00 },
+  { rho: 0.80, hpK: 2.540, atkK: 1.00 },
+  { rho: 1.00, hpK: 2.740, atkK: 1.00 },
+  { rho: 1.20, hpK: 2.900, atkK: 1.00 },
+  { rho: 1.50, hpK: 2.930, atkK: 1.00 },
+  { rho: 1.80, hpK: 3.250, atkK: 1.00 },
+  { rho: 2.20, hpK: 3.850, atkK: 1.00 }
+];
+// 单场扰动：dailySeed 决定「同一只兽今天整体有多难」（每日固定），battleJitter 决定「这一场的手感方差」，
+// 两者不冲突。每次进入战斗（含旁路 200 次模拟的每一场）独立掷一次，±12%，不写存档、不改每日种子。
+function battleJitter(){ return 0.88 + Math.random() * 0.24; }
+
+// 满口径战力剖面：与 resolvePlayerCombat 完全同口径（入参是 R），不另写一套。
+// dps 已含暴击期望、增伤词条、连击期望；怪物锚点用它，使 A/B 两档归一。
+function combatProfileAt(minutes){
+  var pc = resolvePlayerCombat(minutes);
+  var critMult = (typeof playerCritMult === 'function') ? playerCritMult() : 2;
+  var critAvg = 1 + (pc.crit / 100) * (critMult - 1);
+  var dmgMult = 1 + ((pc.pass && pc.pass.dmgBonus) || 0);
+  var mh = ((pc.aff && pc.aff.multiHit) || 0) / 100;
+  var dps = pc.atk * critAvg * dmgMult * (1 + mh);
+  // 有效血量：并入开局护盾 + 吸血续航估算（与核心 replica 一致；regen 在本游戏回灵不回血，不计入）
+  var shield = (pc.aff && pc.aff.shield) || 0;
+  // 吸血在实战中每回合回复量很小（概率触发、上限5%生命），不折算进有效血量，避免高估生存
+  var effHp = pc.maxHp + shield;
+  // 基准剖面 = 只有专注与境界、不含任何装备（第16项规格 §2.2 的 p_bare(R)）。
+  // 敌人永远按 p_bare(R) 建，装备不进入锚点本体 —— 否则会出现「装备越强敌人越强」的空转，
+  // 低 R 关卡还会被高装玩家撑成血牛（实测 R=12 的杂役曾到 2208 血）。
+  var bareAtk = Math.floor(minutes * 1.2) + ((pc.realm && pc.realm.bonusAtk) || 0);
+  var bareHp = Math.floor(100 + minutes * 0.5) + ((pc.realm && pc.realm.bonusHp) || 0);
+  var bareDps = bareAtk * (1 + 0.15 * (critMult - 1));
+  // 装备补偿：按玩家相对基准的战力比给敌人加压力，上限 EQUIP_CAP(+20%)，
+  // 让装备提供真实但受限的优势（既不是 0 收益，也不会被全额吸收）。
+  var ratio = Math.max(0, dps / Math.max(1, bareDps) - 1);
+  var comp = 1 + Math.min(ratio, EQUIP_CAP) * EQUIP_CREDIT;
+  return { atk: pc.atk, critAvg: critAvg, dps: bareDps * comp, maxHp: pc.maxHp, effHp: bareHp * comp, crit: pc.crit, equipComp: comp };
+}
+
+// ===== 第17/18项：速度（出手顺序）体系 —— 规则照搬《宝可梦》官方回合规则 =====
+// 先制度档位：+2 必先 / +1 先制 / 0 普通 / -1 后制 / -6 最慢；招式未填 priority 视为 0
+// 能力阶级表（-6 ~ +6 速度阶级，整张照抄宝可梦设定，不做插值）：负向 2/(2+n)，正向 (2+n)/2
+// 索引 = 阶级 + 6：-6→2/8, -5→2/7, -4→2/6, -3→2/5, -2→2/4, -1→2/3, 0→2/2,
+//                  +1→3/2, +2→4/2, +3→5/2, +4→6/2, +5→7/2, +6→8/2
+var SPD_STAGE_MULTS = [
+  2/8, 2/7, 2/6, 2/5, 2/4, 2/3, 2/2,
+  3/2, 4/2, 5/2, 6/2, 7/2, 8/2
+];
+function spdStageMult(stage) {
+  stage = Math.max(-6, Math.min(6, Math.round(stage || 0)));
+  return SPD_STAGE_MULTS[stage + 6];
+}
+// 回合顺序唯一比较函数：① 先制度 priority（大者先）→ ② 速度 spd（大者先）→ ③ 完全相同则同速掷硬币
+// 全文件出手顺序只允许在此一处判定；行动过程中不得再判。
+function sortTurnOrder(a, b) {
+  var pa = a.priority || 0, pb = b.priority || 0;
+  if (pa !== pb) return pb - pa;
+  if (a.spd !== b.spd) return b.spd - a.spd;
+  return Math.random() < 0.5 ? -1 : 1;   // 同速：宝可梦掷硬币
+}
+// 麻痹：速度 ×1/2；中毒 / 灼烧不影响速度（宝可梦规则，禁止给中毒/灼烧挂速度衰减）
+function paralyzeSpeedMult(side) {
+  var b = (typeof battleState !== 'undefined') ? battleState : null;
+  if (!b || !b[side]) return 1;
+  var st = b[side].statuses || [];
+  var hasPar = st.some(function (s) { return s.type === 'paralyze' || s.type === 'stun' || s.type === 'freeze'; });
+  return hasPar ? 0.5 : 1;
+}
+// 麻痹 25% 概率无法行动（纯函数，便于自测抽样）
+function paralyzeSkipRoll() { return Math.random() < 0.25; }
+// 结算某方实际速度：基础速度 × 阶级倍率 × 麻痹减半
+function effSpdOf(side) {
+  var b = (typeof battleState !== 'undefined') ? battleState : null;
+  if (!b || !b[side]) return 0;
+  var c = b[side];
+  var base = c.spd || 0;
+  return base * spdStageMult(c.spdStage || 0) * paralyzeSpeedMult(side);
+}
+
+// 按 rho 在 POWER_CURVE 上线性插值，返回 {hpK, atkK}
+function interpPowerCurve(rho) {
+  var c = POWER_CURVE;
+  if (rho <= c[0].rho) return { hpK: c[0].hpK, atkK: c[0].atkK };
+  var last = c[c.length - 1];
+  if (rho >= last.rho) return { hpK: last.hpK, atkK: last.atkK };
+  for (var i = 0; i < c.length - 1; i++) {
+    var a = c[i], b = c[i + 1];
+    if (rho >= a.rho && rho <= b.rho) {
+      var t = (rho - a.rho) / (b.rho - a.rho);
+      return { hpK: a.hpK + (b.hpK - a.hpK) * t, atkK: a.atkK + (b.atkK - a.atkK) * t };
+    }
+  }
+  return { hpK: 1, atkK: 1 };
+}
+
+// 凶兽所需专注 R 的唯一真源：m.reqMinutes → 默认表同 id → TIER_REQ[tier]
+function reqOf(monster) {
+  if (!monster) return TIER_REQ[3] || 120;
+  if (monster.reqMinutes != null) return monster.reqMinutes;
+  if (typeof DEFAULT_MONSTERS !== 'undefined') {
+    var def = DEFAULT_MONSTERS.find(function(d){ return d.id === monster.id; });
+    if (def && def.reqMinutes != null) return def.reqMinutes;
+  }
+  return TIER_REQ[monster.tier || 3] || TIER_REQ[3];
+}
+
 // 敌人档位对应的所需专注分钟数 R
 function reqFocusFor(monster, opts) {
   opts = opts || {};
-  var tier = monster.tier || 3;
-  if (opts.reqFocus != null) return opts.reqFocus;
   switch (opts.mode) {
     case 'arena':
     case 'nian':
       return 60 + 45 * ((opts.layer || 1) - 1);
-    case 'sect':
-      return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 1.25);
+    case 'sect': {
+      // 宗门：普通关 ×1.2，宗主（rank master / opts.isMaster）×1.4；R 以本关自定义 reqFocus 为准
+      var reqOfTarget = (opts.reqFocus != null) ? opts.reqFocus : reqOf(monster);
+      var mult = (opts.isMaster || opts.rank === 'master') ? 1.4 : 1.2;
+      return Math.round(reqOfTarget * mult);
+    }
     case 'world':
-      return Math.round((TIER_REQ[tier] || TIER_REQ[3]) * 0.8);
+      return (opts.reqFocus != null) ? opts.reqFocus : Math.round(reqOf(monster) * 0.8);
     case 'boss':
-      return TIER_REQ[10] || 360;
+      return (opts.reqFocus != null) ? opts.reqFocus : (TIER_REQ[10] || 360);
     case 'bookBoss':
       return Math.max(60, opts.readReq || 60);
     default:
-      return TIER_REQ[tier] || TIER_REQ[3];
+      return reqOf(monster);
   }
 }
 
-// 动态计算凶兽实际血攻：只按「今日所需专注 R」反推
-function calcMonsterStats(monster, opts) {
+// 裸专注战力：只含专注与境界基础，不含装备定额/宝石/刻字/神兽
+function resolveBarePower(R) {
+  R = Math.max(0, R || 0);
+  var realm = getRealmInfo();
+  var atk = Math.floor(R * 1.2) + (realm.bonusAtk || 0);
+  var hp  = Math.floor(100 + R * 0.5) + (realm.bonusHp || 0);
+  return { atk: atk, maxHp: hp };
+}
+
+// 等效专注：装备/境界定额按 10:1 折算成专注，折算部分 ≤ 2m ⇒ m_eff ≤ 3m
+function effFocusMinutes(m) {
+  m = Math.max(0, m || 0);
+  var full = resolvePlayerCombat(m);
+  var bare = resolveBarePower(m);
+  var equipAtk = Math.max(0, full.atk - bare.atk);   // 装备/宝石/神兽/刻字 折算后的定额
+  var credit = Math.min(equipAtk / 10, m * 2);
+  return Math.round(m + credit);
+}
+
+// 玩家期望 DPS（与 xmWinRateCore 同口径：暴击期望 + 连击期望 + 增伤；execute 为阈值触发，不计入期望均值）
+function playerExpectedDps(pc) {
+  var critMult = (typeof playerCritMult === 'function') ? playerCritMult() : 2;
+  var critAvg = 1 + (pc.crit / 100) * (critMult - 1);
+  var mh = ((pc.aff && pc.aff.multiHit) || 0) / 100;
+  var dmgMult = 1 + ((pc.pass && pc.pass.dmgBonus) || 0);
+  var hitAvg = pc.atk * critAvg;
+  var extra = mh * pc.atk * 0.95;
+  return (hitAvg + extra) * dmgMult;
+}
+// 玩家每回合期望续航（吸血期望；regen 在本游戏回灵不回血，与 xmWinRateCore 同口径不计入；护盾为一次性吸收，不计入回合续航）
+function playerExpectedSustain(pc, dps) {
+  var ls = (pc.aff && pc.aff.lifesteal) || 0;
+  var lsPer = Math.min(Math.floor(dps * ls / 100 * 0.8), Math.floor(pc.maxHp * 0.05));
+  var regen = (pc.aff && pc.aff.regen) || 0;
+  return { lsPer: lsPer, regen: regen, perRound: lsPer };
+}
+
+// 怪物血攻（未加单场扰动的基线）：锚点为「与玩家同口径的满战力剖面」combatProfileAt(R)，
+// 难度由 POWER_CURVE 手感曲线标定；实战与 estimateWinRate 共用此基线，不许多算一遍。
+function calcMonsterBase(monster, opts) {
   opts = opts || {};
   // 没有tier属性的凶兽（心魔本体等）保留固定血量；典籍BOSS按公式重算
   if (!monster.tier && monster.maxHp && opts.mode !== 'bookBoss') {
-    return { maxHp: monster.maxHp, attack: monster.attack || 10, tierName: monster.label || '固定', targetRounds: '--' };
+    var fixedSpd = 8 + Math.floor((monster.attack || 10) / 20);
+    return { maxHp: monster.maxHp, attack: monster.attack || 10, tierName: monster.label || '固定', targetRounds: '--', spd: fixedSpd };
   }
   var tier = monster.tier || 3;
   var R = reqFocusFor(monster, opts);
-  var p = resolvePlayerCombat(R);
+  var pf = combatProfileAt(R);
+  // rho = 等效专注 / R：实战与 estimateWinRate 同源同表，不许多算一遍
+  var minutes = getTodayFocus();
+  var mEff = effFocusMinutes(minutes);
+  var rho = Math.max(0.05, Math.min(2.5, mEff / Math.max(1, R)));
+  var kp = interpPowerCurve(rho);
+  // 越级惩罚：rho 低于 POWER_UNDER.rho0 时按 (rho0/rho)^exp 追加血量惩罚。
+  // 不加这一层时，满装玩家凭装备能越过 3 倍专注门槛硬打（实测 m=10 打 R=195 擂台第4关还有 14%），
+  // 有了它才守住「10 分钟不能打 300 分钟级关卡」这条底线；仍是系数不是硬锁，只是概率被压到 5% 以下。
+  var under = 1;
+  if (rho < POWER_UNDER.rho0) under = Math.pow(POWER_UNDER.rho0 / Math.max(0.05, rho), POWER_UNDER.exp);
+  kp.hpK = kp.hpK * under;
   var rounds = opts.rounds || TIER_ROUNDS[tier] || TIER_ROUNDS[3];
   var key = monster.id || monster.name;
   var dHp = 0.92 + 0.20 * dailySeed('hp', key);
   var dAtk = 0.92 + 0.16 * dailySeed('atk', key);
   var zhoumu = 1 + ((gameState.season?.zhoumu || 1) - 1) * 0.15;
   var diffMult = (opts.diffMult != null) ? opts.diffMult : difficultyMult;
-  var maxHp = Math.floor(p.atk * (1 + Math.min(p.crit, 100) / 200) * rounds * dHp * zhoumu * diffMult * (opts.hpMult || 1));
   var atkF = opts.atkF || 1;
-  var attack = Math.max(8, Math.floor(p.maxHp * (0.85 / rounds) * dAtk * zhoumu * Math.sqrt(diffMult) * atkF * (opts.atkMult || 1)));
+  // 怪物血量 = R 分钟玩家真实 DPS × rounds × hpK（只有这一处放大，不再叠 FIRST_STRIKE）
+  // 怪物攻击 = R 分钟玩家有效血量 / rounds × 0.85（与 hpK 无关，避免「血越厚、攻击越弱」的反向补偿）
+  var maxHp = Math.floor(pf.dps * rounds * dHp * zhoumu * diffMult * (opts.hpMult || 1) * kp.hpK);
+  var attack = Math.max(8, Math.floor(pf.effHp * (0.85 / rounds) * dAtk * zhoumu * Math.sqrt(diffMult) * atkF * (opts.atkMult || 1) * POWER_ATK_K));
   var tierCfg = getTierConfig(tier);
-  return { maxHp: maxHp, attack: attack, tierName: tierCfg ? tierCfg.name : '', targetRounds: rounds };
+  // 敌人速度：锚「同专注玩家裸速度」8+floor(mEff/60)，rho 越高越敏捷，再乘每日 ±5%
+  var spdDaily = 1 - SPD_CFG.enemyDailyRange + 2 * SPD_CFG.enemyDailyRange * dailySeed('spd', key);
+  var spdBase = 8 + Math.floor(Math.min(mEff, 600) / 60) + SPD_CFG.enemySpdOffset + (rho - 1) * SPD_CFG.enemyRhoStep + tier * SPD_CFG.enemyTierStep;
+  var spd = Math.round(spdBase * spdDaily * 10) / 10;
+  return { maxHp: maxHp, attack: attack, tierName: tierCfg ? tierCfg.name : '', targetRounds: rounds, rho: rho, spd: spd };
+}
+
+// 实战入口：基线 + 单场扰动 battleJitter()（每场独立一次）。estimateWinRate 自行按场重掷。
+function calcMonsterStats(monster, opts) {
+  var b = calcMonsterBase(monster, opts);
+  var jHp = battleJitter(), jAtk = battleJitter(), jSpd = (Math.random() * 2 - 1) * SPD_CFG.enemyBattleJitter;
+  b.maxHp = Math.max(1, Math.floor(b.maxHp * jHp));
+  b.attack = Math.max(8, Math.floor(b.attack * jAtk));
+  b.spd = Math.round(((b.spd || 0) + jSpd) * 10) / 10;
+  b.jitter = { hp: jHp, atk: jAtk, spd: jSpd };
+  return b;
+}
+
+// ===== 第16项：旁路蒙特卡洛胜率预估（纯函数，不动随机种子/存档/DOM） =====
+// 逐回合复刻真实规则：玩家先手普攻 → 敌人普攻/技能；rng 由外部注入（默认 Math.random）
+function xmWinRateCore(pStat, mStat, mods, rng) {
+  mods = mods || {};
+  var pHp = pStat.hp, mMax = mStat.maxHp, mHp = mMax;
+  var pAtk = pStat.atk;
+  var crit = pStat.crit, critMult = pStat.critMult || 2;
+  var aff = pStat.aff || {}, pass = pStat.pass || {};
+  var dmgBonus = pass.dmgBonus || 0;
+  // 真打标定系数：核心只算主伤害链，实战还有顿帧、破甲时序、麻痹/闪避等细碎损耗，
+  // 用同一批真打样本（标准佩装 × 五档 × 每档≥20 场）回归出的倍率，别改小猜
+  // 真打标定：以标准佩装 × 三档（rho 0.5/1.0/1.5）× 每档 60 场真打回归，rho 越高折减越大（长盘损耗更大）
+  var DMG_CAL = 0.99 - 0.09 * Math.max(0, Math.min(mods.rho || 1, 2) - 1);
+  var execute = aff.execute || 0;
+  var multiHit = aff.multiHit || 0;
+  var lifesteal = aff.lifesteal || 0;
+  var shieldPool = aff.shield || 0;
+  var skill = mStat.skill || null;
+  var mRage = 1, mUsed = false, mCd = 0;
+  var pWeaken = 0, pPoison = 0, pPoisonDmg = 0;
+  var round = 0;
+  while (pHp > 0 && mHp > 0 && round < 300) {
+    round++;
+    // —— 玩家先手普攻 ——
+    var atk = pAtk;
+    if (pWeaken > 0) atk = Math.floor(atk * 0.7);
+    var critHit = rng() * 100 < crit;
+    var dmg = Math.floor(atk * (critHit ? critMult : 1) * (0.9 + rng() * 0.2));
+    if (dmgBonus > 0) dmg = Math.floor(dmg * (1 + dmgBonus));
+    if (multiHit > 0 && rng() * 100 < multiHit) dmg += Math.floor(atk * (0.9 + rng() * 0.2));
+    if (execute > 0 && dmg > 0 && mHp / mMax <= execute / 100) dmg = Math.floor(dmg * 1.5);
+    dmg = Math.floor(dmg * DMG_CAL);
+    mHp = Math.max(0, mHp - dmg);
+    // 吸血词条：概率回复伤害 ×0.8，上限自身生命 5%
+    if (lifesteal > 0 && dmg > 0 && rng() * 100 < lifesteal) {
+      var lh = Math.min(Math.floor(dmg * lifesteal / 100 * 0.8), Math.floor(pHp * 0.05));
+      pHp = Math.min(pStat.hp, pHp + lh);
+    }
+    if (mHp <= 0) return true;
+    // —— 敌人行动 ——
+    var action = null;
+    if (skill) {
+      if (skill.triggerHp !== undefined) {
+        if (!mUsed && mHp / mMax <= skill.triggerHp) { mUsed = true; action = skill; }
+      } else if (skill.cooldown) {
+        if (mCd <= 0) { mCd = skill.cooldown; action = skill; } else mCd--;
+      }
+    }
+    var mAtkNow = mRage > 1 ? Math.floor(mStat.attack * mRage) : mStat.attack;
+    var absorb = function(raw) {
+      if (shieldPool > 0) {
+        if (shieldPool >= raw) { shieldPool -= raw; return 0; }
+        var rem = raw - shieldPool; shieldPool = 0; return rem;
+      }
+      return raw;
+    };
+    if (action) {
+      if (action.type === 'enrage') {
+        mRage = action.atkMult || 1.5;
+      } else if (action.type === 'lifesteal') {
+        mHp = Math.min(mMax, mHp + Math.floor(mMax * (action.healPct || 0.08)));
+      } else if (action.type === 'heavy') {
+        var hd = absorb(Math.floor(mAtkNow * (action.mult || 1.7) * (0.9 + rng() * 0.2)));
+        pHp = Math.max(0, pHp - hd);
+      } else if (action.type === 'weaken') {
+        pWeaken = action.duration || 3;
+      } else if (action.type === 'confuse') {
+        // 混沌：真实战斗中玩家概率跳过本回合，核心内按不额外扣血近似
+      } else if (action.type === 'poison') {
+        pPoison = action.poisonDuration || 5;
+        pPoisonDmg = Math.max(3, Math.floor(pHp * (action.poisonPct || 0.04)));
+      } else if (action.type === 'percentDmg') {
+        var pd = absorb(Math.floor(pHp * (action.pct || 0.1)));
+        pHp = Math.max(0, pHp - pd);
+      }
+    } else {
+      var bd = absorb(Math.floor(mAtkNow * (0.9 + rng() * 0.2)));
+      pHp = Math.max(0, pHp - bd);
+    }
+    if (pPoison > 0) { pHp -= pPoisonDmg; pPoison--; }
+    if (pWeaken > 0) pWeaken--;
+    if (pHp <= 0) return false;
+  }
+  return pHp > 0;
+}
+
+var __xmWrCache = { day: '', key: '', value: null };
+// 200 次旁路模拟取胜场率；5 分钟级缓存（key = id|R|等效专注|今日日期|diffMult）
+function estimateWinRate(monster, opts) {
+  opts = opts || {};
+  try {
+    var minutes = getTodayFocus();
+    if (minutes <= 0) return { rate: 0, runs: 0 };
+    var mEff = effFocusMinutes(minutes);
+    // 与 startBattle 完全同一组口径：玩家 = resolvePlayerCombat(effFocus)，敌人 = calcMonsterStats(同 opts)
+    var pc = resolvePlayerCombat(mEff);
+    var cs = calcMonsterStats(monster, {
+      mode: opts.mode || opts.context || 'normal', layer: opts.layer, reqFocus: opts.reqFocus, readReq: opts.readReq,
+      diffMult: opts.diffMult, atkF: opts.atkF, rounds: opts.rounds,
+      hpMult: opts.hpMult, atkMult: opts.atkMult, isMaster: opts.isMaster, rank: opts.rank
+    });
+    var R = reqFocusFor(monster, opts);
+    var key = (monster.id || monster.name || '') + '|' + R + '|' + mEff + '|' + getTodayStr() + '|' + ((opts.diffMult != null) ? opts.diffMult : difficultyMult);
+    if (__xmWrCache.day === getTodayStr() && __xmWrCache.key === key && __xmWrCache.value) return __xmWrCache.value;
+    var sk = monster.skill || (typeof MONSTER_SKILLS !== 'undefined' ? MONSTER_SKILLS[monster.id] : null) || (monster.custom ? JSON.parse(JSON.stringify(DEFAULT_MONSTER_SKILL)) : null);
+    var pStat = { atk: pc.atk, hp: pc.maxHp, crit: pc.crit, critMult: (typeof playerCritMult === 'function' ? playerCritMult() : 2), aff: pc.aff, pass: pc.pass };
+    // 敌人用「这一场真正要打的那一只」：单次 calcMonsterStats 结果固定不变，不再每跑重掷
+    var RUNS = 200, wins = 0;
+    for (var i = 0; i < RUNS; i++) {
+      // 战前展示的是「这一档敌人在 ±12% 单场波动下的期望」：每场按同一分布重掷血攻
+      var mStat = { maxHp: Math.max(1, Math.floor(cs.maxHp * battleJitter())), attack: Math.max(8, Math.floor(cs.attack * battleJitter())), skill: sk };
+      if (xmWinRateCore(pStat, mStat, { rho: cs.rho, diffMult: opts.diffMult }, Math.random)) wins++;
+    }
+    var value = { rate: Math.round(wins / RUNS * 100), runs: RUNS };
+    __xmWrCache.day = getTodayStr(); __xmWrCache.key = key; __xmWrCache.value = value;
+    return value;
+  } catch (e) {
+    return { rate: null, runs: 0, error: String((e && e.message) || e) };
+  }
 }
 const DEFAULT_MONSTERS = [
   { id:'m1', name:'朱厌',   tier:1, reqMinutes:0,   desc:'白猿凶兽，现则天下大乱', image:'https://aka.doubaocdn.com/s/tUOlUrUx0F' },
@@ -5691,6 +6185,13 @@ function loadSave() {
   gameState.categories = data?.categories || { gongfa: [], permanent: [], consumable: [] };
   gameState.equipment = data?.equipment || { gongfa: [], permanent: [], consumable: [] };
   gameState.spiritStones = (typeof data?.spiritStones === 'number') ? data.spiritStones : 150;
+  /* 奖池领赏记录 + 商店天品「周额度」（旧存档无这两个字段 → 安全默认，不崩档） */
+  gameState.poolClaimed = (data && data.poolClaimed && typeof data.poolClaimed === 'object')
+    ? { date: String(data.poolClaimed.date || ''), n: Number(data.poolClaimed.n || 0) }
+    : { date: '', n: 0 };
+  gameState.shopWeek = (data && data.shopWeek && typeof data.shopWeek === 'object')
+    ? { key: String(data.shopWeek.key || ''), tian: Number(data.shopWeek.tian || 0) }
+    : { key: '', tian: 0 };
   gameState.monsters = data?.monsters || [];
   // 旧存档兼容：给没有tier的凶兽自动分配强度等级
   gameState.monsters.forEach(function(m) {
@@ -5865,7 +6366,7 @@ function loadSave() {
         { id: genId(), name: '幽冥冷火', type:'permanent', categoryId:'cat_fire', power:30, crit:3, effect:'异火附体，攻击灼烧敌人', affixes:[{type:'burn',value:30}], createdAt:Date.now() },
       ],
       consumable: [
-        { id: genId(), name: '凝神符箓', type:'consumable', categoryId:'cat_talisman', power:40, crit:10, effect:'一次性符箓，激发后战力暴涨', affixes:[{type:'regen',value:8},{type:'shield',value:50}], createdAt:Date.now() },
+        { id: genId(), name: '凝神符箓', type:'consumable', categoryId:'cat_talisman', power:40, crit:10, priority:1, effect:'一次性符箓，激发后战力暴涨，先制出手', affixes:[{type:'regen',value:8},{type:'shield',value:50}], createdAt:Date.now() },
         { id: genId(), name: '大力丹', type:'consumable', categoryId:'cat_pill', power:50, crit:0, effect:'一次性丹药，短时大幅提升攻击', affixes:[{type:'lifesteal',value:12},{type:'execute',value:15}], createdAt:Date.now() },
       ],
     };
@@ -6054,7 +6555,7 @@ function navigate(view) {
   if (fp && fp.style.display === 'block') fp.style.display = 'none';
   // 切换页面时关闭编辑弹层（内嵌表单已改为 xmSheet 全屏弹层）
   if (window.xmSheet && xmSheet.isOpen()) xmSheet.close();
-  ['createBookForm','createFolderForm','monsterForm','addEquipForm','realmEditorHome','pasteImportArea','carveForm'].forEach(function(fid) {
+  ['createBookForm','createFolderForm','monsterForm','addEquipForm','realmEditorHome','pasteImportArea','carveForm','beastForm'].forEach(function(fid) {
     var el = document.getElementById(fid);
     if (el) el.style.display = 'none';
   });
@@ -6076,6 +6577,7 @@ function navigate(view) {
   if (view === 'sect-detail') { if (currentSectId) showSectDetail(currentSectId); }
   if (view === 'arena') renderArena();
   if (view === 'zhoumu') renderZhoumu();
+  if (view === 'pool' && typeof renderPool === 'function') renderPool();
   if (view === 'adventure') renderAdventureMap();
   if (view === 'dungeon') renderDungeonList();
   if (view === 'dungeon-folder') renderDungeonFolder();
@@ -6610,16 +7112,6 @@ document.addEventListener('click', (e) => {
   const selectMonsterBtn = e.target.closest('[data-action="select-monster"]');
   if (selectMonsterBtn) {
     var mid = selectMonsterBtn.dataset.monsterId;
-    var mObj = gameState.monsters.find(function(x){ return x.id === mid; });
-    if (mObj && !isMonsterUnlocked(mObj)) {
-      var reqMin = mObj.reqMinutes;
-      if (reqMin === undefined || reqMin === null) {
-        var defM2 = DEFAULT_MONSTERS.find(function(d){ return d.id === mObj.id; });
-        reqMin = defM2 ? (defM2.reqMinutes || 0) : 0;
-      }
-      showToast('今日专注不足' + reqMin + '分钟，暂无法挑战' + mObj.name, 'error');
-      return;
-    }
     document.querySelectorAll('[data-action="select-monster"]').forEach(b => b.classList.remove('active'));
     selectMonsterBtn.classList.add('active');
     prepareState.selectedMonsterId = mid;
@@ -6843,10 +7335,10 @@ function parsePassives(usedEquips) {
 // 功法 → 神通（按分类与名称推导）
 // 功法神通配置（可自定义，持久化保存）
 var GONGFA_SKILL_CONFIG = {
-  heal:     { name:'归元', cost:35, dmgMult:0.8, healPct:0.05, cooldown:4 },
-  slash:    { name:'破军', cost:45, dmgMult:1.8, critBonus:15, cooldown:0 },
-  multihit: { name:'残影', cost:40, dmgMult:1.1, hits:2, cooldown:0 },
-  burst:    { name:'乾坤', cost:45, dmgMult:1.5, burnChance:0.15, cooldown:0 },
+  heal:     { name:'归元', cost:35, dmgMult:0.8, healPct:0.05, cooldown:4, priority:0 },
+  slash:    { name:'破军', cost:45, dmgMult:1.8, critBonus:15, cooldown:0, priority:0 },
+  multihit: { name:'残影', cost:40, dmgMult:1.1, hits:2, cooldown:0, priority:1 },
+  burst:    { name:'乾坤', cost:45, dmgMult:1.5, burnChance:0.15, cooldown:0, priority:0 },
 };
 // ========== 属性效果配置 ==========
 var ELEMENT_EFFECTS = {
@@ -6908,6 +7400,7 @@ function buildGongfaSkills() {
     var cfg = GONGFA_SKILL_CONFIG[type];
     skills.push({ type:type, name: eq.name + '·' + cfg.name, cost:cfg.cost, dmgMult:cfg.dmgMult,
       healPct:cfg.healPct, critBonus:cfg.critBonus, hits:cfg.hits, burnChance:cfg.burnChance,
+      priority:cfg.priority || 0,
       element: eq.element || '', desc: skillDesc(type) });
   });
   return skills.slice(0, 3);
@@ -6922,9 +7415,13 @@ function renderGongfaSkillConfig() {
     else if (key === 'slash') special = '<span style="font-size:11px;color:var(--text-dim);">暴击+%(上限30)</span><input type="number" min="0" max="30" value="' + cfg.critBonus + '" onchange="GONGFA_SKILL_CONFIG.' + key + '.critBonus=Math.min(30,parseInt(this.value)||0);saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">';
     else if (key === 'multihit') special = '<span style="font-size:11px;color:var(--text-dim);">连击数(上限3)</span><input type="number" min="1" max="3" value="' + cfg.hits + '" onchange="GONGFA_SKILL_CONFIG.' + key + '.hits=Math.min(3,parseInt(this.value)||1);saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">';
     else if (key === 'burst') special = '<span style="font-size:11px;color:var(--text-dim);">灼烧%(上限30)</span><input type="number" min="0" max="30" value="' + Math.round(cfg.burnChance*100) + '" onchange="GONGFA_SKILL_CONFIG.' + key + '.burnChance=Math.min(30,(parseInt(this.value)||0))/100;saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">';
+    var priOpts = [-6,-1,0,1,2].map(function(p){
+      return '<option value="'+p+'"'+((cfg.priority||0)===p?' selected':'')+'>'+(p>0?'+':'')+p+'</option>';
+    }).join('');
     return '<div class="skill-config-row"><span class="skill-name">' + cfg.name + '</span><span class="skill-desc">' + skillDesc(key) + '</span>' +
       '<span style="font-size:11px;color:var(--text-dim);">耗灵</span><input type="number" min="0" max="100" value="' + cfg.cost + '" onchange="GONGFA_SKILL_CONFIG.' + key + '.cost=parseInt(this.value)||0;saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">' +
       '<span style="font-size:11px;color:var(--text-dim);">伤害×</span><input type="number" step="0.1" min="0" value="' + cfg.dmgMult + '" onchange="GONGFA_SKILL_CONFIG.' + key + '.dmgMult=parseFloat(this.value)||0;saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">' +
+      '<span style="font-size:11px;color:var(--text-dim);">先制度</span><select onchange="GONGFA_SKILL_CONFIG.' + key + '.priority=parseInt(this.value)||0;saveGongfaConfig();renderGongfaSkillConfig();updatePreview();">' + priOpts + '</select>' +
       special + '</div>';
   }).join('');
   container.innerHTML = rows;
@@ -7758,16 +8255,15 @@ function resetTimer() {
 }
 // 正计时暂停不记录，重置时才记录本次专注时长
 
-// ========== 凶兽专注门槛 ==========
+// ========== 凶兽专注门槛（第16项：取消硬门票，仅作信息态） ==========
+// 保留函数名与签名：永远可挑战，不再拦截；是否达标由 isMonsterAtReq 给信息标签
 function isMonsterUnlocked(m) {
-  var req = m.reqMinutes;
-  if (req === undefined || req === null) {
-    var def = DEFAULT_MONSTERS.find(function(d){ return d.id === m.id; });
-    req = def ? (def.reqMinutes || 0) : 0;
-  }
-  return getTodayFocus() >= req;
+  return true;
 }
-// 覆盖 renderMonsterSelector 加锁定显示
+function isMonsterAtReq(m) {
+  return getTodayFocus() >= reqOf(m);
+}
+// 覆盖 renderMonsterSelector：信息态标签（今日 X / 需 Y）+ 胜率预估，不阻止点击
 var origRenderMonsterSelector = renderMonsterSelector;
 renderMonsterSelector = function() {
   var container = document.getElementById('monsterSelector');
@@ -7775,34 +8271,40 @@ renderMonsterSelector = function() {
   var groupId = gameState.currentGroup || 'shanhai';
   var group = (gameState.monsterGroups || []).find(function(g){ return g.id === groupId; });
   var list = group ? gameState.monsters.filter(function(m){ return group.monsterIds.indexOf(m.id) >= 0; }) : gameState.monsters;
+  var todayFocus = getTodayFocus();
+  var todayD = getTodayStr();
   var html = list.map(function(m) {
-    var unlocked = isMonsterUnlocked(m);
-    var req = m.reqMinutes;
-    if (req === undefined || req === null) {
-      var defM = DEFAULT_MONSTERS.find(function(d){ return d.id === m.id; });
-      req = defM ? (defM.reqMinutes || 0) : 0;
-    }
-    var lockHtml = unlocked ? '' : '<div class="monster-lock-overlay">需专注' + req + '分钟</div>';
-    // 今日挑战次数
-    var todayD = getTodayStr();
+    var req = reqOf(m);
+    var atReq = todayFocus >= req;
     var todayCnt = (gameState.dailyMonsterKills && gameState.dailyMonsterKills.date === todayD && gameState.dailyMonsterKills.kills[m.id]) ? gameState.dailyMonsterKills.kills[m.id] : 0;
     var cntHtml = '<span style="font-size:10px;color:' + (todayCnt >= 2 ? '#ff6b6b' : '#d4af37') + ';margin-left:4px;">今日' + todayCnt + '/2</span>';
     var imgHtml = m.image
       ? '<img src="' + m.image + '" style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;display:block;margin:0 auto;" onerror="this.style.display=\'none\'">'
       : '<div style="width:56px;height:56px;border-radius:8px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;margin:0 auto;">🐾</div>';
-    if (todayCnt >= 2) lockHtml = '<div class="monster-lock-overlay">今日已挑战2次</div>';
+    // 信息标签：不足为黄「越级挑战」，达标为青「可战」；overlay 不拦截点击
+    var labelCls = atReq ? 'wr-ok' : 'wr-below';
+    var labelText = atReq ? ('今日 ' + todayFocus + ' / 需 ' + req + ' · 可战') : ('今日 ' + todayFocus + ' / 需 ' + req + ' · 越级挑战');
+    var labelHtml = '<div class="monster-lock-overlay ' + labelCls + '">' + labelText + '</div>';
+    if (todayCnt >= 2) labelHtml = '<div class="monster-lock-overlay wr-limit">今日已挑战2次</div>';
+    // 旁路胜率预估（失败则不显示筹码）
+    var wrHtml = '';
+    try {
+      var wr = estimateWinRate(m, { mode: 'default' });
+      if (wr && wr.rate != null) wrHtml = '<span class="wr-chip">预计胜率 ' + wr.rate + '%</span>';
+    } catch (e) { wrHtml = ''; }
     // 越级通关标记
     var autoCleared = gameState.autoCleared && gameState.autoCleared.date === todayD && gameState.autoCleared.ids[m.id];
     var autoHtml = autoCleared ? '<div style="font-size:9px;color:#80CBC4;font-weight:600;margin-top:2px;">⚡已越级通关</div>' : '';
-    return '<button class="diff-btn ' + (prepareState.selectedMonsterId === m.id ? 'active' : '') + (unlocked && todayCnt < 2 ? '' : ' monster-locked') + '" data-action="select-monster" data-monster-id="' + m.id + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;">' +
+    return '<button class="diff-btn monster-item ' + (prepareState.selectedMonsterId === m.id ? 'active' : '') + (todayCnt >= 2 ? ' monster-locked' : '') + '" data-action="select-monster" data-monster-id="' + m.id + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;">' +
       imgHtml +
       '<div style="flex:1;min-width:0;text-align:center;">' +
         '<div class="diff-name">' + m.name + cntHtml + '</div>' +
         '<div class="diff-stats">' + getTierConfig(m.tier || 3).name + '</div>' +
         (req > 0 ? '<div class="diff-req">需专注' + req + '分钟</div>' : '') +
+        wrHtml +
         autoHtml +
       '</div>' +
-      lockHtml +
+      labelHtml +
       '<span class="monster-edit-btn" data-action="edit-monster" data-monster-id="' + m.id + '" style="z-index:10;position:relative;" onclick="event.stopPropagation();editMonster(\'' + m.id + '\')">✎</span>' +
     '</button>';
   }).join('');
@@ -8971,6 +9473,7 @@ function renderStatuses() {
       const [name, cls] = labels[s.type];
       return `<span class="status-badge ${cls}">${name}${s.type === 'shield' ? '·' + s.value : (s.duration < 99 ? '·' + s.duration : '')}</span>`;
     }).join('');
+    el.classList.toggle('xm17-empty', statuses.length === 0);
   });
 }
 function absorbShield(side, dmg) {
@@ -9198,7 +9701,7 @@ function onNianDefeat() {
 // 整个游戏的玩家攻/血/灵力/暴击/词条/被动只在此处计算；minutes 为今日专注分钟数。
 function resolvePlayerCombat(minutes) {
   if (minutes == null) minutes = getTodayFocus();
-  var equipBonus = 0, critBonus = 0;
+  var equipBonus = 0, critBonus = 0, equipSpd = 0;
   var usedEquips = [];
   prepareState.selectedGongfa.concat(prepareState.selectedPermanent, prepareState.selectedSword || [], prepareState.selectedConsumable).forEach(function(id) {
     var eq = gameState.equipment.gongfa.concat(gameState.equipment.permanent, gameState.equipment.consumable).find(function(e) { return e.id === id; });
@@ -9211,6 +9714,7 @@ function resolvePlayerCombat(minutes) {
         equipBonus += eq.power;
         critBonus += eq.crit || 0;
       }
+      equipSpd += (eq.spd || 0) + (eq.spdPct ? Math.round((eq.spdPct || 0) / 100) : 0);
       usedEquips.push(eq);
     }
   });
@@ -9231,6 +9735,10 @@ function resolvePlayerCombat(minutes) {
   var beastBonus = getBeastBonus();
   baseAtk = Math.floor(baseAtk * (1 + beastBonus.atkMult));
   critBonus += beastBonus.critAdd;
+  // 速度（唯一真源在此计算）：8 底数 + 专注折算(≤600分钟) + 装备功法速度 + 宝石/神兽/刻字 + 境界大阶(封顶+6)
+  var realmSpd = Math.min(6, realm.idx || 0);
+  var spd = 8 + Math.floor(Math.min(minutes || 0, 600) / 60) + equipSpd
+    + (stoneBonus.spd || 0) + (beastBonus.spd || 0) + (gameState.inscriptionSpdBonus || 0) + realmSpd;
   var aff = collectAffixes(usedEquips);
   var pass = parsePassives(usedEquips);
   aff.burn = Math.max(aff.burn, Math.round(pass.burnChance * 100));
@@ -9245,7 +9753,7 @@ function resolvePlayerCombat(minutes) {
   var equipCritOnly = Math.max(0, critBonus - stoneCrit - beastCrit);
   var crit = Math.min(15 + Math.min(equipCritOnly, 20) + stoneCrit + beastCrit, 100);
   return {
-    atk: baseAtk + equipBonus, crit: crit, maxHp: maxHp, maxSpirit: maxSpirit,
+    atk: baseAtk + equipBonus, crit: crit, maxHp: maxHp, maxSpirit: maxSpirit, spd: spd,
     aff: aff, pass: pass, equipBonus: equipBonus, usedEquips: usedEquips, realm: realm
   };
 }
@@ -9261,11 +9769,7 @@ function startBattle(monsterInput, opts) {
   }
   if (!monster) { showToast('请先选择对手', 'error'); return; }
   var skipCheck = !!opts.useRealPower;
-  // 凶兽专注门槛检查（擂台/宗门等 useRealPower 场景跳过解锁校验与每日限次）
-  if (!skipCheck && !isMonsterUnlocked(monster)) {
-    showToast('今日专注不足' + (monster.reqMinutes || 0) + '分钟，无法挑战' + monster.name, 'error');
-    return;
-  }
+  // 第16项：取消 R 硬门票（不足不再拦截）；仅保留每日限打2次与「今日专注为0」拦截
   // 每日限打2次（普通战斗）
   if (!skipCheck) {
     var today = getTodayStr();
@@ -9282,8 +9786,8 @@ function startBattle(monsterInput, opts) {
   var minutes = getTodayFocus();
   if (minutes <= 0) { showToast('今日专注时长为0，请先在试炼大殿开始专注计时', 'error'); return; }
   var note = opts.note || (document.getElementById('difficultyDesc') ? document.getElementById('difficultyDesc').value.trim() : '');
-  // 玩家战力唯一入口
-  var pc = resolvePlayerCombat(minutes);
+  // 玩家战力唯一入口：先折算等效专注 m_eff（m_eff ≤ 3m），再算完整战力
+  var pc = resolvePlayerCombat(effFocusMinutes(minutes));
   var aff = pc.aff, pass = pc.pass, usedEquips = pc.usedEquips;
   var baseAtk = pc.atk, maxHp = pc.maxHp, maxSpirit = pc.maxSpirit, finalCrit = pc.crit;
   // 动态血量系统：按所需专注 R 反推敌人血攻
@@ -9291,7 +9795,8 @@ function startBattle(monsterInput, opts) {
   var dynStats = calcMonsterStats(monster, {
     mode: statsMode, layer: opts.layer, reqFocus: opts.reqFocus, readReq: opts.readReq,
     diffMult: opts.diffMult, atkF: opts.atkF, rounds: opts.rounds,
-    hpMult: opts.hpMult, atkMult: opts.atkMult
+    hpMult: opts.hpMult, atkMult: opts.atkMult,
+    isMaster: opts.isMaster, rank: opts.rank
   });
   monster.maxHp = dynStats.maxHp;
   monster.attack = dynStats.attack;
@@ -9300,18 +9805,23 @@ function startBattle(monsterInput, opts) {
     player: {
       name: '修士', maxHp: maxHp, hp: maxHp, attack: baseAtk, crit: finalCrit,
       spirit: maxSpirit, maxSpirit: maxSpirit, statuses: [], affixes: aff, passives: pass,
+      spd: pc.spd || 0, spdStage: 0,
     },
     monster: {
       name: monster.name,
       maxHp: monster.maxHp, hp: monster.maxHp, attack: monster.attack,
-      difficulty: dynStats.tierName, monsterId: monster.id, image: monster.image, desc: monster.desc,
-      reqMinutes: monster.reqMinutes || 0,
+      difficulty: monster.difficulty || dynStats.tierName, monsterId: monster.id, image: monster.image, desc: monster.desc,
+      reqMinutes: reqOf(monster),
       statuses: [], skillUsed: false, cooldownCounter: 0,
       skill: monsterSkill,
+      spd: dynStats.spd || 0, spdStage: 0,
     },
+    sourceMonster: monster, wrOpts: opts,
     round: 0, log: [], usedEquips: usedEquips, focusMinutes: minutes, note: note,
     finished: false, result: null, awaitingAction: false,
     skillCooldowns: {},  // 技能冷却跟踪 {skillIndex: remainingTurns}
+    order: [], acted: { player: false, monster: false },   // 本回合行动顺序（beginRound 生成一次）
+    firstReason: '',
     context: opts.context || 'normal',
     isNian: opts.isNian || false,
     onWin: opts.onWin || null,
@@ -9322,6 +9832,10 @@ function startBattle(monsterInput, opts) {
   }
   battleState.skills = buildGongfaSkills();
   battleState.beastUlts = getBeastBonus().ults;
+  // 消耗品速度增益计时：duration 回合后自动清除（宝可梦式回合到期，不设永久）
+  battleState.consumableTimers = (usedEquips || []).filter(function (e) {
+    return e.type === 'consumable' && (e.spd || 0) > 0 && (e.duration || 0) > 0;
+  }).map(function (e) { return { spd: e.spd, roundsLeft: e.duration, expired: false }; });
   // 收集可用的剑（角色界面「佩剑」组中携带的剑类法宝）
   battleState.availableSwords = (window.CHAR && typeof CHAR.carriedSwords === 'function')
     ? CHAR.carriedSwords() : [];
@@ -9359,6 +9873,19 @@ function initBattleUI() {
   var namePrefix = equippedTitle ? '【' + equippedTitle + '】' : '';
   document.getElementById('playerName').textContent = namePrefix + getZhoumuStars() + ' ' + battleState.player.name;
   document.getElementById('monsterName').textContent = battleState.monster.name;
+  var mre = document.getElementById('monsterRealm');
+  if (mre) mre.textContent = battleState.monster.difficulty || '';
+  // 旁路胜率预估（estimateWinRate 抛错则隐藏该行，不报错）
+  var wrEl = document.getElementById('battleWinRate');
+  if (wrEl) {
+    try {
+      var wr = estimateWinRate(battleState.sourceMonster || battleState.monster, battleState.wrOpts || {});
+      if (wr && wr.rate != null) {
+        wrEl.textContent = '预计胜率 ' + wr.rate + '% · ' + wr.runs + ' 次模拟';
+        wrEl.style.display = '';
+      } else { wrEl.style.display = 'none'; }
+    } catch (e) { wrEl.style.display = 'none'; }
+  }
   document.getElementById('monsterImage').src = battleState.monster.image;
   // 修士自定义头像
   if (gameState.playerImage) {
@@ -9383,12 +9910,13 @@ function initBattleUI() {
   renderStatuses();
   addLog('system', `【第1回合】${battleState.monster.name}现身！${battleState.monster.desc}。试炼开始！`);
   addLog('system', '回合制战斗：挥剑无消耗，施展神通消耗灵力，凝神调息可回灵并凝出灵盾。');
+  addLog('system', '专注越多胜率越高，约 300 分钟可稳过中等关卡。');
   if (battleState.monster.skill && battleState.monster.skill.triggerHp === 1.0) {
     addLog('system', `你隐约察觉 ${battleState.monster.name} 身上弥漫着不祥的气息……`);
   }
   battleState.round = 1;
   battleState.awaitingAction = false;
-  setActionsEnabled(true);
+  beginRound();
   layoutFoeBars();
   requestAnimationFrame(layoutFoeBars);
 }
@@ -10767,7 +11295,7 @@ function spawnElementParticles() {
 function doAllSwordsAttack() {
   var p = battleState.player, m = battleState.monster;
   var swords = battleState.availableSwords || [];
-  if (swords.length < 2 || battleState.allSwordsUsed) { runMonsterTurn(); return; }
+  if (swords.length < 2 || battleState.allSwordsUsed) { actorDone('player'); return; }
   battleState.allSwordsUsed = true;
   addLog('system', '万剑齐发！' + swords.length + '把神剑同时出鞘！');
   playArrowRain(); // 箭雨特效
@@ -10779,7 +11307,7 @@ function doAllSwordsAttack() {
       if (m.hp <= 0) { finishBattle('win'); return; }
       updateHpBars();
       renderActions();
-      battleTimeouts.push(setTimeout(function() { if (!battleState.finished) runMonsterTurn(); }, 180));
+      battleTimeouts.push(setTimeout(function() { if (!battleState.finished) actorDone('player'); }, 180));
       return;
     }
     var sw = swords[swordIdx];
@@ -10826,6 +11354,43 @@ function playerAct(type, idx) {
   setActionsEnabled(false);
   const p = battleState.player, m = battleState.monster;
 
+  // 麻痹：25% 概率无法行动（宝可梦规则；中毒/灼烧不影响行动与速度）
+  var par = p.statuses.find(s => s.type === 'paralyze');
+  if (par && paralyzeSkipRoll()) {
+    addLog('system', '修士肢体麻痹，手脚僵硬，无法行动！');
+    actorDone('player');
+    return;
+  }
+  // 本次招式先制度：神通/法宝丹药可带 priority，普攻/调息为 0；先制招式可插队先打
+  var chosenPriority = 0;
+  if (type === 'skill' && battleState.skills[idx]) chosenPriority = battleState.skills[idx].priority || 0;
+  chosenPriority = chosenPriority || (battleState.pendingPriority || 0);
+  battleState.pendingPriority = chosenPriority;
+  var mPri = (m.intent && m.intent.priority) || 0;
+  if (!battleState.deferLocked) {
+    var pMove = { side: 'player', priority: chosenPriority, spd: effSpdOf('player') };
+    var mMove = { side: 'monster', priority: mPri, spd: effSpdOf('monster') };
+    var sorted = [pMove, mMove].sort(sortTurnOrder);
+    battleState.order = [sorted[0].side, sorted[1].side];
+    var f = sorted[0], s = sorted[1];
+    if (f.priority !== s.priority) {
+      battleState.firstReason = (f.side === 'player' ? '我方先制 +' : '敌方先制 +') + f.priority;
+    } else if (Math.round(f.spd) !== Math.round(s.spd)) {
+      battleState.firstReason = (f.side === 'player' ? '我方身法迅捷（速 ' : '敌方身法迅捷（速 ') + Math.round(f.spd) + '）';
+    } else {
+      battleState.firstReason = '同速掷硬币，' + (f.side === 'player' ? '我方先' : '敌方先');
+    }
+    renderFirstStrike();
+    // 定序后怪物先手：玩家动作挂起，先放怪物出手，结束后由 actorDone 补发
+    if (battleState.order[0] === 'monster') {
+      battleState.deferredAction = { type: type, idx: idx };
+      battleState.awaitingAction = true;
+      runMonsterTurn();
+      return;
+    }
+  }
+  battleState.deferLocked = false;
+
   // 混沌乱神：行动可能失效
   const confuse = p.statuses.find(s => s.type === 'confuse');
   if (confuse) {
@@ -10834,7 +11399,7 @@ function playerAct(type, idx) {
     const fail = Math.random() < (confuse.value || 0.5);
     if (fail) {
       addLog('system', '心神被混沌扰乱，修士招式涣散，白白浪费了一回合！');
-      battleTimeouts.push(setTimeout(() => { if (battleState.finished) return; runMonsterTurn(); }, 180));
+      battleTimeouts.push(setTimeout(() => { if (battleState.finished) return; actorDone('player'); }, 180));
       return;
     }
     addLog('system', '修士强定心神，挣脱了混沌迷乱！');
@@ -10933,7 +11498,7 @@ function playerAct(type, idx) {
       const playerEl = document.getElementById('playerCombatant');
       playerEl.classList.add('attacking');
       battleTimeouts.push(setTimeout(() => playerEl.classList.remove('attacking'), 500));
-      runMonsterTurn();
+      actorDone('player');
     }, 180));
     return;
   }
@@ -11019,7 +11584,7 @@ function playerAct(type, idx) {
     updateHpBars();
     renderStatuses();
     if (m.hp <= 0) { finishBattle('win'); return; }
-    battleTimeouts.push(setTimeout(() => { if (battleState.finished) return; runMonsterTurn(); }, 160));
+    battleTimeouts.push(setTimeout(() => { if (battleState.finished) return; actorDone('player'); }, 160));
     } catch(e) {
       console.warn('战斗回合异常:', e);
       battleState.awaitingAction = false;
@@ -11103,7 +11668,7 @@ function runMonsterTurn() {
   var stun = m.statuses.find(s => s.type === 'stun' || s.type === 'freeze');
   if (stun) {
     addLog('system', `${m.name} 被${stun.type === 'stun' ? '麻痹' : '冻结'}，无法行动！`);
-    battleTimeouts.push(setTimeout(() => { if (!battleState.finished) afterMonsterTurn(); }, 700));
+    battleTimeouts.push(setTimeout(() => { if (!battleState.finished) actorDone('monster'); }, 700));
     return;
   }
   const action = decideMonsterAction();
@@ -11115,7 +11680,7 @@ function runMonsterTurn() {
     battleTimeouts.push(setTimeout(() => {
       if (battleState.finished) return;
       resolveMonsterSkill(action);
-      afterMonsterTurn();
+      actorDone('monster');
     }, 700));
   } else {
     addLog('monster', pick(MONSTER_BASIC_LINES).replace('{m}', m.name));
@@ -11132,7 +11697,7 @@ function runMonsterTurn() {
       if (dodge && Math.random() < (dodge.value || 0.30)) {
         addLog('player', '修士身法迅捷，完美闪避了攻击！');
         showDamage('player', 0, false);
-        afterMonsterTurn();
+        actorDone('monster');
         return;
       }
       // 玩家减伤：减少30%伤害
@@ -11154,13 +11719,28 @@ function runMonsterTurn() {
       updateHpBars();
       addLog('monster', pick(MONSTER_BASIC_HIT).replace('{d}', dmg));
       if (p.hp <= 0) { finishBattle('lose'); return; }
-      afterMonsterTurn();
+      actorDone('monster');
     }, 700));
   }
   } catch(e) {
     console.warn('凶兽回合异常:', e);
     if (battleState && !battleState.finished) { battleState.awaitingAction = false; renderActions(); setActionsEnabled(true); }
   }
+}
+// ===== 回合状态机（宝可梦回合规则：每回合开始判一次顺序，双方各行动一次，不设连动） =====
+// 消耗品回合到期：duration 回合结束后自动清除对应速度增益
+function expireConsumableBuffs() {
+  if (!battleState || !Array.isArray(battleState.consumableTimers)) return;
+  battleState.consumableTimers.forEach(function (t) {
+    if (t.roundsLeft > 0) t.roundsLeft--;
+  });
+  var expired = battleState.consumableTimers.filter(function (t) { return t.roundsLeft <= 0 && !t.expired; });
+  expired.forEach(function (t) {
+    t.expired = true;
+    if (t.spd && battleState.player) battleState.player.spd = Math.max(0, (battleState.player.spd || 0) - t.spd);
+    addLog('system', '消耗药效已散，身法回落。');
+  });
+  battleState.consumableTimers = battleState.consumableTimers.filter(function (t) { return !t.expired; });
 }
 function afterMonsterTurn() {
   try {
@@ -11177,16 +11757,91 @@ function afterMonsterTurn() {
       if (battleState.skillCooldowns[idx] <= 0) delete battleState.skillCooldowns[idx];
     }
   });
+  expireConsumableBuffs();
   battleState.round++;
   document.getElementById('roundIndicator').textContent = `第 ${battleState.round} 回合`;
-  battleState.awaitingAction = false;
-  renderActions();
-  setActionsEnabled(true);
+  beginRound();
   } catch(e) {
     console.warn('回合结束异常:', e);
     if (battleState && !battleState.finished) { battleState.awaitingAction = false; renderActions(); setActionsEnabled(true); }
   }
 }
+// 每回合开始：生成一次行动顺序（唯一判定点），并启动首个行动方
+function beginRound() {
+  if (!battleState || battleState.finished) return;
+  battleState.acted = { player: false, monster: false };
+  battleState.pendingPriority = 0;   // 每回合先按普通招式(0)判序；玩家点先制招式时在 playerAct 内插队刷新
+  var pPriority = battleState.pendingPriority || 0;
+  var mPriority = (battleState.monster.intent && battleState.monster.intent.priority) || 0;
+  var pMove = { side: 'player', priority: pPriority, spd: effSpdOf('player') };
+  var mMove = { side: 'monster', priority: mPriority, spd: effSpdOf('monster') };
+  var sorted = [pMove, mMove].sort(sortTurnOrder);
+  battleState.order = [sorted[0].side, sorted[1].side];
+  var first = sorted[0], second = sorted[1];
+  if (first.priority !== second.priority) {
+    battleState.firstReason = (first.side === 'player' ? '我方先制 +' : '敌方先制 +') + first.priority;
+  } else if (Math.round(first.spd) !== Math.round(second.spd)) {
+    battleState.firstReason = (first.side === 'player' ? '我方身法迅捷（速 ' : '敌方身法迅捷（速 ') + Math.round(first.spd) + '）';
+  } else {
+    battleState.firstReason = '同速掷硬币，' + (first.side === 'player' ? '我方先' : '敌方先');
+  }
+  renderFirstStrike();
+  // 先不自动放怪：先把操作权交给玩家，由 playerAct 按双方先制度/速度最终定序；
+  // 若定序后怪物先手，玩家动作会被挂起，待怪物出手后补发（见 actorDone 中 deferredAction）。
+  battleState.awaitingAction = false;
+  battleState.deferredAction = null; // 若怪物先手而玩家动作被挂起，回合结束后在此记录并补发
+  battleState.deferLocked = false;
+  renderActions();
+  setActionsEnabled(true);
+}
+// 某一方行动完毕：另一方未行动则接力，双方都行动完则结束本回合
+function actorDone(actor) {
+  if (!battleState || battleState.finished) return;
+  battleState.acted[actor] = true;
+  // 怪物先手而玩家动作被挂起：怪物出手后补发玩家动作（不再重新定序，避免循环）
+  if (actor === 'monster' && battleState.deferredAction) {
+    var da = battleState.deferredAction;
+    battleState.deferredAction = null;
+    battleState.deferLocked = true;
+    battleState.awaitingAction = false;
+    renderActions();
+    setActionsEnabled(true);
+    if (da.type === 'fabao') chFabaoAct(da.idx); else playerAct(da.type, da.idx);
+    return;
+  }
+  if (!battleState.acted.player || !battleState.acted.monster) {
+    var next = battleState.order[0] === actor ? battleState.order[1] : battleState.order[0];
+    if (next === 'monster') {
+      battleState.awaitingAction = true;
+      battleTimeouts.push(setTimeout(function () { if (!battleState.finished) runMonsterTurn(); }, 160));
+    } else {
+      battleState.awaitingAction = false;
+      renderActions();
+      setActionsEnabled(true);
+    }
+  } else {
+    afterMonsterTurn();
+  }
+}
+// 刷新 HUD：先手方提示 + 双方速度值
+function renderFirstStrike() {
+  if (!battleState) return;
+  var el = document.getElementById('battleFirstStrike');
+  if (el) {
+    var first = battleState.order[0];
+    el.textContent = (first === 'player' ? '先手 · 我方' : '先手 · 敌方') + '｜' + (battleState.firstReason || '');
+    el.classList.toggle('foe-first', first === 'monster');
+    el.classList.toggle('me-first', first === 'player');
+  }
+  var ps = document.getElementById('playerSpd');
+  if (ps) ps.textContent = '速 ' + Math.round(effSpdOf('player'));
+  var ms = document.getElementById('monsterSpd');
+  if (ms) ms.textContent = '速 ' + Math.round(effSpdOf('monster'));
+}
+window.actorDone = actorDone;
+window.beginRound = beginRound;
+window.renderFirstStrike = renderFirstStrike;
+window.effSpdOf = effSpdOf;
 function finishBattle(result) {
   if (battleState.finished) return;
   // 复活丹：失败时询问（从一次性法宝里找）
@@ -12004,6 +12659,8 @@ function toggleAddForm() {
     document.getElementById('newEquipName').value = '';
     document.getElementById('newEquipPower').value = '10';
     document.getElementById('newEquipCrit').value = '0';
+    document.getElementById('newEquipSpd').value = '0';
+    document.getElementById('newEquipDuration').value = '0';
     document.getElementById('newEquipEffect').value = '';
     document.getElementById('addFormTitle').textContent = '锻造新法宝';
     document.getElementById('submitEquipBtn').textContent = '锻造完成';
@@ -12028,6 +12685,8 @@ function addEquipment() {
   const name = document.getElementById('newEquipName').value.trim();
   const power = parseInt(document.getElementById('newEquipPower').value) || 0;
   const crit = parseInt(document.getElementById('newEquipCrit').value) || 0;
+  const spd = parseInt(document.getElementById('newEquipSpd').value) || 0;
+  const duration = parseInt(document.getElementById('newEquipDuration').value) || 0;
   const effect = document.getElementById('newEquipEffect').value.trim();
   const element = document.getElementById('newEquipElement').value || '';
   const type = document.querySelector('input[name="equipType"]:checked')?.value || 'gongfa';
@@ -12050,6 +12709,8 @@ function addEquipment() {
       target.eq.name = name;
       target.eq.power = power;
       target.eq.crit = crit;
+      target.eq.spd = spd;
+      target.eq.duration = duration;
       target.eq.effect = effect;
       target.eq.element = element;
       target.eq.categoryId = categoryId;
@@ -12061,7 +12722,7 @@ function addEquipment() {
     editingEquipId = null;
   } else {
     // 新增模式
-    const eq = { id: genId(), name, type, categoryId, power, crit, effect, element: element, image: equipImageData || '', affixes: JSON.parse(JSON.stringify(editingAffixes)), createdAt: Date.now() };
+    const eq = { id: genId(), name, type, categoryId, power, crit, spd, duration, effect, element: element, image: equipImageData || '', affixes: JSON.parse(JSON.stringify(editingAffixes)), createdAt: Date.now() };
     gameState.equipment[type].push(eq);
     saveGame();
     showToast(`法宝「${name}」锻造完成`, 'success');
@@ -12106,6 +12767,8 @@ function editEquipment(id) {
   document.getElementById('newEquipName').value = eq.name;
   document.getElementById('newEquipPower').value = eq.power;
   document.getElementById('newEquipCrit').value = eq.crit;
+  document.getElementById('newEquipSpd').value = eq.spd || 0;
+  document.getElementById('newEquipDuration').value = eq.duration || 0;
   document.getElementById('newEquipEffect').value = eq.effect || '';
   document.getElementById('newEquipElement').value = eq.element || '';
   // 设置类型单选
@@ -12188,7 +12851,7 @@ function init() {
   // 同步难度按钮状态
   setDifficulty(difficultyMult);
   // 关闭所有编辑表单（防止刷新后残留）
-  var _forms = ['createBookForm','createFolderForm','monsterForm','addEquipForm','gongfaSkillConfig','realmEditorHome','pasteImportArea','carveForm'];
+  var _forms = ['createBookForm','createFolderForm','monsterForm','addEquipForm','gongfaSkillConfig','realmEditorHome','pasteImportArea','carveForm','beastForm'];
   _forms.forEach(function(fid) {
     var el = document.getElementById(fid);
     if (el) el.style.display = 'none';
@@ -12270,16 +12933,70 @@ document.addEventListener('DOMContentLoaded', init);
 // ========== 神兽系统 ==========
 var DEFAULT_BEASTS = [
   {
-    id: 'qinglong', name: '青龙', icon: '🐉',
+    id: 'qinglong', name: '青龙', icon: '🐉', element: 'wood',
     desc: '东方木德之神，掌风雷。攻+15%，大招「龙吟」：凶兽当前血量30%雷伤。',
-    unlockText: '东方木德之神',
+    unlockText: '初始即可收服的东方木德之神',
     unlockType: 'custom', unlockValue: 0,
     unlocked: true,
     atkMult: 0.15, critAdd: 0,
     ultName: '龙吟',
     ultDesc: '引动天雷，对凶兽造成当前血量30%伤害',
-    image: '',
-    unlocked: true,
+    image: '', wins: 0, cultivation: 0, evolved: false,
+  },
+  {
+    id: 'baihu', name: '白虎', icon: '🐅', element: 'earth',
+    desc: '西方金风之神，掌杀伐。攻+12%、暴击+6%，大招「星坠」：凶兽当前血量25%金伤。',
+    unlockText: '携带青龙出战并累计胜利 5 场后收服',
+    unlockType: 'custom', unlockValue: 0,
+    unlocked: false,
+    atkMult: 0.12, critAdd: 6,
+    ultName: '星坠',
+    ultDesc: '白虎啸风，坠下碎星造成凶兽当前血量25%金伤',
+    image: '', wins: 0, cultivation: 0, evolved: false,
+  },
+  {
+    id: 'zhuque', name: '朱雀', icon: '🐦', element: 'fire',
+    desc: '南方火德之神，掌涅槃。攻+10%，大招「焚羽」：凶兽当前血量25%火伤并灼烧。',
+    unlockText: '神兽修炼累计满 150 分钟后收服',
+    unlockType: 'custom', unlockValue: 0,
+    unlocked: false,
+    atkMult: 0.10, critAdd: 0,
+    ultName: '焚羽',
+    ultDesc: '朱雀振翼，焚羽造成凶兽当前血量25%火伤',
+    image: '', wins: 0, cultivation: 0, evolved: false,
+  },
+  {
+    id: 'xuanwu', name: '玄武', icon: '🐢', element: 'water',
+    desc: '北方水德之神，掌守御。攻+8%、暴击+4%，大招「玄盾」：厚甲护体并反震凶兽。',
+    unlockText: '通关一处秘境典籍试炼后收服',
+    unlockType: 'custom', unlockValue: 0,
+    unlocked: false,
+    atkMult: 0.08, critAdd: 4,
+    ultName: '玄盾',
+    ultDesc: '玄武负山为盾，反震凶兽一次重击',
+    image: '', wins: 0, cultivation: 0, evolved: false,
+  },
+  {
+    id: 'qilin', name: '麒麟', icon: '🦄', element: 'light',
+    desc: '仁兽之首，掌祥瑞。攻+18%、暴击+8%，大招「瑞麟踏」：凶兽当前血量35%圣伤。',
+    unlockText: '神兽进化一只后收服',
+    unlockType: 'custom', unlockValue: 0,
+    unlocked: false,
+    atkMult: 0.18, critAdd: 8,
+    ultName: '瑞麟踏',
+    ultDesc: '麒麟踏云，造成凶兽当前血量35%圣伤',
+    image: '', wins: 0, cultivation: 0, evolved: false,
+  },
+  {
+    id: 'taotie', name: '饕餮', icon: '🐗', element: 'dark',
+    desc: '贪吃凶兽，掌吞噬。攻+14%，大招「吞霄」：吞去凶兽当前血量20%并回血自身。',
+    unlockText: '擂台连胜 3 层后收服',
+    unlockType: 'custom', unlockValue: 0,
+    unlocked: false,
+    atkMult: 0.14, critAdd: 0,
+    ultName: '吞霄',
+    ultDesc: '饕餮张口，吞去凶兽当前血量20%',
+    image: '', wins: 0, cultivation: 0, evolved: false,
   },
 ];
 function getDefaultBeasts() { return JSON.parse(JSON.stringify(DEFAULT_BEASTS)); }
@@ -12287,75 +13004,187 @@ function getBeastById(id) { return (gameState.beasts || []).find(function(b){ re
 function isBeastUnlocked(b) {
   return !!b.unlocked;
 }
+/* ===== 神兽阁 · 纸金朱玉表现层（数据字段沿用 gameState.beasts / activeBeasts，不改语义） ===== */
+var BEAST_PAW_IMG = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BA5qbrIZ8ofMkYxvgasckMNPn61';
+var BEAST_CULT_NEED_WINS = 20, BEAST_CULT_NEED_MIN = 300, BEAST_ACTIVE_MAX = 2;
+function beastIconKey(id) { return 'xm_beast_icon_' + id; }
+function resolveBeastIcon(b) {
+  if (!b) return { url: BEAST_PAW_IMG, kind: 'bg' };
+  var override = null;
+  try { override = localStorage.getItem(beastIconKey(b.id)); } catch (e) {}
+  if (override) return { url: override, kind: 'img' };
+  if (b.image) return { url: b.image, kind: 'img' };
+  return { url: BEAST_PAW_IMG, kind: 'bg' };
+}
+function beastCrestHtml(b) {
+  var ic = resolveBeastIcon(b);
+  if (ic.kind === 'img') {
+    return '<img class="bp-crest-img" src="' + ic.url + '" alt="" draggable="false">';
+  }
+  return '<img class="bp-crest-img" src="' + BEAST_PAW_IMG + '" alt="" draggable="false" style="opacity:.92">';
+}
+function bpEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
 function renderBeastPage() {
   var container = document.getElementById('beastContent');
   if (!container) return;
   if (!gameState.beasts) gameState.beasts = getDefaultBeasts();
-  var html = '<div class="panel" style="padding:16px;margin-bottom:16px;">';
-  html += '<div style="font-size:18px;font-weight:900;color:var(--gold-light);font-family:Noto Serif SC,serif;margin-bottom:6px;">神兽阁</div>';
-  html += '<div style="font-size:12px;color:var(--text-secondary);line-height:1.8;margin-bottom:12px;">神兽可助战，最多携带2只。每只神兽每场战斗有一次大招机会。携带战斗胜利可积累进化进度。</div>';
-  html += '<div style="font-size:12px;color:var(--jade-light);margin-bottom:12px;">当前参战：' + (gameState.activeBeasts || []).length + '/2（在「开启试炼」页选择）</div>';
-  html += '</div>';
-  html += '<div style="display:grid;grid-template-columns:1fr;gap:10px;">';
-  gameState.beasts.forEach(function(b) {
+  if (!gameState.activeBeasts) gameState.activeBeasts = [];
+
+  var total = gameState.beasts.length;
+  var unlockedList = gameState.beasts.filter(isBeastUnlocked);
+  var collected = unlockedList.length;
+  var activeCount = gameState.activeBeasts.filter(function (id) {
+    var b = getBeastById(id); return b && isBeastUnlocked(b);
+  }).length;
+  var todayCapture = Math.max(0, BEAST_ACTIVE_MAX - collected);
+
+  var h = '';
+  h += '<div class="bp-wrap">';
+
+  /* ===== 页头 hero（与周目殿同构） ===== */
+  h += '<div class="bp-hero">' +
+        '<div class="bp-hero-crest" style="background-image:url(\'' + BEAST_PAW_IMG + '\')"></div>' +
+        '<div class="bp-meta"><h2>神兽阁</h2>' +
+        '<p>收录山海灵兽助战 · 最多携带 <b>2 只</b> · 出战神兽每场战斗可用一次大招</p></div>' +
+        '<div class="bp-pills">' +
+          '<div class="bp-pill"><b>' + collected + '</b><em>已收 / 共 ' + total + '</em></div>' +
+          '<div class="bp-pill"><b class="red">' + activeCount + '</b><em>出战 / 2 位</em></div>' +
+          '<div class="bp-pill"><b class="jade">' + todayCapture + '</b><em>今日可获</em></div>' +
+        '</div>' +
+        '<div class="bp-topbtns">' +
+          '<button type="button" class="bp-round" title="返回上一层" onclick="navigate(\'home\')">←</button>' +
+          '<button type="button" class="bp-round" title="关闭" onclick="closePanel()">✕</button>' +
+        '</div></div>';
+
+  /* ===== 神兽卡列表 ===== */
+  h += '<div class="bp-list">';
+  if (!total) {
+    h += '<div class="bp-empty">阁中尚无灵兽 · 点下方「+ 新增神兽」收录第一只。</div>';
+  }
+  gameState.beasts.forEach(function (b) {
     var unlocked = isBeastUnlocked(b);
     var evolved = b.evolved || false;
     var wins = b.wins || 0;
-    var needWins = 20, needFocus = 300;
-    var canEvolve = unlocked && !evolved && wins >= needWins && (b.cultivation || 0) >= needFocus;
-    var imgHtml = b.image
-      ? '<img src="' + b.image + '" style="width:72px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0;' + (unlocked ? '' : 'filter:grayscale(1) brightness(0.4);') + ';">'
-      : '<div style="width:72px;height:72px;border-radius:10px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;' + (unlocked ? '' : 'filter:grayscale(1) brightness(0.4);') + ';">' + b.icon + '</div>';
-    html += '<div class="panel" style="padding:14px;display:flex;gap:12px;align-items:flex-start;' + (unlocked ? '' : 'opacity:0.7;') + ';">';
-    html += imgHtml;
-    html += '<div style="flex:1;min-width:0;">';
-    html += '<div style="font-size:16px;font-weight:900;color:' + (unlocked ? 'var(--gold-light)' : 'var(--text-dim)') + ';font-family:Noto Serif SC,serif;">' + b.name + (evolved ? ' <span style="font-size:11px;color:#FFD700;">·进化</span>' : '') + '</div>';
-    html += '<div style="font-size:11px;color:var(--text-secondary);line-height:1.7;margin-top:4px;">' + (unlocked ? b.desc : '🔒 ' + b.unlockText) + '</div>';
+    var cult = Math.floor(b.cultivation || 0);
+    var active = gameState.activeBeasts.indexOf(b.id) >= 0;
+    var canEvolve = unlocked && !evolved && wins >= BEAST_CULT_NEED_WINS && cult >= BEAST_CULT_NEED_MIN;
+    var cls = 'bp-card' + (unlocked ? '' : ' locked') + (active ? ' on' : '');
+
+    var atkTxt = '攻+' + Math.round((b.atkMult || 0) * 100) + '%';
+    var critTxt = '暴击+' + (b.critAdd || 0) + '%';
+    var ultTxt = b.ultName ? '大招「' + bpEsc(b.ultName) + '」' : '无大招';
+    var skillLine = atkTxt + ' · ' + critTxt + ' · ' + ultTxt;
+
+    h += '<div class="' + cls + '" data-beast-id="' + bpEsc(b.id) + '">';
+    /* 徽记 84×84 */
+    h += '<div class="bp-crest">' + beastCrestHtml(b) + '</div>';
+    /* 文字区 */
+    h += '<div class="bp-info">';
+    h += '<div class="bp-name-row"><span class="bp-name">' + bpEsc(b.name) + '</span>' +
+         (evolved ? '<span class="bp-tag evolved">已进化</span>' : '') +
+         (unlocked ? '' : '<span class="bp-tag locked-tag">未收服</span>') +
+         (active ? '<span class="bp-tag active-tag">出战中</span>' : '') +
+         '</div>';
+    h += '<div class="bp-skill">' + (unlocked ? skillLine : bpEsc(b.unlockText || '条件未达成，尚未收服')) + '</div>';
+
+    var subHtml = '';
     if (unlocked && !evolved) {
-      html += '<div style="margin-top:8px;font-size:11px;color:var(--text-secondary);">进化进度：战斗胜利 ' + wins + '/' + needWins + ' 场 · 神兽修炼 ' + Math.floor(b.cultivation || 0) + '/' + needFocus + ' 分钟</div>';
-      html += '<div style="margin-top:6px;height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;"><div style="height:100%;width:' + Math.min(100, Math.max(wins/needWins*50, ((b.cultivation||0)/needFocus)*50)) + '%;background:linear-gradient(90deg,var(--gold),var(--jade));"></div></div>';
+      var winPct = Math.min(100, wins / BEAST_CULT_NEED_WINS * 100);
+      var cultPct = Math.min(100, cult / BEAST_CULT_NEED_MIN * 100);
+      var barPct = Math.min(100, Math.max(winPct * 0.5, cultPct * 0.5));
+      h += '<div class="bp-prog-cap">进化：胜场 ' + wins + '/' + BEAST_CULT_NEED_WINS + ' · 修炼 ' + cult + '/' + BEAST_CULT_NEED_MIN + ' 分钟</div>';
+      h += '<div class="bp-prog"><i style="width:' + barPct.toFixed(1) + '%"></i></div>';
       var isCulting = beastCultTimers[b.id] && Date.now() < beastCultTimers[b.id].endTime;
-      html += isCulting
-        ? '<button class="btn btn-ghost btn-sm" style="margin-top:8px;" disabled>⏳ 修炼中 ' + formatBeastCultTime(beastCultTimers[b.id].endTime) + '</button>'
-        : '<button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="startBeastCultivation(\'' + b.id + '\')">开始修炼(50分钟)</button>';
-      html += '<button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="evolveBeast(\'' + b.id + '\')" ' + (canEvolve ? '' : 'disabled') + '>' + (canEvolve ? '进化神兽' : '需胜利20场+神兽修炼300分钟') + '</button>';
+      subHtml += '<div class="bp-sub-row">';
+      if (isCulting) {
+        subHtml += '<button type="button" class="bp-mini sm" disabled>修炼中 ' + formatBeastCultTime(beastCultTimers[b.id].endTime) + '</button>';
+      } else {
+        subHtml += '<button type="button" class="bp-mini sm" onclick="startBeastCultivation(\'' + bpEsc(b.id) + '\')">修炼 50 分钟</button>';
+      }
+      if (canEvolve) {
+        subHtml += '<button type="button" class="bp-mini sm hot" onclick="evolveBeast(\'' + bpEsc(b.id) + '\')">进化神兽</button>';
+      }
+      subHtml += '</div>';
+    } else if (unlocked && evolved) {
+      h += '<div class="bp-prog-cap">已进化 · 属性加成翻倍 · 大招强化</div>';
     }
-    if (unlocked && evolved) html += '<div style="margin-top:6px;font-size:11px;color:#FFD700;">✨ 已进化 · 属性加成翻倍 · 大招强化</div>';
+    h += subHtml;
+    h += '</div>';
+
+    /* 操作列 */
+    h += '<div class="bp-act">';
+    var mainBtn;
     if (!unlocked) {
-      html += '<button class="btn btn-ghost btn-sm" style="margin-top:6px;" onclick="unlockBeast(\'' + b.id + '\')">🔓 解锁</button>';
+      mainBtn = '<button type="button" class="bp-main" onclick="unlockBeast(\'' + bpEsc(b.id) + '\')">收服</button>';
+    } else if (active) {
+      mainBtn = '<button type="button" class="bp-main on" onclick="toggleBeast(\'' + bpEsc(b.id) + '\')">收回</button>';
+    } else {
+      mainBtn = '<button type="button" class="bp-main" onclick="toggleBeast(\'' + bpEsc(b.id) + '\')">出战</button>';
     }
-    html += '<button class="btn btn-ghost btn-sm" style="margin-top:6px;" onclick="editBeast(\'' + b.id + '\')">✎ 编辑</button>';
-    html += '</div></div>';
+    h += mainBtn;
+    h += '<div class="bp-act-row">' +
+         '<button type="button" class="bp-mini" title="编辑" onclick="editBeast(\'' + bpEsc(b.id) + '\')">✎ 编辑</button>' +
+         '<button type="button" class="bp-mini" title="更换徽记" onclick="uploadBeastIcon(\'' + bpEsc(b.id) + '\')">徽记</button>' +
+         '</div>';
+    h += '</div>';
+    h += '</div>';
   });
-  html += '</div>';
-  html += '<button class="btn btn-ghost btn-sm" style="margin-top:12px;" onclick="addBeast()">+ 新增神兽</button>';
-  html += '<div id="beastForm" style="display:none;margin-top:12px;" class="panel" style="padding:14px;">';
-  html += '<div style="font-size:15px;font-weight:900;color:var(--gold-light);margin-bottom:10px;" id="beastFormTitle">新增神兽</div>';
-  html += '<div class="form-group"><label class="form-label">名称</label><input class="form-input" id="newBeastName" placeholder="如：白虎"></div>';
-  html += '<div class="form-group"><label class="form-label">图标（emoji）</label><input class="form-input" id="newBeastIcon" placeholder="如：🐅" value="🐉"></div>';
-  html += '<div class="form-group"><label class="form-label">描述</label><input class="form-input" id="newBeastDesc" placeholder="属性与大招说明"></div>';
-  html += '<div class="form-row">';
-  html += '<div class="form-group"><label class="form-label">攻击加成%（如15）</label><input class="form-input" id="newBeastAtk" type="number" value="15"></div>';
-  html += '<div class="form-group"><label class="form-label">暴击加成%</label><input class="form-input" id="newBeastCrit" type="number" value="0"></div>';
-  html += '</div>';
-  html += '<div class="form-group"><label class="form-label">属性</label><select class="form-input" id="newBeastElement"><option value="">无属性</option><option value="light">光</option><option value="dark">暗</option><option value="fire">火</option><option value="water">水</option><option value="electric">电</option><option value="wood">木</option><option value="ice">冰</option><option value="thunder">雷</option><option value="wind">风</option><option value="earth">土</option></select></div>';
-  html += '<div class="form-group"><label class="form-label">大招名称</label><input class="form-input" id="newBeastUltName" placeholder="如：龙吟"></div>';
-  html += '<div class="form-group"><label class="form-label">大招描述</label><input class="form-input" id="newBeastUltDesc" placeholder="效果说明"></div>';
-  html += '<div class="form-group"><label class="form-label">解锁说明（文字提示，仅未解锁时显示）</label><input class="form-input" id="newBeastUnlockText" placeholder="如：累计专注3000分钟解锁"></div>';
-  html += '<div class="form-group"><label class="form-label">是否已解锁</label><select class="form-input" id="newBeastUnlocked"><option value="0">未解锁</option><option value="1">已解锁</option></select></div>';
-  html += '<div class="form-group"><label class="form-label">神兽图片（可选）</label><button class="btn btn-ghost btn-sm" onclick="uploadBeastImage()">选择图片</button><input type="hidden" id="newBeastImage" value=""><div id="beastImagePreview" style="margin-top:6px;"></div></div>';
-  html += '<button class="btn btn-primary" onclick="saveBeast()">保存神兽</button>';
-  html += '</div>';
-  container.innerHTML = html;
+  h += '</div>';
+
+  /* ===== 规则说明 ===== */
+  h += '<div class="bp-rules">';
+  h += '<div class="bp-rules-t">收服与加成规则</div>';
+  h += '<ul>' +
+        '<li><b>怎么收：</b>满足各卡标注的条件后点「收服」；携带出战的神兽随战斗胜利积累胜场与修炼时长。</li>' +
+        '<li><b>收录上限：</b>阁中可收录多只神兽，不设总数上限。</li>' +
+        '<li><b>出战位：</b>同时最多出战 <b>2 只</b>，在本页点「出战 / 收回」切换；出战神兽每场战斗有一次大招机会。</li>' +
+        '<li><b>加成生效：</b>攻击加成、暴击加成直接计入战斗面板；胜场满 ' + BEAST_CULT_NEED_WINS + ' 场且修炼满 ' + BEAST_CULT_NEED_MIN + ' 分钟可进化，进化后属性翻倍、大招强化。</li>' +
+        '</ul>';
+  h += '</div>';
+
+  /* ===== 新增神兽 ===== */
+  h += '<button type="button" class="bp-add" onclick="addBeast()">+ 新增神兽</button>';
+
+  /* ===== 编辑 / 新增表单（藏入 xmSheet 全屏弹层） ===== */
+  h += '<div id="beastForm" class="bp-form" style="display:none;">';
+  h += '<div class="panel-title" id="beastFormTitle">新增神兽</div>';
+  h += '<div class="form-group"><label class="form-label">名称</label><input class="form-input" id="newBeastName" placeholder="如：白虎"></div>';
+  h += '<div class="form-group"><label class="form-label">属性徽记代号（保留字段，不展示）</label><input class="form-input" id="newBeastIcon" placeholder="如：虎" value="龙"></div>';
+  h += '<div class="form-group"><label class="form-label">描述 / 大招说明</label><input class="form-input" id="newBeastDesc" placeholder="属性与大招说明"></div>';
+  h += '<div class="form-row">';
+  h += '<div class="form-group"><label class="form-label">攻击加成%（如15）</label><input class="form-input" id="newBeastAtk" type="number" value="15"></div>';
+  h += '<div class="form-group"><label class="form-label">暴击加成%</label><input class="form-input" id="newBeastCrit" type="number" value="0"></div>';
+  h += '</div>';
+  h += '<div class="form-group"><label class="form-label">属性</label><select class="form-input" id="newBeastElement"><option value="">无属性</option><option value="light">光</option><option value="dark">暗</option><option value="fire">火</option><option value="water">水</option><option value="electric">电</option><option value="wood">木</option><option value="ice">冰</option><option value="thunder">雷</option><option value="wind">风</option><option value="earth">土</option></select></div>';
+  h += '<div class="form-group"><label class="form-label">大招名称</label><input class="form-input" id="newBeastUltName" placeholder="如：龙吟"></div>';
+  h += '<div class="form-group"><label class="form-label">大招描述</label><input class="form-input" id="newBeastUltDesc" placeholder="效果说明"></div>';
+  h += '<div class="form-group"><label class="form-label">解锁说明（未收服时显示）</label><input class="form-input" id="newBeastUnlockText" placeholder="如：累计专注3000分钟解锁"></div>';
+  h += '<div class="form-group"><label class="form-label">是否已解锁</label><select class="form-input" id="newBeastUnlocked"><option value="0">未解锁</option><option value="1">已解锁</option></select></div>';
+  h += '<div class="form-group"><label class="form-label">神兽图片（可选，存入库内）</label>' +
+        '<button type="button" class="bp-mini" onclick="uploadBeastImage()">选择图片</button>' +
+        '<button type="button" class="bp-mini" id="beastRestoreIcon" style="margin-left:6px;" onclick="restoreBeastIcon()">恢复默认徽记</button>' +
+        '<input type="hidden" id="newBeastImage" value=""><div id="beastImagePreview" class="bp-preview"></div></div>';
+  h += '<div class="bp-form-btns"><button type="button" class="bp-mini" onclick="closeBeastForm()">取消</button>' +
+        '<button type="button" class="bp-main on" onclick="saveBeast()">保存神兽</button></div>';
+  h += '</div>';
+
+  h += '</div>';
+  container.innerHTML = h;
 }
 var editingBeastId = null;
 var beastImageData = '';
+function closeBeastForm() {
+  if (window.xmSheet && xmSheet.isOpen() && xmSheet.currentFormId() === 'beastForm') xmSheet.close();
+}
 function addBeast() {
   editingBeastId = null; beastImageData = '';
-  document.getElementById('beastForm').style.display = 'block';
   document.getElementById('beastFormTitle').textContent = '新增神兽';
   document.getElementById('newBeastName').value = '';
-  document.getElementById('newBeastIcon').value = '🐉';
+  document.getElementById('newBeastIcon').value = '龙';
   document.getElementById('newBeastDesc').value = '';
   document.getElementById('newBeastAtk').value = '15';
   document.getElementById('newBeastCrit').value = '0';
@@ -12364,15 +13193,16 @@ function addBeast() {
   document.getElementById('newBeastUnlockText').value = '';
   document.getElementById('newBeastUnlocked').value = '0';
   document.getElementById('newBeastElement').value = '';
+  document.getElementById('newBeastImage').value = '';
   document.getElementById('beastImagePreview').innerHTML = '';
+  xmSheet.open({ title: '新增神兽', formId: 'beastForm' });
 }
 function editBeast(id) {
   var b = getBeastById(id); if (!b) return;
   editingBeastId = id; beastImageData = b.image || '';
-  document.getElementById('beastForm').style.display = 'block';
   document.getElementById('beastFormTitle').textContent = '编辑神兽';
   document.getElementById('newBeastName').value = b.name;
-  document.getElementById('newBeastIcon').value = b.icon;
+  document.getElementById('newBeastIcon').value = b.icon || '龙';
   document.getElementById('newBeastDesc').value = b.desc;
   document.getElementById('newBeastAtk').value = Math.round((b.atkMult || 0) * 100);
   document.getElementById('newBeastCrit').value = b.critAdd || 0;
@@ -12383,19 +13213,76 @@ function editBeast(id) {
   document.getElementById('newBeastElement').value = b.element || '';
   document.getElementById('newBeastImage').value = b.image || '';
   document.getElementById('beastImagePreview').innerHTML = b.image ? '<img src="' + b.image + '" style="width:60px;height:60px;border-radius:8px;object-fit:cover;">' : '';
+  xmSheet.open({ title: '编辑神兽', formId: 'beastForm' });
 }
 function uploadBeastImage() {
   var input = document.createElement('input');
   input.type = 'file'; input.accept = 'image/*';
-  input.onchange = function(e) {
+  input.onchange = function (e) {
     var file = e.target.files[0]; if (!file) return;
-    compressImage(file, function(dataUrl) {
+    compressBeastIcon(file, function (dataUrl) {
       beastImageData = dataUrl;
       document.getElementById('newBeastImage').value = dataUrl;
       document.getElementById('beastImagePreview').innerHTML = '<img src="' + dataUrl + '" style="width:60px;height:60px;border-radius:8px;object-fit:cover;">';
     });
   };
   input.click();
+}
+/* 按简报：1:1 居中裁切 → 256×256 JPEG，q0.85，超限再降质，≤40KB */
+function compressBeastIcon(file, cb) {
+  var reader = new FileReader();
+  reader.onload = function (ev) {
+    var img = new Image();
+    img.onload = function () {
+      var side = 256;
+      var s = Math.min(img.width, img.height);
+      var sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+      var canvas = document.createElement('canvas');
+      canvas.width = side; canvas.height = side;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#f0e3c4';
+      ctx.fillRect(0, 0, side, side);
+      ctx.drawImage(img, sx, sy, s, s, 0, 0, side, side);
+      var q = 0.85, dataUrl = '';
+      for (var i = 0; i < 3; i++) {
+        dataUrl = canvas.toDataURL('image/jpeg', q);
+        var bytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 3 / 4);
+        if (bytes <= 40 * 1024 || i === 2) break;
+        q = q > 0.7 ? 0.7 : 0.6;
+      }
+      cb(dataUrl);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+/* 每只神兽徽记：直接写 localStorage 覆盖键，刷新后仍生效 */
+function uploadBeastIcon(id) {
+  var b = getBeastById(id); if (!b) return;
+  var input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.onchange = function (e) {
+    var file = e.target.files[0]; if (!file) return;
+    compressBeastIcon(file, function (dataUrl) {
+      try { localStorage.setItem(beastIconKey(id), dataUrl); } catch (err) { showToast('存储徽记失败', 'error'); return; }
+      renderBeastPage();
+      showToast(b.name + ' 徽记已更换', 'success');
+    });
+  };
+  input.click();
+}
+function restoreBeastIcon() {
+  var id = editingBeastId;
+  if (!id) return;
+  try { localStorage.removeItem(beastIconKey(id)); } catch (e) {}
+  var b = getBeastById(id);
+  beastImageData = '';
+  if (b) { b.image = ''; }
+  var ni = document.getElementById('newBeastImage'); if (ni) ni.value = '';
+  var pv = document.getElementById('beastImagePreview'); if (pv) pv.innerHTML = '';
+  if (window.xmSheet && xmSheet.isOpen()) xmSheet.close();
+  renderBeastPage();
+  showToast('已恢复默认徽记', 'success');
 }
 function saveBeast() {
   var name = document.getElementById('newBeastName').value.trim();
@@ -12404,7 +13291,7 @@ function saveBeast() {
   var data = {
     id: editingBeastId || ('beast_' + Date.now()),
     name: name,
-    icon: document.getElementById('newBeastIcon').value.trim() || '🐉',
+    icon: document.getElementById('newBeastIcon').value.trim() || '龙',
     desc: document.getElementById('newBeastDesc').value.trim(),
     atkMult: (parseInt(document.getElementById('newBeastAtk').value) || 0) / 100,
     critAdd: parseInt(document.getElementById('newBeastCrit').value) || 0,
@@ -12419,12 +13306,15 @@ function saveBeast() {
     cultivation: old ? (old.cultivation || 0) : 0,
   };
   if (editingBeastId) {
-    var idx = gameState.beasts.findIndex(function(b){ return b.id === editingBeastId; });
+    var idx = gameState.beasts.findIndex(function (b) { return b.id === editingBeastId; });
     if (idx >= 0) gameState.beasts[idx] = data;
   } else {
     gameState.beasts.push(data);
   }
-  saveGame(); renderBeastPage(); showToast('已保存', 'success');
+  saveGame();
+  if (window.xmSheet && xmSheet.isOpen()) xmSheet.close();
+  renderBeastPage();
+  showToast('已保存', 'success');
 }
 function evolveBeast(id) {
   var b = getBeastById(id);
@@ -12465,7 +13355,10 @@ function toggleBeast(id) {
     gameState.activeBeasts.push(id);
   }
   saveGame(); renderBeastSelector(); updatePreview();
+  var beastView = document.getElementById('view-beast');
+  if (beastView && beastView.classList.contains('active')) renderBeastPage();
 }
+window.toggleBeastActive = toggleBeast;
 function getActiveBeasts() {
   if (!gameState.activeBeasts) return [];
   return gameState.activeBeasts.map(getBeastById).filter(function(b){ return b && isBeastUnlocked(b); });
@@ -13834,8 +14727,45 @@ function deleteCurrentGroup() {
     return four;
   }
 
+  // 老存档兼容：旧格式 realm 可能是「铜皮境·后期」「金丹 前期」「铸炉·中期」等合并/脏字符串；
+  // 模糊归位到 REALM_NAMES / SUB_STAGES，关卡不丢；归位行打 _autoFixed 标记供界面展示。
+  function normalizeRealmRow(row) {
+    if (!row) return row;
+    var rawR = String(row.realm == null ? '' : row.realm).trim();
+    var rawS = String(row.sub == null ? '' : row.sub).trim();
+    var realms = (typeof REALM_NAMES !== 'undefined') ? REALM_NAMES : [];
+    var subs = (typeof SUB_STAGES !== 'undefined') ? SUB_STAGES : [];
+    // 1) 先从整串（realm 或 sub）里提取子境关键字：前期/中期/后期
+    var subHit = '';
+    subs.forEach(function (sn) { if (rawR.indexOf(sn) >= 0 || rawS.indexOf(sn) >= 0) subHit = sn; });
+    // 2) 拆境界串：分隔符 · ／ 空格 全角空格 / -
+    var realmToken = rawR.split(/[·/／\s\-]+/).filter(Boolean)[0] || rawR;
+    // 3) 境界模糊匹配：精确 → 双向包含 → 去「境」后包含
+    var realmMatch = realms.indexOf(realmToken) >= 0 ? realmToken : '';
+    if (!realmMatch) {
+      realms.forEach(function (n) {
+        if (realmToken && (n.indexOf(realmToken) >= 0 || realmToken.indexOf(n) >= 0)) realmMatch = n;
+      });
+    }
+    if (!realmMatch) {
+      var stripped = realmToken.replace(/境$/, '');
+      realms.forEach(function (n) {
+        var ns = n.replace(/境$/, '');
+        if (stripped && (ns.indexOf(stripped) >= 0 || stripped.indexOf(ns) >= 0)) realmMatch = n;
+      });
+    }
+    var finalRealm = realmMatch || realms[0] || realmToken;
+    var finalSub = subHit || (subs.indexOf(rawS) >= 0 ? rawS : '') || subs[0] || rawS;
+    row._autoFixed = (realms.length > 0 && (rawR !== finalRealm || rawS !== finalSub));
+    row._rawRealm = rawR;
+    row._rawSub = rawS;
+    row.realm = finalRealm;
+    row.sub = finalSub;
+    return row;
+  }
   function rowsToStages(rows, E, sn) {
     return rows.map(function (row, i) {
+      normalizeRealmRow(row);
       var R = REALMS[Math.min(i, 4)];
       var rk = (row.rank && RANK[row.rank]) ? row.rank : 'outer';
       var mainName = row.name || (sn + '\u00b7' + (E.titles[rk] || '守关者'));
@@ -13857,7 +14787,8 @@ function deleteCurrentGroup() {
         reqFocus: Math.max(0, parseInt(row.reqFocus, 10) || R.reqFocus),
         contrib: Math.max(10, parseInt(row.contrib, 10) || R.contrib),
         boss: hasMaster || rk === 'master',
-        entries: entries
+        entries: entries,
+        _autoFixed: !!row._autoFixed, _rawRealm: row._rawRealm, _rawSub: row._rawSub
       };
     });
   }
@@ -13947,7 +14878,7 @@ function deleteCurrentGroup() {
     var dm = DIFF[diffKeyOf(s.id)].mult;
     var hp = 0, atk = 0;
     st.entries.forEach(function (e) {
-      var cs = calcMonsterStats({ tier: st.tier, name: e.name }, { mode: 'sect', reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1 });
+      var cs = calcMonsterStats({ tier: st.tier, name: e.name }, { mode: 'sect', reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1, isMaster: e.rank === 'master', rank: e.rank });
       hp += cs.maxHp;
       atk = Math.max(atk, cs.attack);
     });
@@ -14242,8 +15173,7 @@ function deleteCurrentGroup() {
     var s = getSectorById(sdCur.sectId); if (!s) return;
     var st = stageAt(s, sdCur.stageIdx);
     if (lockedStage(s, st.idx)) { showToast('先击败第' + (st.idx - 1) + '关守关者', 'error'); return; }
-    var focus = (typeof getTodayFocus === 'function') ? getTodayFocus() : 0;
-    if (focus < st.reqFocus) { showToast('今日专注 ' + focus + ' 分钟，未达本关门槛 ' + st.reqFocus + ' 分钟', 'error'); return; }
+    // 第16项：宗门不做 R 硬锁，专注不足可越级挑战（胜负仍由概率标定）
     sdRun = { sectId: s.id, stageIdx: st.idx, ei: 0, hp: null, lastRounds: 0 };
     sdFightNext();
   };
@@ -14253,6 +15183,7 @@ function deleteCurrentGroup() {
     var st = stageAt(s, sdRun.stageIdx);
     var e = st.entries[sdRun.ei] || st.entries[0];
     var dm = DIFF[diffKeyOf(s.id)].mult;
+    var isMaster = (e.rank === 'master');
     var monster = {
       id: 'sd_' + s.id + '_' + st.idx + '_' + sdRun.ei,
       name: e.name,
@@ -14260,23 +15191,24 @@ function deleteCurrentGroup() {
       image: ICON[(RANK[e.rank] || RANK.servant).icon],
       skill: (typeof skillFromPreset === 'function' ? skillFromPreset(e.skillKey) : null),
       desc: (ELEM[planOf(s).el].quote[e.rank] || ''),
-      difficulty: st.realm + '·' + st.sub
+      difficulty: '守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label
     };
     startBattle(monster, {
       context: 'sect', mode: 'sect', useRealPower: true,
       reqFocus: st.reqFocus, diffMult: dm * (e.hpF || 1), atkF: e.atkF || 1,
+      isMaster: isMaster, rank: e.rank,
       initialPlayerHp: sdRun.hp,
       onWin: sdWin, onLose: sdLose
     });
     sdTune(st, e);
   }
 
+  // 第16项：不再覆写 battleState.monster（开战前已通过 monster.difficulty 传入）；此处仅刷新 DOM 标签
   function sdTune(st, e) {
     if (typeof battleState === 'undefined' || !battleState || !battleState.player) return;
     if (battleState.monster.name !== e.name) return;
-    battleState.monster.difficulty = st.realm + '·' + st.sub;
     var mre = document.getElementById('monsterRealm');
-    if (mre) mre.textContent = '守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label;
+    if (mre) mre.textContent = battleState.monster.difficulty || ('守关者 · ' + st.realm + st.sub + ' · ' + (RANK[e.rank] || {}).label);
     if (typeof updateHpBars === 'function') { try { updateHpBars(); } catch (er) {} }
   }
 
@@ -14483,7 +15415,8 @@ function deleteCurrentGroup() {
           realm: st.realm, sub: st.sub, place: st.place, rank: st.entries[0].rank,
           name: st.entries[0].name, tier: st.tier, rounds: st.rounds, reqFocus: st.reqFocus,
           contrib: st.contrib, skillKey: st.entries[0].skillKey,
-          withMaster: withMaster, pair: pair
+          withMaster: withMaster, pair: pair,
+          _autoFixed: !!st._autoFixed, _rawRealm: st._rawRealm, _rawSub: st._rawSub
         };
       })
     };
@@ -14513,15 +15446,29 @@ function deleteCurrentGroup() {
       var tierSel = MONSTER_TIERS.map(function (t) {
         return '<option value="' + t.tier + '"' + (t.tier === r.tier ? ' selected' : '') + '>' + t.name + '</option>';
       }).join('');
+      // 境界 / 子境：下拉枚举（REALM_NAMES / SUB_STAGES 唯一数据源）
+      var realmOpts = (typeof REALM_NAMES !== 'undefined' ? REALM_NAMES : []).map(function (n) {
+        return '<option value="' + n + '"' + (n === r.realm ? ' selected' : '') + '>' + n + '</option>';
+      }).join('');
+      var subOpts = (typeof SUB_STAGES !== 'undefined' ? SUB_STAGES : []).map(function (sn) {
+        return '<option value="' + sn + '"' + (sn === r.sub ? ' selected' : '') + '>' + sn + '</option>';
+      }).join('');
+      var realmSel = '<select onchange="sdEditField(' + i + ',\'realm\',this.value)" title="境界">' + realmOpts + '</select>';
+      var subSel = '<select onchange="sdEditField(' + i + ',\'sub\',this.value)" title="子境">' + subOpts + '</select>';
       var pairSel = '<select onchange="sdEditField(' + i + ',\'pair\',this.value)" title="本关守关人数">'
         + '<option value="1"' + (!r.pair ? ' selected' : '') + '>1人</option>'
         + '<option value="2"' + (r.pair ? ' selected' : '') + '>2人</option></select>';
       var masterCtl = (i === sdEdit.rows.length - 1)
         ? '<label class="lab" style="display:flex;gap:3px;align-items:center;white-space:nowrap"><input type="checkbox" ' + (r.withMaster ? 'checked' : '') + ' onchange="sdEditField(' + i + ',\'withMaster\',this.checked)" style="width:auto">宗主连战</label>'
         : '<span></span>';
+      var rawTxt = (r._rawRealm || '') + (r._rawSub ? ('·' + r._rawSub) : '');
+      var fixTag = r._autoFixed
+        ? '<span class="xm17-fix-tag" title="原值：' + rawTxt.replace(/"/g, '&quot;') + '">已自动归位</span>'
+        : '';
       html += '<div class="sd-erow sd-erow2">'
         + '<span class="lab">第' + (i + 1) + '关</span>'
-        + '<input type="text" value="' + (r.realm + '·' + r.sub) + '" oninput="sdEditField(' + i + ',\'realm\',this.value)" title="境界·子境（仅展示）">'
+        + realmSel
+        + subSel
         + '<input type="text" value="' + r.name + '" oninput="sdEditField(' + i + ',\'name\',this.value)" title="守关者名号">'
         + '<select onchange="sdEditField(' + i + ',\'rank\',this.value)">' + rankOpts + '</select>'
         + '<select onchange="sdEditField(' + i + ',\'skillKey\',this.value)">' + skSel + '</select>'
@@ -14531,6 +15478,7 @@ function deleteCurrentGroup() {
         + '<input type="number" min="10" step="10" value="' + r.contrib + '" oninput="sdEditField(' + i + ',\'contrib\',this.value)" title="通关基础贡献">'
         + pairSel
         + masterCtl
+        + fixTag
         + '</div>';
     });
     html += '<div class="hint" style="margin-top:8px">提示：目标回合越小，敌人气血越薄但要求更快击杀才能拿三星；「2人」为同阶双守关（末关改为宗主连战）；贡献值决定本关通关的基础收益。</div>';
@@ -14546,10 +15494,14 @@ function deleteCurrentGroup() {
   };
   window.sdEditField = function (i, k, v) {
     if (!sdEdit || !sdEdit.rows[i]) return;
+    var clearTag = function () {
+      var row = document.querySelectorAll('.sd-erow')[i];
+      if (row) { var t = row.querySelector('.xm17-fix-tag'); if (t) t.remove(); }
+    };
     if (k === 'realm') {
-      var parts = String(v).split('·');
-      sdEdit.rows[i].realm = parts[0] || '炼气';
-      sdEdit.rows[i].sub = parts[1] || '';
+      sdEdit.rows[i].realm = v; sdEdit.rows[i]._autoFixed = false; clearTag();
+    } else if (k === 'sub') {
+      sdEdit.rows[i].sub = v; sdEdit.rows[i]._autoFixed = false; clearTag();
     } else if (k === 'rounds') {
       sdEdit.rows[i].rounds = Math.max(2, Math.min(8, parseInt(v, 10) || 3));
     } else if (k === 'tier') {
@@ -14845,6 +15797,7 @@ function deleteCurrentGroup() {
     'history':['战绩录','每一次出手都算数'],
     'adventure':['冒险地图','十方秘境 · 步步危机'],
     'zhoumu':['周目殿','赛季 · 称号 · 头像'],
+    'pool':['奖池','专注得赏 · 命里有份'],
     'dungeon':['副本秘境','书卷 · 书架'],
     'swordwall':['剑气长城','刻字留名'],
     'beast':['神兽阁','五十日育灵'],
@@ -14859,7 +15812,7 @@ function deleteCurrentGroup() {
     'region':['域名详情','游历此地 · 探明此域'],
     'char':['道籍','境界 · 携带 · 今日专注']
   };
-  var WIDE = {'swordwall':1,'infinity':1,'dungeon-book':1,'sect-detail':1,'beast':1,'shop':1,'worldmap':1};
+  var WIDE = {'swordwall':1,'infinity':1,'dungeon-book':1,'sect-detail':1,'beast':1,'shop':1,'worldmap':1,'pool':1};
   var FULL = {'battle':1,'adventure':1};
 
   var layer, sheet, titleEl, subEl, bodyEl;
@@ -14944,6 +15897,9 @@ function deleteCurrentGroup() {
 
       var frag = (typeof dailyState !== 'undefined' && dailyState) ? dailyState.fragments : 0;
       if($('hudFrag')) $('hudFrag').textContent = fmtNum(frag);
+      /* 灵石：并入主 HUD 同步（原先只由商店的定时器刷，离开商店就可能滞后） */
+      if($('hudLing') && gameState) $('hudLing').textContent = fmtNum(gameState.spiritStones || 0);
+      /* 铸字石：剑壁刻字用，与灵石是两种资源，各占一格 */
       if($('hudStone')) $('hudStone').textContent = fmtNum(gameState.swordStones || 0);
       if($('hudFocus')) $('hudFocus').textContent = Math.round(tf);
       if($('hudFocus2')) $('hudFocus2').textContent = Math.round(tf);
@@ -19150,6 +20106,29 @@ function wmInjectEntry() {
     bs.awaitingAction = true;
     try { setActionsEnabled(false); } catch(e){}
 
+    // 法宝/丹药先制度：带 priority 的可插队先打；定序后怪物先手则挂起待补发
+    var fPri = (eq.priority || (f && f.priority) || 0);
+    bs.pendingPriority = fPri;
+    if (!bs.deferLocked) {
+      var mPri2 = (m.intent && m.intent.priority) || 0;
+      var pM = { side: 'player', priority: fPri, spd: effSpdOf('player') };
+      var mM = { side: 'monster', priority: mPri2, spd: effSpdOf('monster') };
+      var srt = [pM, mM].sort(sortTurnOrder);
+      bs.order = [srt[0].side, srt[1].side];
+      var f0 = srt[0], s0 = srt[1];
+      if (f0.priority !== s0.priority) bs.firstReason = (f0.side === 'player' ? '我方先制 +' : '敌方先制 +') + f0.priority;
+      else if (Math.round(f0.spd) !== Math.round(s0.spd)) bs.firstReason = (f0.side === 'player' ? '我方身法迅捷（速 ' : '敌方身法迅捷（速 ') + Math.round(f0.spd) + '）';
+      else bs.firstReason = '同速掷硬币，' + (f0.side === 'player' ? '我方先' : '敌方先');
+      renderFirstStrike();
+      if (bs.order[0] === 'monster') {
+        bs.deferredAction = { type: 'fabao', idx: idx };
+        bs.awaitingAction = true;
+        runMonsterTurn();
+        return;
+      }
+    }
+    bs.deferLocked = false;
+
     var p = bs.player, m = bs.monster;
     var el = elementOf(eq, f);
 
@@ -19212,7 +20191,7 @@ function wmInjectEntry() {
         if (m.hp <= 0) { try { finishBattle('win'); } catch(e){} return; }
         battleTimeouts.push(setTimeout(function(){
           if (!bs || bs.finished) return;
-          try { runMonsterTurn(); } catch(e){ console.warn(e); bs.awaitingAction = false; renderActions(); setActionsEnabled(true); }
+          try { actorDone('player'); } catch(e){ console.warn(e); bs.awaitingAction = false; renderActions(); setActionsEnabled(true); }
         }, 820));
       } catch(e){
         console.warn('[char] fabao act', e);
@@ -20463,7 +21442,7 @@ function wmInjectEntry() {
   var POOL = [
     { key: 'charge',   name: '蓄力重击', icon: '⚡', minTier: 2, w: 22, cd: 3, threat: 'high',
       tip: '正在蓄力，下回合倾力一击', act: '浑身煞气汇聚，声势骇人！' },
-    { key: 'combo',    name: '撕心连击', icon: '⚔', minTier: 2, w: 18, cd: 2, threat: 'mid',
+    { key: 'combo',    name: '撕心连击', icon: '⚔', minTier: 2, w: 18, cd: 2, threat: 'mid', priority: 1,
       tip: '两段扑击，第二段略轻', act: '一前一后，双爪连环掏心！' },
     { key: 'multi',    name: '三连撕咬', icon: '🗡', minTier: 3, w: 16, cd: 2, threat: 'mid',
       tip: '三连扑咬，闪避与护盾更稳', act: '身化残影，连扑三击！' },
@@ -20761,7 +21740,7 @@ function wmInjectEntry() {
     var threat = chosen.threat;
     var intent = {
       kind: chosen.key, name: chosen.name, icon: chosen.icon, threat: threat,
-      tip: chosen.tip, act: chosen.act, est: ''
+      tip: chosen.tip, act: chosen.act, est: '', priority: chosen.priority || 0
     };
     if (['charge', 'combo', 'multi', 'execute', 'drain', 'sunder', 'crush', 'soulReap', 'bloodRage', 'release', 'drainSpirit', 'summon'].indexOf(chosen.key) >= 0) {
       intent.est = estRange({ mult: multOf(chosen.key) });
@@ -20799,7 +21778,7 @@ function wmInjectEntry() {
 
   function finishMonsterTurn() {
     var b = bs(); if (!b || b.finished) return;
-    try { if (window.afterMonsterTurn) window.afterMonsterTurn(); } catch (e) { console.warn('[bx] turn', e); }
+    try { if (window.actorDone) window.actorDone('monster'); } catch (e) { console.warn('[bx] turn', e); }
     if (!bs() || bs().finished) return;
     try { planIntent(); renderIntent(); } catch (e) {}
   }
@@ -20970,6 +21949,13 @@ function wmInjectEntry() {
       var stun = findStatus('monster', 'stun') || findStatus('monster', 'freeze');
       if (stun) {
         log('system', m.name + '被' + (stun.type === 'stun' ? '麻痹' : '冻结') + '，无法行动！');
+        pushTimer(function () { finishMonsterTurn(); }, 140);
+        return;
+      }
+      // 麻痹：25% 概率无法行动（宝可梦规则）
+      var par = findStatus('monster', 'paralyze');
+      if (par && (typeof paralyzeSkipRoll === 'function' ? paralyzeSkipRoll() : Math.random() < 0.25)) {
+        log('system', m.name + '肢体麻痹，身形一滞，无法行动！');
         pushTimer(function () { finishMonsterTurn(); }, 140);
         return;
       }
@@ -22184,6 +23170,188 @@ function wmInjectEntry() {
 
 <script>
 /* ============================================================
+   奖池（左侧导航第十一栏）：每日专注奖 + 抽奖（占位）
+   —— ① 今日专注奖：今日专注满 120 分钟，领 150 灵石，每日一次
+      ② 抽奖区：先出视觉骨架（签筒空态），规则待定，不实现抽奖逻辑
+   数据：gameState.poolClaimed = { date:'YYYY-MM-DD', n:150 }
+   只加减 gameState.spiritStones，不动任何战斗/存档语义。
+   ============================================================ */
+(function(){
+  var POOL_TARGET = 120;    /* 达标分钟 */
+  var POOL_REWARD = 150;    /* 达标赏格（灵石） */
+  var RING_R = 44;          /* 环形半径（viewBox 100） */
+  var RING_C = 2 * Math.PI * RING_R;
+
+  function todayStr(){
+    return (typeof getTodayStr === 'function') ? getTodayStr()
+           : new Date().toISOString().slice(0, 10);
+  }
+  function focusMin(){
+    try { return (typeof getTodayFocus === 'function') ? (getTodayFocus() || 0) : 0; } catch (e) { return 0; }
+  }
+  function claimRec(){
+    var g = (typeof gameState !== 'undefined') ? gameState : null;
+    if (!g) return null;
+    if (!g.poolClaimed || typeof g.poolClaimed !== 'object') g.poolClaimed = { date: '', n: 0 };
+    return g.poolClaimed;
+  }
+  function isClaimed(){
+    var r = claimRec();
+    return !!(r && r.date === todayStr());
+  }
+  function ling(){
+    return (typeof gameState !== 'undefined' && gameState) ? (gameState.spiritStones || 0) : 0;
+  }
+
+  /* ---------------- 领赏 ---------------- */
+  window.poolClaim = function(){
+    if (typeof gameState === 'undefined' || !gameState) { showToast('存档未就绪', 'error'); return; }
+    if (isClaimed()) { showToast('今日赏格已领，明日零点再来', 'error'); return; }
+    var f = focusMin();
+    if (f < POOL_TARGET) {
+      showToast('今日专注 ' + f + ' / ' + POOL_TARGET + ' 分钟，尚差 ' + (POOL_TARGET - f) + ' 分钟', 'error');
+      return;
+    }
+    gameState.spiritStones = ling() + POOL_REWARD;
+    var r = claimRec();
+    r.date = todayStr(); r.n = POOL_REWARD;
+    if (typeof saveGame === 'function') saveGame();
+    var hl = document.getElementById('hudLing');
+    if (hl) hl.textContent = String(gameState.spiritStones);
+    showToast('今日专注奖：+' + POOL_REWARD + ' 灵石', 'success');
+    renderPool();
+  };
+
+  /* ---------------- 渲染 ---------------- */
+  window.renderPool = function(){
+    var host = document.getElementById('poolContent');
+    if (!host || typeof gameState === 'undefined' || !gameState) return;
+    var f = focusMin();
+    var done = isClaimed();
+    var reached = f >= POOL_TARGET;
+    var show = Math.min(f, POOL_TARGET);
+    var pct = POOL_TARGET ? Math.max(0, Math.min(100, show / POOL_TARGET * 100)) : 0;
+    var off = RING_C * (1 - pct / 100);
+    var left = Math.max(0, POOL_TARGET - f);
+
+    var stateTxt, stateCls;
+    if (done) { stateTxt = '今日已领'; stateCls = ''; }
+    else if (reached) { stateTxt = '可领 ' + POOL_REWARD; stateCls = 'red'; }
+    else { stateTxt = '还差 ' + left + ' 分'; stateCls = ''; }
+
+    var h = '';
+    h += '<div class="zm-wrap">';
+
+    /* ===== 页头（与周目殿同构） ===== */
+    h += '<div class="zm-hero">' +
+           '<div class="pl-crest"></div>' +
+           '<div class="zm-meta"><h2>奖池<span>每日一赏</span></h2>' +
+           '<p>专注满 <b>120 分钟</b>，赏 <b>150 灵石</b> · 每日一次 · 抽奖区<b>待开放</b></p></div>' +
+           '<div class="zm-pills">' +
+             '<div class="zm-pill"><b id="plPillFocus">' + f + '分</b><em>今日专注</em></div>' +
+             '<div class="zm-pill"><b class="red">' + POOL_REWARD + '</b><em>赏格灵石</em></div>' +
+             '<div class="zm-pill"><b id="plPillState" class="' + stateCls + '">' + stateTxt + '</b><em>今日状态</em></div>' +
+           '</div></div>';
+
+    /* ===== ① 今日专注奖 ===== */
+    h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">今日专注奖</span>' +
+         '<span class="zm-note">每日一次 · 次日零点重置</span></div>' +
+         '<div class="pl-row">' +
+           '<div class="pl-ring">' +
+             '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+               '<defs><linearGradient id="plGrad" x1="0" y1="0" x2="1" y2="1">' +
+                 '<stop offset="0%" stop-color="#c9a15a"/><stop offset="100%" stop-color="#a8382f"/>' +
+               '</linearGradient></defs>' +
+               '<circle class="trk" cx="50" cy="50" r="' + RING_R + '"/>' +
+               '<circle class="bar" id="plRingBar" cx="50" cy="50" r="' + RING_R + '" ' +
+                 'stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"/>' +
+             '</svg>' +
+             '<div class="pl-ring-in"><b id="plRingVal">' + show + '</b>' +
+             '<small id="plRingSub">/ ' + POOL_TARGET + ' 分钟</small></div>' +
+           '</div>' +
+           '<div class="pl-body">' +
+             '<div class="pl-kv">今日专注 <b id="plKvFocus">' + f + '</b> / ' + POOL_TARGET + ' 分钟' +
+               '<span style="margin-left:auto;color:#8a7350;">' + (reached ? '已达标' : '尚差 ' + left + ' 分') + '</span></div>' +
+             '<div class="zm-bar"><i id="plBarInline" style="width:' + pct + '%"></i></div>' +
+             '<div class="pl-tip">专注时长取「今日专注」总和：修炼计时、功法修炼、阅读、神兽修炼都算。<br>' +
+               '达标即可领 <b>150 灵石</b>，领后当日不再重复。</div>' +
+             '<div class="pl-award">' +
+               '<span class="pl-amt"><i>灵</i>+' + POOL_REWARD + '</span>' +
+               '<button class="pl-btn' + ((done || !reached) ? ' dim' : '') + '" id="plClaimBtn"' +
+                 ((done || !reached) ? ' disabled' : ' onclick="poolClaim()"') + '>' +
+                 (done ? '今日已领' : (reached ? '领取 150 灵石' : '专注 ' + left + ' 分后领取')) + '</button>' +
+             '</div>' +
+           '</div>' +
+         '</div></div>';
+
+    /* ===== ② 抽奖（占位） ===== */
+    h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">抽奖</span>' +
+         '<span class="zm-note">规则待定 · 暂不开放</span></div>' +
+         '<div class="pl-lot">' +
+           '<div class="pl-tube" aria-hidden="true"><i class="pl-stick"></i><i class="pl-stick"></i><i class="pl-stick"></i></div>' +
+           '<div class="pl-lot-meta">' +
+             '<span class="pl-lot-chip">签筒已摆好 · 待开放</span>' +
+             '<div class="pl-lot-line">抽奖的花费、签等、保底与各品阶产出比例都还没定，先留个位子。<br>' +
+             '已定死的只有一条：<b>神品不进商铺，只作通关较难关卡的赏赐</b>。</div>' +
+             '<div class="pl-award"><button class="pl-btn dim" disabled>抽一签（待开放）</button></div>' +
+           '</div>' +
+         '</div></div>';
+
+    h += '</div>';
+    host.innerHTML = h;
+  };
+
+  /* ---------------- 轻量刷新：专注计时在跑时环也跟着走 ---------------- */
+  function tick(){
+    var view = document.getElementById('view-pool');
+    if (!view || !view.classList.contains('active')) return;
+    var bar = document.getElementById('plRingBar');
+    if (!bar) return;
+    var f = focusMin();
+    var done = isClaimed();
+    var reached = f >= POOL_TARGET;
+    var show = Math.min(f, POOL_TARGET);
+    var pct = Math.max(0, Math.min(100, show / POOL_TARGET * 100));
+    bar.setAttribute('stroke-dashoffset', (RING_C * (1 - pct / 100)).toFixed(2));
+    var rv = document.getElementById('plRingVal');
+    if (rv) rv.textContent = show;
+    var kv = document.getElementById('plKvFocus');
+    if (kv) kv.textContent = f;
+    var ib = document.getElementById('plBarInline');
+    if (ib) ib.style.width = pct + '%';
+    var pf = document.getElementById('plPillFocus');
+    if (pf) pf.textContent = f + '分';
+    var ps = document.getElementById('plPillState');
+    if (ps) {
+      ps.textContent = done ? '今日已领' : (reached ? ('可领 ' + POOL_REWARD) : ('还差 ' + Math.max(0, POOL_TARGET - f) + ' 分'));
+      ps.className = (!done && reached) ? 'red' : '';
+    }
+    var btn = document.getElementById('plClaimBtn');
+    if (btn) {
+      var dis = done || !reached;
+      btn.className = 'pl-btn' + (dis ? ' dim' : '');
+      btn.disabled = dis;
+      if (dis) btn.removeAttribute('onclick');
+      else btn.setAttribute('onclick', 'poolClaim()');
+      btn.textContent = done ? '今日已领' : (reached ? '领取 ' + POOL_REWARD + ' 灵石' : '专注 ' + Math.max(0, POOL_TARGET - f) + ' 分后领取');
+    }
+  }
+
+  function boot(){
+    if (typeof gameState !== 'undefined' && gameState) {
+      if (!gameState.poolClaimed || typeof gameState.poolClaimed !== 'object') {
+        gameState.poolClaimed = { date: '', n: 0 };
+      }
+    }
+    setInterval(tick, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+<script>
+/* ============================================================
    仙市商铺（第十栏）：灵石经济 · 丹药符箓 · 心魔当铺 · 典当处
    —— 买入物品全部走现有「消耗法宝 / 永久法宝 / 修为」系统，
       不改动战斗核心逻辑，只做资源的入口与出口。
@@ -22191,51 +23359,143 @@ function wmInjectEntry() {
 (function(){
   var SHOP_ICON = 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IYCob5zjCoSVNnx407EcQSTbnUe';
 
-  /* ---------------- 货架 ---------------- */
+  /* ================= 五品阶价格天梯（唯一真源：改价只改这里） =================
+     基准日收入 ≈ 220 灵石／日：奖池 150 + 掌柜俸禄 18~50 + 战绩每胜 4 + 周结算摊日
+       黄品 40~150 灵石      （0.2~0.7 天一件）
+       玄品 200~500 灵石     （1~2.3 天一件）
+       地品 220~440 心魔碎片 （碎片日上限 60 → 3.7~7.3 天一件，不走灵石）
+       天品 3500~7500 灵石 + 周目印 ×1，每周限购 1 件（16~36 天一件）
+       神品 商铺不出现，只作通关较难关卡的赏赐（规则待设计）
+     cur  : ling=灵石 / frag=碎片 / none=不在商铺流通
+     seal : 另需周目印 1 枚
+     weekLimit: 每周限购件数（0=只受每日 limit 约束）
+     ========================================================================== */
+  var PRICE_LADDER = {
+    dailyLing: 220,
+    tiers: {
+      1: { rar:1, name:'黄品', cur:'ling', min:40,   max:150,  seal:false, weekLimit:0,
+           note:'坊市常备，攒半日钱即可' },
+      2: { rar:2, name:'玄品', cur:'ling', min:200,  max:500,  seal:false, weekLimit:0,
+           note:'一两日积蓄换一件' },
+      3: { rar:3, name:'地品', cur:'frag', min:220,  max:440,  seal:false, weekLimit:0,
+           note:'只收心魔碎片，约四到七日一件' },
+      4: { rar:4, name:'天品', cur:'ling', min:3500, max:7500, seal:true,  weekLimit:1,
+           note:'灵石 + 周目印一枚，每周一件' },
+      5: { rar:5, name:'神品', cur:'none', min:0,    max:0,    seal:false, weekLimit:0, soldInShop:false,
+           note:'不入商铺，唯通关可得' }
+    },
+    /* 单品定价（数字落在这里；改一件价格 = 改这一行） */
+    price: {
+      dan_bigu:40, dan_huichun:60, cai_lingsha:150,
+      dan_jifeng:60, fu_shenfa:260,
+      dan_juqi:200, dan_tiegu:240, fu_jingang:250, fu_jifeng:280, fu_pojun:320,
+      cai_yaodan:380, cai_hantie:470,
+      fu_tianlei:280, zhen_yujian:380, cai_xuanyu:420, dan_xisui:440,
+      zhen_baibao:3800
+    }
+  };
+  window.xmPriceLadder = PRICE_LADDER;   /* 备查：调价/做表时可见 */
+
+  function tierCfg(rar){
+    return PRICE_LADDER.tiers[rar] || PRICE_LADDER.tiers[2];
+  }
+  /* 价格 = 单品定价（缺省回落商品自带 price），再夹到本档区间 */
+  function ladderPrice(it){
+    var t = tierCfg(it.rar || 2);
+    var p = (PRICE_LADDER.price && Object.prototype.hasOwnProperty.call(PRICE_LADDER.price, it.id))
+              ? PRICE_LADDER.price[it.id] : (it.price || 0);
+    p = Math.round(p);
+    if (t.min || t.max) p = Math.max(t.min, Math.min(t.max, p));
+    return p;
+  }
+
+  /* ---------------- 周维度：天品每周限购（跟存档走，翻周自动清零） ---------------- */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function mondayKey(){
+    var d = new Date(); d.setHours(0,0,0,0);
+    var wd = (d.getDay() + 6) % 7;              /* 周一=0 */
+    d.setDate(d.getDate() - wd);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function shopWeek(){
+    if (typeof gameState === 'undefined' || !gameState) return { key: mondayKey(), tian: 0 };
+    var w = gameState.shopWeek;
+    if (!w || typeof w !== 'object' || w.key !== mondayKey()) {
+      /* 翻周清零；同周则保留 */
+      gameState.shopWeek = { key: mondayKey(), tian: (w && w.key === mondayKey()) ? (w.tian || 0) : 0 };
+      w = gameState.shopWeek;
+    }
+    if (typeof w.tian !== 'number') w.tian = 0;
+    return w;
+  }
+  function weekAddTian(n){
+    var w = shopWeek();
+    w.tian = Math.max(0, (w.tian || 0) + (n || 0));
+    /* shopDaily 内留一份镜像，便于「今日」视图一并看到 */
+    shopDaily.week = w.key; shopDaily.tian = w.tian;
+    saveShopDaily();
+    return w.tian;
+  }
+  function tianWeekLeft(){
+    var t = tierCfg(4), w = shopWeek();
+    return Math.max(0, (t.weekLimit || 1) - (w.tian || 0));
+  }
+
+  /* ---------------- 货架（品阶：1黄 2玄 3地 4天 5神；价格以 PRICE_LADDER 为准） ---------------- */
   var ITEMS = [
-    /* —— 丹药 —— */
-    { id:'dan_huichun', cat:'dan', seal:'丹', rar:1, rarName:'凡品', name:'回春丹', cur:'ling', price:10, limit:3,
+    /* —— 丹药 · 黄品（40~150 灵石）—— */
+    { id:'dan_huichun', cat:'dan', seal:'丹', rar:1, rarName:'黄品', name:'回春丹', cur:'ling', price:60, limit:3,
       desc:'坊市最便宜的伤药，修士人手一瓶。', effect:'气血自愈：每回合回血 6', kind:'consumable',
       power:6, crit:0, affixes:[{type:'regen',value:6}] },
-    { id:'dan_juqi', cat:'dan', seal:'散', rar:2, rarName:'良品', name:'聚气散', cur:'ling', price:18, limit:3,
-      desc:'一口下去气血翻涌，出手更重。', effect:'战力 +22 · 暴击 +2%', kind:'consumable',
-      power:22, crit:2, affixes:[] },
-    { id:'dan_tiegu', cat:'dan', seal:'骨', rar:2, rarName:'良品', name:'铁骨丹', cur:'ling', price:22, limit:2,
-      desc:'炼体丹药，骨如精铁，硬抗凶兽利爪。', effect:'开局护盾 +45', kind:'consumable',
-      power:8, crit:0, affixes:[{type:'shield',value:45}] },
-    { id:'dan_bigu', cat:'dan', seal:'谷', rar:1, rarName:'凡品', name:'辟谷丹', cur:'ling', price:8, limit:4,
+    { id:'dan_bigu', cat:'dan', seal:'谷', rar:1, rarName:'黄品', name:'辟谷丹', cur:'ling', price:40, limit:4,
       desc:'不食五谷，亦可久战。', effect:'灵力回复 +15', kind:'consumable',
       power:4, crit:0, affixes:[{type:'spiritRegen',value:15}] },
-    { id:'dan_xisui', cat:'dan', seal:'髓', rar:3, rarName:'上品', name:'洗髓丹', cur:'ling', price:66, limit:1,
+    { id:'dan_jifeng', cat:'dan', seal:'风', rar:1, rarName:'黄品', name:'疾风丹', cur:'ling', price:60, limit:3,
+      desc:'风精淬丸，服后足下发轻，出手更快。', effect:'速度 +3 · 持续 3 回合', kind:'consumable',
+      power:0, crit:0, spd:3, duration:3, affixes:[] },
+    { id:'fu_shenfa', cat:'fu', seal:'影', rar:2, rarName:'玄品', name:'身法符', cur:'ling', price:260, limit:3,
+      desc:'符录身法，移步换形，连攻更先一手。', effect:'速度 +5 · 持续 5 回合', kind:'consumable',
+      power:0, crit:1, spd:5, duration:5, affixes:[] },
+    /* —— 丹药 · 玄品（200~500 灵石）—— */
+    { id:'dan_juqi', cat:'dan', seal:'散', rar:2, rarName:'玄品', name:'聚气散', cur:'ling', price:200, limit:3,
+      desc:'一口下去气血翻涌，出手更重。', effect:'战力 +22 · 暴击 +2%', kind:'consumable',
+      power:22, crit:2, affixes:[] },
+    { id:'dan_tiegu', cat:'dan', seal:'骨', rar:2, rarName:'玄品', name:'铁骨丹', cur:'ling', price:240, limit:2,
+      desc:'炼体丹药，骨如精铁，硬抗凶兽利爪。', effect:'开局护盾 +45', kind:'consumable',
+      power:8, crit:0, affixes:[{type:'shield',value:45}] },
+    /* —— 丹药 · 地品（220~440 碎片）—— */
+    { id:'dan_xisui', cat:'dan', seal:'髓', rar:3, rarName:'地品', name:'洗髓丹', cur:'frag', price:440, limit:1,
       desc:'伐毛洗髓，脱胎换骨——与《鬼谷八荒》的突破丹同源。', effect:'永久：攻击 +10 · 暴击 +4% · 气血 +60', kind:'permanent',
       power:10, crit:4, affixes:[{type:'hp',value:60}] },
-    /* —— 符箓 —— */
-    { id:'fu_jingang', cat:'fu', seal:'符', rar:2, rarName:'良品', name:'金刚符', cur:'ling', price:16, limit:3,
+    /* —— 符箓 · 玄品 —— */
+    { id:'fu_jingang', cat:'fu', seal:'符', rar:2, rarName:'玄品', name:'金刚符', cur:'ling', price:250, limit:3,
       desc:'黄纸朱砂一贴，周身金光如钟。', effect:'开局护盾 +60', kind:'consumable',
       power:0, crit:0, affixes:[{type:'shield',value:60}] },
-    { id:'fu_jifeng', cat:'fu', seal:'风', rar:2, rarName:'良品', name:'疾风符', cur:'ling', price:20, limit:3,
+    { id:'fu_jifeng', cat:'fu', seal:'风', rar:2, rarName:'玄品', name:'疾风符', cur:'ling', price:280, limit:3,
       desc:'身随风走，一剑未落一剑又起。', effect:'连击 30%', kind:'consumable',
       power:6, crit:1, affixes:[{type:'multiHit',value:30}] },
-    { id:'fu_tianlei', cat:'fu', seal:'雷', rar:3, rarName:'上品', name:'天雷符', cur:'ling', price:34, limit:2,
-      desc:'引天雷入符，落处焦土。', effect:'灼烧 25% · 斩杀 12%', kind:'consumable',
-      power:10, crit:3, affixes:[{type:'burn',value:25},{type:'execute',value:12}] },
-    { id:'fu_pojun', cat:'fu', seal:'军', rar:2, rarName:'良品', name:'破军符', cur:'ling', price:26, limit:2,
+    { id:'fu_pojun', cat:'fu', seal:'军', rar:2, rarName:'玄品', name:'破军符', cur:'ling', price:320, limit:2,
       desc:'以彼之力还彼之身。', effect:'反伤 20%', kind:'consumable',
       power:12, crit:0, affixes:[{type:'thorns',value:20}] },
-    /* —— 材料（永久熔铸，等同永久法宝）—— */
-    { id:'cai_lingsha', cat:'cai', seal:'砂', rar:1, rarName:'凡品', name:'灵砂', cur:'ling', price:12, limit:4,
+    /* —— 符箓 · 地品 —— */
+    { id:'fu_tianlei', cat:'fu', seal:'雷', rar:3, rarName:'地品', name:'天雷符', cur:'frag', price:280, limit:2,
+      desc:'引天雷入符，落处焦土。', effect:'灼烧 25% · 斩杀 12%', kind:'consumable',
+      power:10, crit:3, affixes:[{type:'burn',value:25},{type:'execute',value:12}] },
+    /* —— 材料 · 黄品 / 玄品 / 地品 —— */
+    { id:'cai_lingsha', cat:'cai', seal:'砂', rar:1, rarName:'黄品', name:'灵砂', cur:'ling', price:150, limit:4,
       desc:'灵脉碎石，可熔入法宝。', effect:'永久：攻击 +3', kind:'permanent', power:3, crit:0, affixes:[] },
-    { id:'cai_yaodan', cat:'cai', seal:'妖', rar:2, rarName:'良品', name:'妖丹', cur:'ling', price:26, limit:2,
+    { id:'cai_yaodan', cat:'cai', seal:'妖', rar:2, rarName:'玄品', name:'妖丹', cur:'ling', price:380, limit:2,
       desc:'凶兽内丹，血气未散。', effect:'永久：攻击 +5 · 暴击 +1%', kind:'permanent', power:5, crit:1, affixes:[] },
-    { id:'cai_hantie', cat:'cai', seal:'铁', rar:2, rarName:'良品', name:'寒铁精', cur:'ling', price:30, limit:2,
+    { id:'cai_hantie', cat:'cai', seal:'铁', rar:2, rarName:'玄品', name:'寒铁精', cur:'ling', price:470, limit:2,
       desc:'极北寒铁，千年不化。', effect:'永久：攻击 +6', kind:'permanent', power:6, crit:0, affixes:[] },
-    { id:'cai_xuanyu', cat:'cai', seal:'玉', rar:3, rarName:'上品', name:'玄玉髓', cur:'ling', price:58, limit:1,
+    { id:'cai_xuanyu', cat:'cai', seal:'玉', rar:3, rarName:'地品', name:'玄玉髓', cur:'frag', price:420, limit:1,
       desc:'地脉深处凝出的玉髓，养气护体。', effect:'永久：攻击 +12 · 气血 +80', kind:'permanent', power:12, crit:0, affixes:[{type:'hp',value:80}] },
-    /* —— 珍匣 —— */
-    { id:'zhen_baibao', cat:'zhen', seal:'匣', rar:4, rarName:'极品', name:'百宝囊', cur:'ling', price:48, limit:1,
-      desc:'掌柜也不知里头装了什么，只保证不是废物。', effect:'随机法宝一件（含词条）', kind:'random', round:3 },
-    { id:'zhen_yujian', cat:'zhen', seal:'卷', rar:3, rarName:'上品', name:'修行玉简', cur:'ling', price:40, limit:1,
-      desc:'前人手书的修炼心得，读之如亲历。', effect:'修为 +400 分钟（直冲境界）', kind:'focus', amount:400 }
+    /* —— 珍匣 · 地品 —— */
+    { id:'zhen_yujian', cat:'zhen', seal:'卷', rar:3, rarName:'地品', name:'修行玉简', cur:'frag', price:380, limit:1,
+      desc:'前人手书的修炼心得，读之如亲历。', effect:'修为 +400 分钟（直冲境界）', kind:'focus', amount:400 },
+    /* —— 珍匣 · 天品（3500~7500 灵石 + 周目印 ×1，每周限 1 件）—— */
+    { id:'zhen_baibao', cat:'zhen', seal:'匣', rar:4, rarName:'天品', name:'百宝囊', cur:'ling', price:3800, limit:1,
+      desc:'掌柜也不知里头装了什么，只保证不是废物。天品货，非等闲可得。', effect:'随机法宝一件（含词条）· 需周目印 ×1', kind:'random', round:3 }
   ];
 
   /* 心魔当铺：原修炼台上的碎片兑换，原样搬过来（碎片计价） */
@@ -22265,6 +23525,8 @@ function wmInjectEntry() {
     var bits = [];
     if (it.power) bits.push('攻击 +' + it.power);
     if (it.crit) bits.push('暴击 +' + it.crit + '%');
+    if (it.spd) bits.push('速度 +' + it.spd);
+    if (it.duration) bits.push('持续 ' + it.duration + ' 回合');
     (it.affixes || []).forEach(function(a){
       var t = (typeof AFFIX_TYPES !== 'undefined') ? AFFIX_TYPES[a.type] : null;
       if (t) bits.push(t.desc.replace('{v}', a.value));
@@ -22279,13 +23541,27 @@ function wmInjectEntry() {
       if (shopIsHidden(base.id)) return;
       var patch = (g && g.shopPatch && g.shopPatch[base.id]) ? g.shopPatch[base.id] : null;
       var it = Object.assign({}, base, patch || {});
+      var tc = tierCfg(it.rar || 2);
+      if (tc.soldInShop === false) return;                 /* 神品不入商铺 */
+      it.rarName = tc.name;
+      it.cur = tc.cur;
+      it.sealNeed = !!tc.seal;
+      it.weekLimit = tc.weekLimit || 0;
+      it.price = ladderPrice(it);
       it._base = true;
       out.push(it);
     });
     (g ? g.shopCustom : []).forEach(function(c){
       if (shopIsHidden(c.id)) return;
-      var it = Object.assign({ seal:(c.name || '货').slice(0,1), rar:3, rarName:'上品',
+      var it = Object.assign({ seal:(c.name || '货').slice(0,1), rar:3, rarName:'地品',
                                 limit:1, cur:'ling', cat:'qiwu', kind:'permanent' }, c);
+      var tc2 = tierCfg(it.rar || 3);
+      if (tc2.soldInShop === false) return;                /* 自定义货也不许上神品 */
+      it.rarName = tc2.name;
+      it.cur = tc2.cur;
+      it.sealNeed = !!tc2.seal;
+      it.weekLimit = tc2.weekLimit || 0;
+      it.price = ladderPrice(it);
       it._base = false;
       if (!it.effect) { var st = statText(it); if (st) it.effect = st; }
       out.push(it);
@@ -22347,6 +23623,7 @@ function wmInjectEntry() {
       gameState.equipment[it.kind].push({
         id: genId(), name: it.name, type: it.kind, categoryId: it.categoryId || '',
         power: it.power || 0, crit: it.crit || 0, effect: it.desc || it.effect || '',
+        spd: it.spd || 0, spdPct: it.spdPct || 0, duration: it.duration || 0,
         affixes: JSON.parse(JSON.stringify(it.affixes || [])), image: it.img || '', createdAt: Date.now()
       });
     } else if (it.kind === 'focus') {
@@ -22366,28 +23643,49 @@ function wmInjectEntry() {
   window.shopBuy = function(id){
     var it = findItem(id);
     if (!it) return;
+    var tc = tierCfg(it.rar || 2);
+    if (tc.soldInShop === false) { showToast('神品不入坊市，唯通关强关可得', 'error'); return; }
     refreshShopDaily();
     var bought = shopDaily.bought[id] || 0;
     var limit = it.limit || 1;
+    /* 天品：周目印 + 每周限购（周维度，非日额度）——先判周额度，报错才说得清 */
+    if (tc.seal) {
+      var wl = tianWeekLeft();
+      if (wl <= 0) { showToast('天品本周已购满（本周 ' + shopWeek().tian + '/1），下周再来', 'error'); return; }
+      var seals = gameState.zhoumuSeals || 0;
+      if (seals < 1) { showToast('天品需周目印 ×1（现有 ' + seals + '）· 周目殿洞府境后每周结算得一枚', 'error'); return; }
+    }
     if (bought >= limit) { showToast('今日已售罄，明日补货', 'error'); return; }
     var cur = it.cur || 'ling';
     var curName = (cur === 'frag') ? '碎片' : ((cur === 'stone') ? '铸字石' : '灵石');
     var own = (cur === 'frag') ? frags() : ((cur === 'stone') ? stones() : ling());
-    if (own < it.price) { showToast(curName + '不足，需 ' + it.price + '（现有 ' + own + '）', 'error'); return; }
+    if (own < it.price) {
+      var extra = (cur === 'frag') ? ' · 今日还可入 ' + fragCapLeft() + '/' + FRAG_DAILY_CAP + ' 枚' : '';
+      showToast(curName + '不足，需 ' + it.price + '（现有 ' + own + '）' + extra, 'error');
+      return;
+    }
     if (cur === 'frag') {
       if (typeof dailyState === 'undefined' || !dailyState) { showToast('碎片账本未就绪', 'error'); return; }
       dailyState.fragments = Math.max(0, (dailyState.fragments || 0) - it.price);
+      if (typeof saveDaily === 'function') saveDaily();
       if (typeof renderDailyTasks === 'function') renderDailyTasks();
     } else if (cur === 'stone') {
       gameState.swordStones = Math.max(0, stones() - it.price);
     } else {
       gameState.spiritStones = ling() - it.price;
     }
+    if (tc.seal) {
+      gameState.zhoumuSeals = Math.max(0, (gameState.zhoumuSeals || 0) - 1);
+      weekAddTian(1);
+    }
     grant(it);
     shopDaily.bought[id] = bought + 1;
     saveShopDaily();
     if (typeof saveGame === 'function') saveGame();
-    showToast('购入「' + it.name + '」 -' + it.price + ' ' + curName, 'success');
+    showToast('购入「' + it.name + '」 -' + it.price + ' ' + curName + (tc.seal ? ' · 周目印 ×1' : ''),
+              'success');
+    var hl = document.getElementById('hudLing');
+    if (hl) hl.textContent = fmt(ling());
     renderShop();
   };
 
@@ -22448,29 +23746,53 @@ function wmInjectEntry() {
   function walletHtml(){
     return '<div class="wal"><i class="rico rico-ling"></i><b id="shopSpirit">' + fmt(ling()) + '</b><em>灵石</em></div>' +
            '<div class="wal"><i class="rico rico-frag"></i><b>' + fmt(frags()) + '</b><em>碎片</em></div>' +
-           '<div class="wal"><i class="rico rico-stone"></i><b>' + fmt(stones()) + '</b><em>铸字石</em></div>';
+           '<div class="wal"><i class="rico rico-stone"></i><b>' + fmt(stones()) + '</b><em>铸字石</em></div>' +
+           '<div class="wal"><i class="rico rico-stone"></i><b>' + fmt(gameState.zhoumuSeals || 0) + '</b><em>周目印</em></div>';
   }
 
   function cardHtml(it){
     var bought = shopDaily.bought[it.id] || 0;
     var limit = it.limit || 1;
-    var sold = bought >= limit;
     var cur = it.cur || 'ling';
+    var rar = it.rar || 2;
+    var tc = tierCfg(rar);
+    /* 天品：售罄看「本周」额度；其余看今日额度 */
+    var weekFull = !!tc.seal && tianWeekLeft() <= 0;
+    var sold = (bought >= limit) || (tc.seal && (weekFull || (gameState.zhoumuSeals || 0) < 1));
     var icon = (cur === 'frag') ? '<i class="m">魔</i>' : ((cur === 'stone') ? '<i>石</i>' : '<i>灵</i>');
     var seal = it.img
       ? '<div class="sc-seal sc-seal-img" style="background-image:url(\'' + it.img + '\')"></div>'
       : '<div class="sc-seal">' + (it.seal || (it.name || '货').slice(0, 1)) + '</div>';
-    return '<article class="shop-card r' + (it.rar || 2) + (sold ? ' sold' : '') + '">' +
+    /* 换算提示：地品看碎片余量，天品看周目印与本周额度 */
+    var credits = '';
+    if (tc.seal) {
+      credits = '<div class="sc-credits">' +
+                  '<span class="sc-seal-need">周目印 ×1</span>' +
+                  '<span class="sc-weekcap' + (weekFull ? ' full' : '') + '">本周已购 ' + (shopWeek().tian || 0) + '/1</span>' +
+                '</div>';
+    } else if (cur === 'frag') {
+      credits = '<div class="sc-credits"><span class="sc-fragleft">今日还可入 ' +
+                fragCapLeft() + '/' + FRAG_DAILY_CAP + ' 枚</span></div>';
+    }
+    var stock = tc.seal
+      ? '<div class="sc-stock">每周 1 件</div>'
+      : '<div class="sc-stock">今日 ' + bought + '/' + limit + '</div>';
+    var btnTxt = tc.seal && weekFull ? '本周已满' : (sold ? '售罄' : (cur === 'frag' ? '兑换' : '购入'));
+    return '<article class="shop-card r' + rar + (sold ? ' sold' : '') + '">' +
       seal +
       '<div class="sc-main">' +
-        '<div class="sc-name">' + (it.name || '无号货') + '<span class="sc-rar">' + (it.rarName || '良品') + '</span>' + (sold ? '<span class="sc-sold-chip">售罄</span>' : '') + '</div>' +
+        '<div class="sc-name">' + (it.name || '无号货') +
+          '<span class="sc-rar r' + rar + '">' + (it.rarName || tc.name) + '</span>' +
+          (sold ? '<span class="sc-sold-chip">' + (tc.seal && weekFull ? '本周已满' : '售罄') + '</span>' : '') +
+        '</div>' +
         '<div class="sc-desc">' + (it.desc || '') + '</div>' +
         '<div class="sc-effect">' + (it.effect || '') + '</div>' +
+        credits +
       '</div>' +
       '<div class="sc-buy">' +
         '<div class="sc-price">' + icon + it.price + '</div>' +
-        '<button class="sc-btn' + (sold ? ' off' : '') + '"' + (sold ? ' disabled' : ' onclick="shopBuy(\'' + it.id + '\')"') + '>' + (sold ? '售罄' : '购入') + '</button>' +
-        '<div class="sc-stock">今日 ' + bought + '/' + limit + '</div>' +
+        '<button class="sc-btn' + (sold ? ' off' : '') + '"' + (sold ? ' disabled' : ' onclick="shopBuy(\'' + it.id + '\')"') + '>' + btnTxt + '</button>' +
+        stock +
       '</div>' +
     '</article>';
   }
@@ -22561,6 +23883,12 @@ function wmInjectEntry() {
     var sal = salaryAmount(),
         salDone = shopDaily.salary,
         warLeft = Math.max(0, todayWins() - (shopDaily.warClaimed || 0));
+    /* 品阶与价梯说明（换算提示总纲） */
+    h += '<div class="sc-tier-note">' +
+      '<b>五品阶</b>：黄品 40~150 灵石 · 玄品 200~500 灵石 · 地品 220~440 <b>碎片</b>（今日还可入 ' + fragCapLeft() + '/' + FRAG_DAILY_CAP + ' 枚）· ' +
+      '天品 3500~7500 灵石 <b>+ 周目印 ×1</b>（本周已购 ' + (shopWeek().tian || 0) + '/1）· ' +
+      '<b>神品不入商铺</b>，唯通关强关可得。价格按每日约 220 灵石校准。' +
+    '</div>';
     h += '<div class="shop-grants">' +
       '<button class="shop-grant-btn' + (salDone ? ' done' : '') + '"' + (salDone ? ' disabled' : ' onclick="shopClaimSalary()"') + '>领掌柜俸禄 <small>' + (salDone ? '今日已领' : '+' + sal + ' 灵石') + '</small></button>' +
       '<button class="shop-grant-btn' + (warLeft <= 0 ? ' done' : '') + '"' + (warLeft <= 0 ? ' disabled' : ' onclick="shopClaimWar()"') + '>战绩结赏 <small>' + (warLeft > 0 ? '今日 ' + warLeft + ' 胜 · +' + warLeft * 4 + ' 灵石' : '暂无可结之赏') + '</small></button>' +
@@ -22871,7 +24199,8 @@ window.playerCritMult = playerCritMult;
     ['permanent','永久法宝'],['consumable','一次性法宝'],['gongfa','功法'],
     ['focus','修为（+分钟）'],['random','随机法宝'],['stone','铸字石']
   ];
-  var RARS = [['1','凡品'],['2','良品'],['3','上品'],['4','极品']];
+  /* 品阶可选项：只列商铺在售四档；神品不入坊市（见 PRICE_LADDER.tiers[5]） */
+  var RARS = [['1','黄品'],['2','玄品'],['3','地品'],['4','天品']];
   var editingId = null;
   var editingBase = false;
   var formImg = '';
@@ -23158,7 +24487,7 @@ window.playerCritMult = playerCritMult;
     if (!name) { toast('商品得有个名号', 'error'); return; }
     var rarSel = document.getElementById('sxRar');
     var rarVal = rarSel ? rarSel.value : '2';
-    var rarName = (RARS.filter(function(r){ return r[0] === rarVal; })[0] || ['', '良品'])[1];
+    var rarName = (RARS.filter(function(r){ return r[0] === rarVal; })[0] || ['', tierCfg(2).name])[1];
     var payload = {
       name: name,
       cat: (document.getElementById('sxCat') || {}).value || 'qiwu',
@@ -23614,7 +24943,11 @@ window.playerCritMult = playerCritMult;
     };
   }
   function hasFoeImage(){
-    return !!(typeof battleState !== 'undefined' && battleState && battleState.monster && battleState.monster.image);
+    if (!(typeof battleState !== 'undefined' && battleState && battleState.monster && battleState.monster.image)) return false;
+    var imgs = ['monsterImage','btMonsterAva'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    if (!imgs.length) return true;
+    // 403 / 链接失效：complete 且 naturalWidth=0 视为兜底态，不出现破图框
+    return imgs.some(function(i){ return i.complete ? i.naturalWidth > 0 : true; });
   }
   function syncFoeArt(){
     var h = hosts();
@@ -24017,5 +25350,406 @@ window.playerCritMult = playerCritMult;
   .rail{ padding: 112px 0 78px !important; --rail-gap: 7px; }
 }
 </style>
+<style id="xm-beastp-css">
+/* ===== 神兽阁 · 纸金朱玉（选择器均以 #view-beast 前缀，不外溢） ===== */
+#view-beast .bp-wrap{ padding:0 2px 6px; }
+
+/* 页头 hero */
+#view-beast .bp-hero{
+  display:flex; align-items:center; gap:13px; flex-wrap:wrap;
+  padding:11px 13px; margin-bottom:10px; border-radius:13px;
+  background:
+    radial-gradient(ellipse at 8% -18%,rgba(255,246,220,.96),rgba(255,246,220,0) 62%),
+    radial-gradient(ellipse at 94% 122%,rgba(168,56,47,.09),rgba(168,56,47,0) 58%),
+    linear-gradient(176deg,#FDF7E6,#F0E3C4);
+  border:1.2px solid rgba(160,124,66,.55);
+  box-shadow:0 4px 14px rgba(120,90,40,.14),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#view-beast .bp-hero-crest{
+  width:58px;height:58px;border-radius:50%;flex:0 0 auto;
+  background-color:rgba(160,124,66,.18); background-size:132%; background-position:center;
+  border:1.6px solid rgba(201,161,90,.9);
+  box-shadow:0 3px 10px rgba(60,40,10,.22),inset 0 0 12px rgba(0,0,0,.18);
+}
+#view-beast .bp-meta{ flex:1 1 200px; min-width:0; }
+#view-beast .bp-meta h2{
+  font-family:"Noto Serif SC",serif; font-size:17px; letter-spacing:5px; color:#3B3125;
+  line-height:1.2; margin:0;
+}
+#view-beast .bp-meta p{ font-size:10.5px; color:#7D6B4E; letter-spacing:.3px; line-height:1.55; margin:3px 0 0; }
+#view-beast .bp-meta p b{ color:#A8382F; }
+#view-beast .bp-pills{ display:flex; gap:7px; flex:0 0 auto; flex-wrap:wrap; justify-content:flex-end; }
+#view-beast .bp-pill{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:74px; padding:4px 10px; border-radius:11px;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(242,230,203,.95));
+  border:1px solid rgba(160,124,66,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(120,90,40,.12);
+}
+#view-beast .bp-pill b{
+  font-family:"Noto Serif SC",serif; font-size:15px; color:#8A6220; line-height:1.15;
+  letter-spacing:.4px; font-variant-numeric:tabular-nums;
+}
+#view-beast .bp-pill b.red{ color:#A8382F; }
+#view-beast .bp-pill b.jade{ color:#2F5248; }
+#view-beast .bp-pill em{ font-style:normal; font-size:9px; color:#8A7350; letter-spacing:.7px; margin-top:1px; }
+#view-beast .bp-topbtns{ display:flex; gap:7px; flex:0 0 auto; }
+#view-beast .bp-round{
+  width:34px;height:34px;border-radius:50%;cursor:pointer;
+  background:linear-gradient(180deg,#FBF4E3,#F1E5C9); color:#8A6220;
+  border:1px solid rgba(160,124,66,.55); font-size:15px; line-height:1;
+  display:grid; place-items:center; box-shadow:0 2px 6px rgba(120,90,40,.12);
+}
+#view-beast .bp-round:active{ transform:translateY(1px); filter:brightness(.97); }
+
+/* 列表 */
+#view-beast .bp-list{ display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
+#view-beast .bp-card{
+  display:flex; align-items:center; gap:12px; height:112px; box-sizing:border-box;
+  padding:12px 13px; border-radius:12px; background:#FBF6E8;
+  border:1.2px solid #A07C42;
+  box-shadow:0 3px 10px rgba(120,90,40,.1),inset 0 1px 0 rgba(255,255,255,.85);
+  animation:bpIn .16s ease both;
+}
+@keyframes bpIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
+#view-beast .bp-card.locked{ border:1.2px dashed #A07C42; background:#FBF6E8; }
+#view-beast .bp-card.on{
+  background:#8F2F22; border-color:#A8382F;
+  box-shadow:0 4px 12px rgba(143,47,34,.28),inset 0 0 0 2px #E0BE7C;
+}
+#view-beast .bp-crest{
+  width:84px;height:84px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  border:1.6px solid #C9A15A; background:#F0E3C4; background-size:cover; background-position:center;
+  box-shadow:0 3px 9px rgba(120,90,40,.2),inset 0 0 10px rgba(160,124,66,.22);
+  display:flex; align-items:center; justify-content:center;
+}
+#view-beast .bp-crest-img{ width:100%; height:100%; object-fit:cover; display:block; }
+#view-beast .bp-info{ flex:1 1 auto; min-width:0; }
+#view-beast .bp-name-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+#view-beast .bp-name{
+  font-family:"Noto Serif SC",serif; font-size:16px; letter-spacing:1px; color:#3B3125; line-height:1.2;
+}
+#view-beast .bp-card.on .bp-name{ color:#FFF6E6; }
+#view-beast .bp-tag{
+  font-size:9.5px; letter-spacing:.5px; border-radius:4px; padding:1px 5px; line-height:1.3;
+}
+#view-beast .bp-tag.evolved{ color:#8A6220; background:rgba(201,161,90,.18); border:1px solid rgba(160,124,66,.4); }
+#view-beast .bp-tag.locked-tag{ color:#7D6B4E; background:rgba(160,124,66,.12); border:1px dashed rgba(160,124,66,.5); }
+#view-beast .bp-tag.active-tag{ color:#FFF6E6; background:rgba(255,246,230,.16); border:1px solid rgba(255,246,230,.4); }
+#view-beast .bp-skill{ font-size:12px; color:#7D6B4E; line-height:1.55; margin-top:3px; }
+#view-beast .bp-card.on .bp-skill{ color:#F3E2C8; }
+#view-beast .bp-prog-cap{ font-size:10.5px; color:#7D6B4E; margin-top:4px; letter-spacing:.2px; }
+#view-beast .bp-card.on .bp-prog-cap{ color:#F0D9BE; }
+#view-beast .bp-prog{ height:6px; border-radius:3px; background:rgba(160,124,66,.18); overflow:hidden; margin-top:3px; }
+#view-beast .bp-prog i{ display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#C9A15A,#2F5248); transition:width .4s ease; }
+#view-beast .bp-sub-row{ display:flex; gap:6px; flex-wrap:wrap; margin-top:5px; }
+#view-beast .bp-mini.sm{ height:24px; padding:0 9px; font-size:10.5px; }
+#view-beast .bp-act{ flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+#view-beast .bp-main{
+  width:88px; height:36px; border-radius:10px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; letter-spacing:1.5px;
+  background:linear-gradient(180deg,#FBF4E3,#F1E5C9); color:#8A6220;
+  border:1px solid rgba(160,124,66,.55); box-shadow:0 2px 6px rgba(120,90,40,.12);
+}
+#view-beast .bp-main:active{ transform:translateY(1px); filter:brightness(.97); }
+#view-beast .bp-main.on{
+  background:linear-gradient(180deg,#B9483E,#8D2C25); color:#FFF6E6; border-color:#8D5B2C;
+  box-shadow:0 3px 9px rgba(141,44,37,.3),inset 0 1px 0 rgba(255,200,180,.4);
+}
+#view-beast .bp-main:disabled{ cursor:not-allowed; }
+#view-beast .bp-act-row{ display:flex; gap:6px; }
+#view-beast .bp-mini{
+  height:28px; padding:0 10px; border-radius:8px; cursor:pointer;
+  font-size:11px; letter-spacing:.5px; color:#8A6220;
+  background:linear-gradient(180deg,#FBF4E3,#F1E5C9); border:1px solid rgba(160,124,66,.5);
+}
+#view-beast .bp-mini.hot{ color:#FFF6E6; background:linear-gradient(180deg,#B9483E,#8D2C25); border-color:#8D5B2C; }
+#view-beast .bp-mini:disabled{ opacity:.55; cursor:not-allowed; }
+#view-beast .bp-card.on .bp-mini{ background:rgba(255,246,230,.14); color:#FFF6E6; border-color:rgba(255,246,230,.35); }
+#view-beast .bp-card.on .bp-tag.evolved{ color:#F6DDAE; background:rgba(255,246,230,.14); border-color:rgba(255,246,230,.38); }
+#view-beast .bp-card.on .bp-tag.locked-tag{ color:#F3E2C8; background:rgba(255,246,230,.12); border-color:rgba(255,246,230,.34); }
+#view-beast .bp-card.on .bp-prog{ background:rgba(255,246,230,.2); }
+
+/* 规则说明 */
+#view-beast .bp-rules{
+  padding:10px 12px; border-radius:12px; margin-bottom:10px;
+  background:linear-gradient(180deg,#FDF9EE,#F5EAD3); border:1px solid rgba(160,124,66,.45);
+  box-shadow:0 3px 10px rgba(120,90,40,.1),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#view-beast .bp-rules-t{ font-family:"Noto Serif SC",serif; font-size:13.5px; font-weight:700; letter-spacing:2px; color:#3B3125; margin-bottom:6px; }
+#view-beast .bp-rules ul{ margin:0; padding-left:16px; }
+#view-beast .bp-rules li{ font-size:12px; color:#584B3A; line-height:1.8; letter-spacing:.2px; }
+#view-beast .bp-rules b{ color:#8A6220; }
+
+#view-beast .bp-empty{ text-align:center; font-size:12px; color:#8A7350; padding:16px; letter-spacing:.4px; }
+#view-beast .bp-add{
+  width:100%; height:40px; border-radius:11px; cursor:pointer;
+  font-family:"Noto Serif SC",serif; font-size:13.5px; letter-spacing:2px; color:#8A6220;
+  background:linear-gradient(180deg,#FBF4E3,#F1E5C9); border:1px dashed rgba(160,124,66,.6);
+}
+#view-beast .bp-add:active{ transform:translateY(1px); filter:brightness(.97); }
+
+/* 弹层内表单 */
+#view-beast .bp-form .form-group{ margin-bottom:9px; }
+#view-beast .bp-preview{ margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+#view-beast .bp-form-btns{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+#view-beast .bp-act{ flex:0 0 92px; }
+#view-beast .bp-act .bp-mini{ padding:0 8px; font-size:10.5px; white-space:nowrap; }
+
+/* 窄屏 / 竖屏：层级纵向收敛，避免文字挤压 */
+@media (max-width:560px){
+  #view-beast .bp-hero{ gap:8px; padding:9px 10px; margin-bottom:8px; }
+  #view-beast .bp-hero-crest{ width:46px; height:46px; background-size:136%; }
+  #view-beast .bp-meta{ flex:1 1 120px; }
+  #view-beast .bp-meta h2{ font-size:16px; letter-spacing:4px; }
+  #view-beast .bp-meta p{ font-size:9.5px; line-height:1.45; margin-top:2px; }
+  #view-beast .bp-pills{ flex:1 1 auto; justify-content:flex-start; gap:6px; }
+  #view-beast .bp-pill{ min-width:0; padding:3px 9px; border-radius:10px; }
+  #view-beast .bp-pill b{ font-size:13.5px; }
+  #view-beast .bp-pill em{ font-size:8.5px; letter-spacing:.4px; }
+  #view-beast .bp-topbtns{ margin-left:auto; gap:5px; }
+  #view-beast .bp-round{ width:29px; height:29px; font-size:13px; }
+  #view-beast .bp-card{ gap:8px; padding:10px 11px; }
+  #view-beast .bp-name{ font-size:15px; letter-spacing:.5px; }
+  #view-beast .bp-skill{ font-size:10.5px; line-height:1.4; margin-top:2px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #view-beast .bp-prog-cap{ font-size:9px; line-height:1.3; margin-top:2px; letter-spacing:0; word-break:keep-all; }
+  #view-beast .bp-prog{ margin-top:2px; height:5px; }
+  #view-beast .bp-sub-row{ gap:4px; margin-top:3px; }
+  #view-beast .bp-mini.sm{ height:22px; padding:0 8px; font-size:10px; letter-spacing:.3px; }
+  #view-beast .bp-act{ flex:0 0 84px; gap:4px; }
+  #view-beast .bp-act .bp-mini{ padding:0 5px; font-size:10px; letter-spacing:.2px; }
+  #view-beast .bp-main{ width:80px; height:32px; font-size:12.5px; letter-spacing:1px; border-radius:9px; }
+  #view-beast .bp-act-row{ gap:4px; }
+}
+/* 手机横屏（矮视口 ≤430px）：页头压缩成单行，保证一屏至少完整看到 2 张 112px 卡 */
+@media (max-height:430px){
+  #view-beast .bp-hero{ gap:8px; padding:6px 10px; margin-bottom:7px; border-radius:11px; }
+  #view-beast .bp-hero-crest{ width:38px; height:38px; background-size:138%; }
+  #view-beast .bp-meta h2{ font-size:15px; letter-spacing:4px; }
+  #view-beast .bp-meta p{ display:none; }
+  #view-beast .bp-pill{ min-width:0; padding:2px 8px; border-radius:9px; }
+  #view-beast .bp-pill b{ font-size:13px; }
+  #view-beast .bp-pill em{ font-size:8.5px; }
+  #view-beast .bp-round{ width:28px; height:28px; font-size:13px; }
+  #view-beast .bp-list{ gap:8px; }
+  #view-beast .bp-card{ gap:10px; padding:11px 12px; }
+}
+</style>
+
+<style id="xm-rlabel-css">
+/* 第16项：R 信息标签 + 胜率筹码（独立块，选择器仅作用于凶兽卡与战斗页，不外溢） */
+#monsterSelector .monster-item{ position:relative; }
+#monsterSelector .monster-lock-overlay{
+  display:block !important;
+  position:relative; left:auto; right:auto; bottom:auto;
+  pointer-events:none; margin:2px 0 0; padding:1px 6px;
+  font-size:9.5px; letter-spacing:.4px; line-height:1.5; text-align:center;
+  border-radius:6px; background:rgba(160,124,66,.10); border:1px solid rgba(160,124,66,.28);
+}
+#monsterSelector .monster-lock-overlay.wr-below{ color:#d8a13a; background:rgba(216,161,58,.10); border-color:rgba(216,161,58,.38); }
+#monsterSelector .monster-lock-overlay.wr-ok{ color:#2F5248; background:rgba(47,82,72,.10); border-color:rgba(47,82,72,.38); }
+#monsterSelector .monster-lock-overlay.wr-limit{ color:#a8382f; background:rgba(168,56,47,.08); border-color:rgba(168,56,47,.30); }
+#monsterSelector .wr-chip{
+  display:inline-block; margin-top:2px; padding:0 7px; font-size:9.5px; letter-spacing:.4px;
+  color:#6b5626; background:rgba(160,124,66,.12); border:1px solid rgba(160,124,66,.30); border-radius:6px;
+  pointer-events:none;
+}
+#monsterSelector .focus-tip{ font-size:10px; color:#8d6a2f; letter-spacing:.4px; margin-top:5px; }
+.wr-battle{ font-size:10px; letter-spacing:.5px; color:#c9b48a; text-align:center; line-height:1.4; }
+.bt-spd-tag{ font-size:10px; color:#9be8c4; letter-spacing:.5px; }
+#battleFirstStrike.me-first{ color:#9be8c4; }
+#battleFirstStrike.foe-first{ color:#e8a08a; }
+#battleRuleHint{ font-size:9px; color:#8d9aa2; letter-spacing:.4px; text-align:center; }
+</style>
+
+<style id="bt-layout-fix">
+/* 玩家血条独立成行：与卡牌留 6px、条高 ≥9px、数值落到条下一行（不叠在条上） */
+#view-battle #playerCombatant .bt-bars{
+  width:74px !important; margin-top:6px !important;
+  display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:2px !important;
+}
+#view-battle #playerCombatant .bt-bars .hp-bar-container{
+  position:relative !important; width:100% !important; height:9px !important; margin:0 !important; padding:0 !important;
+}
+#view-battle #playerCombatant .bt-bars .hp-bar{ height:100% !important; border-radius:5px !important; }
+#view-battle #playerCombatant .bt-bars .hp-text{
+  position:static !important; inset:auto !important; display:block !important; width:100% !important;
+  text-align:center !important; margin:1px 0 0 !important; font-size:9px !important; line-height:1.2 !important;
+}
+
+/* 矮视口（平板横屏 780×360 / 手机横屏）：战场纵向不塌、玩家卡不压页头、动作栏单行横向滚动 */
+@media (max-height:430px){
+  #view-battle .bt-hud{ padding:4px 10px 0 !important; row-gap:2px !important; }
+  #view-battle .bt-field{ flex:1 1 100px !important; min-height:100px !important; align-items:flex-end !important; }
+  #view-battle .bt-hand{ flex:0 0 auto !important; padding:4px 10px 6px !important; gap:8px !important; }
+  #view-battle .battle-actions{ flex-wrap:nowrap !important; overflow-x:auto !important; overflow-y:hidden !important; }
+  #view-battle .battle-action-btn{ height:54px !important; min-height:50px !important; }
+  #view-battle .bt-foe-wrap{ height:96px !important; }
+  #view-battle .bt-ava{ width:34px !important; height:34px !important; }
+}
+</style>
+
+<style id="xm-fix-17-css">
+/* ============================================================
+   第17项：
+   ① 关卡编排「已自动归位」标记样式
+   ② 战斗页敌方立绘 / 头像盒不压信息板（名称/境界/血条/状态）
+   ③ 状态空态隐藏 + 徽章高对比；玩家卡与血条间距 ≥6px
+   ④ 破图水墨剪影兜底（汉字字标隐藏，禁止 emoji / 汉字占位）
+   配色基线：纸金 #FDF7E6→#F0E3C4 / 深褐 #3B3125 / 次级 #7D6B4E
+            朱砂 #A8382F / 墨绿 #2F5248 / 金 #A07C42 / 高光金 #C9A15A；圆角 12–13px
+   ============================================================ */
+
+/* ① 归位标记：纸金底橙褐小字，独立不换行 */
+.xm17-fix-tag{
+  flex:0 0 auto; align-self:center; padding:1px 7px; border-radius:8px;
+  font-family:'Noto Serif SC',serif; font-size:10px; letter-spacing:.5px; line-height:1.5;
+  color:#8A6220; background:rgba(201,161,90,.18); border:1px solid rgba(160,124,66,.45);
+  white-space:nowrap;
+}
+
+/* ③ 状态空态：无状态时容器不占任何行高 */
+#monsterStatuses.xm17-empty, #playerStatuses.xm17-empty,
+#monsterStatuses:empty, #playerStatuses:empty{ display:none !important; }
+
+/* ③ 徽章高对比：深底浅字，杜绝灰底灰字 */
+#view-battle .status-badge.debuff{
+  background:rgba(168,56,47,.20) !important; border:1px solid rgba(224,112,90,.65) !important;
+  color:#F6C9C0 !important;
+}
+#view-battle .status-badge.buff{
+  background:rgba(47,82,72,.26) !important; border:1px solid rgba(120,190,160,.60) !important;
+  color:#CDEBD8 !important;
+}
+#view-battle .status-badge.shield{
+  background:rgba(160,124,66,.22) !important; border:1px solid rgba(201,161,90,.65) !important;
+  color:#F2DDA8 !important;
+}
+
+/* ② 敌方信息板：板内各行独立成行；头像盒与板 flex 同行，互不覆盖 */
+#view-battle .bt-side.foe{ display:flex !important; flex-direction:row !important; align-items:center !important; gap:8px !important; min-width:0; }
+#view-battle .bt-plate.foe{ flex:1 1 auto !important; min-width:0 !important; overflow:visible !important; }
+#view-battle .bt-ava.foe{ flex:0 0 auto !important; position:relative !important; z-index:4; }
+
+/* ② 立绘包裹层：限制在战场带内、底端对齐，不向上侵入 HUD 信息板 */
+#view-battle #monsterCombatant{ align-self:stretch !important; max-height:100% !important; }
+#view-battle .combatant-char.bt-foe-wrap{
+  height:min(100%, clamp(108px, 34vh, 260px)) !important;
+  max-height:100% !important;
+}
+#view-battle .bt-field{ overflow:hidden; }
+
+/* ④ 破图兜底：剪影图替换汉字字标；兜底图正常显示 */
+#view-battle .bt-foe-wrap.img-fallback .bt-mon-glyph,
+#view-battle #monsterCombatant.img-fallback .bt-mon-glyph,
+#view-battle .bt-ava.foe.img-fallback .bt-ava-glyph,
+#view-battle .bt-card.img-fallback .bt-glyph,
+#view-battle #playerCombatant.img-fallback .bt-glyph{ display:none !important; }
+#view-battle .bt-foe-wrap.img-fallback,
+#view-battle .bt-ava.foe.img-fallback{ visibility:visible !important; }
+#view-battle .bt-foe-wrap.img-fallback img#monsterImage,
+#view-battle .bt-ava.foe.img-fallback img#btMonsterAva,
+#view-battle .bt-card.img-fallback img#btPlayerPortrait{ display:block !important; }
+#view-battle #monsterCombatant.img-fallback #monsterGlyph{ display:none !important; }
+#view-battle #monsterCombatant.img-fallback .bt-foe-wrap img#monsterImage{ display:block !important; }
+
+/* 玩家头像加载成功：隐藏「修」字标；失败由 .img-fallback 剪影兜底 */
+#view-battle .bt-card.portrait-ok .bt-glyph{ display:none !important; }
+</style>
+
+<script>
+/* 第17项：破图水墨剪影兜底 + 玩家头像字标显隐；失败记入 window.__xmImgFail（console.debug，不计 pageerror） */
+(function(){
+  function svgFallback(kind){
+    var svg;
+    if(kind === 'foe'){
+      svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+        + "<rect width='64' height='64' fill='#16222C'/>"
+        + "<circle cx='32' cy='32' r='27' fill='#1B2730' stroke='#A07C42' stroke-width='1.6'/>"
+        + "<path d='M32 15c-3.2 0-5.4 2.1-6.4 4.3l-4.4-2.1-1.1 5.2c-3.1 2.1-4.3 5.3-4.3 9.1 0 8.2 6.3 15.2 16.2 15.2s16.2-7 16.2-15.2c0-3.8-1.2-7-4.3-9.1l-1.1-5.2-4.4 2.1C37.4 17.1 35.2 15 32 15z' fill='#7A2E26' opacity='.92'/>"
+        + "<path d='M25.5 30.5h3.2M35.3 30.5h3.2' stroke='#F2DDA8' stroke-width='1.6' stroke-linecap='round'/>"
+        + "</svg>";
+    } else {
+      svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
+        + "<rect width='64' height='64' fill='#16222C'/>"
+        + "<circle cx='32' cy='32' r='27' fill='#1B2730' stroke='#C9A15A' stroke-width='1.6'/>"
+        + "<circle cx='32' cy='24.5' r='7' fill='#3B3125'/>"
+        + "<path d='M19.5 50.5c2.2-9.2 6.4-13.2 12.5-13.2s10.3 4 12.5 13.2z' fill='#3B3125'/>"
+        + "</svg>";
+    }
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  window.__xmImgFail = window.__xmImgFail || [];
+  var FOE_IDS = ['monsterImage', 'btMonsterAva'];
+  var ME_IDS = ['btPlayerPortrait'];
+  function hostOf(id){
+    if(id === 'monsterImage') return document.querySelector('#monsterCombatant .bt-foe-wrap') || document.getElementById('monsterCombatant');
+    if(id === 'btMonsterAva') return document.querySelector('.bt-ava.foe');
+    if(id === 'btPlayerPortrait') return document.querySelector('#playerCombatant .bt-card') || document.getElementById('playerCombatant');
+    return null;
+  }
+  function markHost(host, kind){
+    if(!host) return;
+    host.classList.add('img-fallback');
+    host.classList.remove('art-miss');
+    var anc = host.closest ? host.closest('#monsterCombatant,#playerCombatant') : null;
+    if(anc){ anc.classList.add('img-fallback'); anc.classList.remove('art-miss'); }
+    if(kind === 'me') host.classList.add('portrait-ok');
+  }
+  function applyFallback(img, kind){
+    if(!img) return;
+    var cur = img.getAttribute('src') || '';
+    if(cur.indexOf('data:image/svg+xml') === 0) return; // 已是兜底剪影
+    if(!img.dataset.xm17Fb){
+      img.dataset.xm17Fb = '1';
+      window.__xmImgFail.push({ id: img.id || '', src: cur });
+      try{ console.debug('[xm17] image fallback:', img.id, cur); }catch(e){}
+    }
+    markHost(hostOf(img.id), kind);
+    img.src = svgFallback(kind);
+  }
+  function syncImg(img, kind){
+    if(!img) return;
+    var host = hostOf(img.id);
+    if((img.getAttribute('src') || '').indexOf('data:image/svg+xml') === 0){
+      // 已是兜底剪影：保持兜底态，不撤标记
+      markHost(host, kind);
+      return;
+    }
+    if(img.naturalWidth > 0){
+      if(host){ host.classList.remove('img-fallback'); var anc=host.closest?host.closest('#monsterCombatant,#playerCombatant'):null; if(anc) anc.classList.remove('img-fallback'); }
+      if(kind === 'me' && host){ host.classList.add('portrait-ok'); }
+    } else {
+      applyFallback(img, kind);
+    }
+  }
+  function hook(){
+    FOE_IDS.forEach(function(id){
+      var img = document.getElementById(id); if(!img) return;
+      img.addEventListener('error', function(){ applyFallback(img, 'foe'); });
+      img.addEventListener('load', function(){ syncImg(img, 'foe'); });
+      syncImg(img, 'foe');
+    });
+    ME_IDS.forEach(function(id){
+      var img = document.getElementById(id); if(!img) return;
+      img.addEventListener('error', function(){ applyFallback(img, 'me'); });
+      img.addEventListener('load', function(){ syncImg(img, 'me'); });
+      syncImg(img, 'me');
+    });
+  }
+  var origInit = window.initBattleUI;
+  if(typeof origInit === 'function'){
+    window.initBattleUI = function(){
+      var r = origInit.apply(this, arguments);
+      setTimeout(hook, 60);
+      return r;
+    };
+  }
+  document.addEventListener('DOMContentLoaded', function(){ setTimeout(hook, 150); });
+  hook();
+})();
+</script>
+
 </body>
 </html>
