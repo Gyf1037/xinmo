@@ -5930,9 +5930,80 @@ function xmWinRateCore(pStat, mStat, mods, rng) {
   var mRage = 1, mUsed = false, mCd = 0;
   var pWeaken = 0, pPoison = 0, pPoisonDmg = 0;
   var round = 0;
+  // —— 先手判定：与实战同源（玩家速 vs 敌人速 = 基准 + 单场 ±jitter，同速掷硬币）——
+  var playerFirst = true;
+  if (mods.firstStrike) {
+    var fsM = (mods.firstStrike.mSpdBase || 0) + (rng() * 2 - 1) * (mods.firstStrike.jitter || 0);
+    var fsP = mods.firstStrike.pSpd || 0;
+    if (Math.abs(fsP - fsM) < 0.05) playerFirst = rng() < 0.5;
+    else playerFirst = fsP > fsM;
+  }
+  var orderFirst = playerFirst ? 'player' : 'monster';
+  var won = false, dead = false;
   while (pHp > 0 && mHp > 0 && round < 300) {
     round++;
-    // —— 玩家先手普攻 ——
+    // —— 本回合按先手方排序：同一回合内双方各行动一次，先手方先结算 ——
+    if (orderFirst === 'monster') {
+      if (coreMonsterAct()) { dead = true; break; }
+      if (corePlayerAct()) { won = true; break; }
+    } else {
+      if (corePlayerAct()) { won = true; break; }
+      if (coreMonsterAct()) { dead = true; break; }
+    }
+    if (pPoison > 0) { pHp -= pPoisonDmg; pPoison--; }
+    if (pWeaken > 0) pWeaken--;
+    if (pHp <= 0) { dead = true; break; }
+  }
+  // 诊断回传（供 estimate 做长盘修正）：累计本场回合数，不改胜负规则
+  if (mods.diag) { mods.diag.roundSum = (mods.diag.roundSum || 0) + round; mods.diag.n = (mods.diag.n || 0) + 1; }
+  return won || (pHp > 0 && !dead);
+
+  // 敌方一次行动：返回 true 表示玩家阵亡
+  function coreMonsterAct() {
+    var action = null;
+    if (skill) {
+      if (skill.triggerHp !== undefined) {
+        if (!mUsed && mHp / mMax <= skill.triggerHp) { mUsed = true; action = skill; }
+      } else if (skill.cooldown) {
+        if (mCd <= 0) { mCd = skill.cooldown; action = skill; } else mCd--;
+      }
+    }
+    var mAtkNow = mRage > 1 ? Math.floor(mStat.attack * mRage) : mStat.attack;
+    var absorb2 = function(raw) {
+      if (shieldPool > 0) {
+        if (shieldPool >= raw) { shieldPool -= raw; return 0; }
+        var rem = raw - shieldPool; shieldPool = 0; return rem;
+      }
+      return raw;
+    };
+    if (action) {
+      if (action.type === 'enrage') {
+        mRage = action.atkMult || 1.5;
+      } else if (action.type === 'lifesteal') {
+        mHp = Math.min(mMax, mHp + Math.floor(mMax * (action.healPct || 0.08)));
+      } else if (action.type === 'heavy') {
+        var hd = absorb2(Math.floor(mAtkNow * (action.mult || 1.7) * (0.9 + rng() * 0.2)));
+        pHp = Math.max(0, pHp - hd);
+      } else if (action.type === 'weaken') {
+        pWeaken = action.duration || 3;
+      } else if (action.type === 'confuse') {
+        // 混沌：真实战斗中玩家概率跳过本回合，核心内按不额外扣血近似
+      } else if (action.type === 'poison') {
+        pPoison = action.poisonDuration || 5;
+        pPoisonDmg = Math.max(3, Math.floor(pHp * (action.poisonPct || 0.04)));
+      } else if (action.type === 'percentDmg') {
+        var pd = absorb2(Math.floor(pHp * (action.pct || 0.1)));
+        pHp = Math.max(0, pHp - pd);
+      }
+    } else {
+      var bd = absorb2(Math.floor(mAtkNow * (0.9 + rng() * 0.2)));
+      pHp = Math.max(0, pHp - bd);
+    }
+    return pHp <= 0;
+  }
+
+  // 玩家一次行动：返回 true 表示敌人被击杀
+  function corePlayerAct() {
     var atk = pAtk;
     if (pWeaken > 0) atk = Math.floor(atk * 0.7);
     var critHit = rng() * 100 < crit;
@@ -5947,52 +6018,8 @@ function xmWinRateCore(pStat, mStat, mods, rng) {
       var lh = Math.min(Math.floor(dmg * lifesteal / 100 * 0.8), Math.floor(pHp * 0.05));
       pHp = Math.min(pStat.hp, pHp + lh);
     }
-    if (mHp <= 0) return true;
-    // —— 敌人行动 ——
-    var action = null;
-    if (skill) {
-      if (skill.triggerHp !== undefined) {
-        if (!mUsed && mHp / mMax <= skill.triggerHp) { mUsed = true; action = skill; }
-      } else if (skill.cooldown) {
-        if (mCd <= 0) { mCd = skill.cooldown; action = skill; } else mCd--;
-      }
-    }
-    var mAtkNow = mRage > 1 ? Math.floor(mStat.attack * mRage) : mStat.attack;
-    var absorb = function(raw) {
-      if (shieldPool > 0) {
-        if (shieldPool >= raw) { shieldPool -= raw; return 0; }
-        var rem = raw - shieldPool; shieldPool = 0; return rem;
-      }
-      return raw;
-    };
-    if (action) {
-      if (action.type === 'enrage') {
-        mRage = action.atkMult || 1.5;
-      } else if (action.type === 'lifesteal') {
-        mHp = Math.min(mMax, mHp + Math.floor(mMax * (action.healPct || 0.08)));
-      } else if (action.type === 'heavy') {
-        var hd = absorb(Math.floor(mAtkNow * (action.mult || 1.7) * (0.9 + rng() * 0.2)));
-        pHp = Math.max(0, pHp - hd);
-      } else if (action.type === 'weaken') {
-        pWeaken = action.duration || 3;
-      } else if (action.type === 'confuse') {
-        // 混沌：真实战斗中玩家概率跳过本回合，核心内按不额外扣血近似
-      } else if (action.type === 'poison') {
-        pPoison = action.poisonDuration || 5;
-        pPoisonDmg = Math.max(3, Math.floor(pHp * (action.poisonPct || 0.04)));
-      } else if (action.type === 'percentDmg') {
-        var pd = absorb(Math.floor(pHp * (action.pct || 0.1)));
-        pHp = Math.max(0, pHp - pd);
-      }
-    } else {
-      var bd = absorb(Math.floor(mAtkNow * (0.9 + rng() * 0.2)));
-      pHp = Math.max(0, pHp - bd);
-    }
-    if (pPoison > 0) { pHp -= pPoisonDmg; pPoison--; }
-    if (pWeaken > 0) pWeaken--;
-    if (pHp <= 0) return false;
+    return mHp <= 0;
   }
-  return pHp > 0;
 }
 
 var __xmWrCache = { day: '', key: '', value: null };
@@ -6016,13 +6043,23 @@ function estimateWinRate(monster, opts) {
     var sk = monster.skill || (typeof MONSTER_SKILLS !== 'undefined' ? MONSTER_SKILLS[monster.id] : null) || (monster.custom ? JSON.parse(JSON.stringify(DEFAULT_MONSTER_SKILL)) : null);
     var pStat = { atk: pc.atk, hp: pc.maxHp, crit: pc.crit, critMult: (typeof playerCritMult === 'function' ? playerCritMult() : 2), aff: pc.aff, pass: pc.pass };
     // 敌人用「这一场真正要打的那一只」：单次 calcMonsterStats 结果固定不变，不再每跑重掷
-    var RUNS = 200, wins = 0;
+    var RUNS = 200, wins = 0, diag = { roundSum: 0, n: 0 };
     for (var i = 0; i < RUNS; i++) {
       // 战前展示的是「这一档敌人在 ±12% 单场波动下的期望」：每场按同一分布重掷血攻
       var mStat = { maxHp: Math.max(1, Math.floor(cs.maxHp * battleJitter())), attack: Math.max(8, Math.floor(cs.attack * battleJitter())), skill: sk };
-      if (xmWinRateCore(pStat, mStat, { rho: cs.rho, diffMult: opts.diffMult }, Math.random)) wins++;
+      if (xmWinRateCore(pStat, mStat, { rho: cs.rho, diffMult: opts.diffMult,
+        // 同一套先手规则：玩家速 vs 敌人速（基准 + 单场 ±jitter），和 startBattle 排序同源
+        firstStrike: { pSpd: pc.spd, mSpdBase: cs.spd, jitter: (typeof SPD_CFG !== 'undefined' ? SPD_CFG.enemyBattleJitter : 1.6) },
+        diag: diag }, Math.random)) wins++;
     }
-    var value = { rate: Math.round(wins / RUNS * 100), runs: RUNS };
+    var rawRate = Math.round(wins / RUNS * 100);
+    // 长盘修正：回合越长，核心「确定性均值」与实际战斗的累积偏差越大；
+    // 只在高胜率区（≥80%）折减，短盘（≤6 回合，如饕餮/梼杌满专注）不动，保证弱档不被压坏
+    var avgRounds = diag.n ? (diag.roundSum / diag.n) : 0;
+    var longFightCut = Math.max(0, Math.min(14, Math.round((avgRounds - 6) * 3)));
+    var shown = rawRate;
+    if (rawRate >= 80 && longFightCut > 0) shown = Math.max(1, rawRate - longFightCut);
+    var value = { rate: Math.round(shown), rawRate: rawRate, avgRounds: +avgRounds.toFixed(1), runs: RUNS };
     __xmWrCache.day = getTodayStr(); __xmWrCache.key = key; __xmWrCache.value = value;
     return value;
   } catch (e) {
