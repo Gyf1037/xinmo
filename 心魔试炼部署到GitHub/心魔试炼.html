@@ -4852,11 +4852,11 @@ html[data-q="low"] *,html[data-q="min"] *{will-change:auto!important}
             <div class="form-group" style="flex:1;">
               <label class="form-label">强度等级</label>
               <select class="form-input" id="newMonsterTier">
-                <option value="1">草根级（2回合）</option>
-                <option value="2">柳筋级（3回合）</option>
-                <option value="3">骨气级（4回合）</option>
-                <option value="4">铸炉级（5回合）</option>
-                <option value="5">洞府级（6回合）</option>
+                <option value="1">木胎级（2回合）</option>
+                <option value="2">水银级（3回合）</option>
+                <option value="3">金身级（4回合）</option>
+                <option value="4">远游级（5回合）</option>
+                <option value="5">山巅级（6回合）</option>
                 <option value="6">观海级（7回合）</option>
                 <option value="7">龙门级（9回合）</option>
                 <option value="8">金丹级（11回合）</option>
@@ -5604,11 +5604,11 @@ function getTypeName(t) { return TYPE_NAMES[t] || '法宝'; }
 // ---------- 六档难度配置（上古凶兽）----------
 // ========== 凶兽强度等级配置（动态血量系统） ==========
 const MONSTER_TIERS = [
-  { tier:1,  name:'草根级', targetRounds:2,  dmgRatio:0.18 },
-  { tier:2,  name:'柳筋级', targetRounds:3,  dmgRatio:0.24 },
-  { tier:3,  name:'骨气级', targetRounds:3,  dmgRatio:0.30 },
-  { tier:4,  name:'铸炉级', targetRounds:4,  dmgRatio:0.36 },
-  { tier:5,  name:'洞府级', targetRounds:5,  dmgRatio:0.42 },
+  { tier:1,  name:'木胎级', targetRounds:2,  dmgRatio:0.18 },
+  { tier:2,  name:'水银级', targetRounds:3,  dmgRatio:0.24 },
+  { tier:3,  name:'金身级', targetRounds:3,  dmgRatio:0.30 },
+  { tier:4,  name:'远游级', targetRounds:4,  dmgRatio:0.36 },
+  { tier:5,  name:'山巅级', targetRounds:5,  dmgRatio:0.42 },
   { tier:6,  name:'观海级', targetRounds:5,  dmgRatio:0.48 },
   { tier:7,  name:'龙门级', targetRounds:6,  dmgRatio:0.54 },
   { tier:8,  name:'金丹级', targetRounds:7,  dmgRatio:0.60 },
@@ -7431,7 +7431,7 @@ function openGongfaConfigSheet() {
   xmSheet.open({ title: '功法神通参数', formId: 'gongfaSkillConfig' });
 }
 // ========== 境界修为系统（剑来 · 十四境，每境前/中/后期） ==========
-// 十四境次序：铜皮→草根→柳筋→骨气→铸炉→洞府→观海→龙门→金丹→元婴→玉璞→仙人→飞升→合道
+// 十四境次序：泥胚→木胎→水银→金身→远游→山巅→观海→龙门→金丹→元婴→玉璞→仙人→飞升→合道
 // 每境分 前期 / 中期 / 后期 三阶；前期→中期 200 分钟、中期→后期 300 分钟、后期→下一境前期 500 分钟
 // 同境内升阶不设证道限制，只有跨境界才需 7 天证道；踏入第一境之前为「凡人」
 var PER_STAGE_MINUTES = 500;          // 保留：后期 → 下一境前期 的门槛
@@ -7460,17 +7460,20 @@ function focusStageOf(total) {
   while (s < MAX_STAGE && total >= stageMinThreshold(s + 1)) s++;
   return s;
 }
-var REALM_NAMES = ['铜皮境', '草根境', '柳筋境', '骨气境', '铸炉境', '洞府境', '观海境', '龙门境', '金丹境', '元婴境', '玉璞境', '仙人境', '飞升境', '合道境'];
+// 十四境（2027-01-02 改名：铜皮→泥胚、草根→木胎、柳筋→水银、骨气→金身、铸炉→远游、洞府→山巅，其余八境不变）
+var REALM_NAMES = ['泥胚境', '木胎境', '水银境', '金身境', '远游境', '山巅境', '观海境', '龙门境', '金丹境', '元婴境', '玉璞境', '仙人境', '飞升境', '合道境'];
+// 旧名 → 新名：只用于老存档、旧编排行、旧文本的模糊归位，界面上不得再出现旧名
+var REALM_ALIASES = { '铜皮境': '泥胚境', '草根境': '木胎境', '柳筋境': '水银境', '骨气境': '金身境', '铸炉境': '远游境', '洞府境': '山巅境' };
 var REALM_LORE = {
-  '铜皮境': '淬炼皮肉，强健体魄，初窥修行之门。',
-  '草根境': '扎根汲气，初吸天地，根基初立。',
-  '柳筋境': '筋络如柳，柔韧坚实，气血流通。',
-  '骨气境': '淬炼骨骼，刚柔并济，筋骨初成。',
-  '铸炉境': '熔炼精气，铸就根基，气血充盈。',
-  '洞府境': '开辟洞府，灵气入体，修行之路正式开启。',
+  '泥胚境': '以浊气养一副泥胚，皮肉未坚，却是可塑之身。',
+  '木胎境': '木胎抽枝，筋骨生根，气息自四肢百骸流转。',
+  '水银境': '血如水银，流转无滞，沉而有重，可载千钧。',
+  '金身境': '身若金铸，刀兵难入，气血与灵机合为一体。',
+  '远游境': '神魂离体，可远游千里，脚下山河须臾可至。',
+  '山巅境': '立在山巅，一览众山，灵气自四方来朝。',
   '观海境': '气海浩瀚，观照万法，与天地灵气相通。',
   '龙门境': '龙门一跃，脱胎换骨，气运大开。',
-  '金丹境': '一生只可结丹三次，失败则跌落洞府境。',
+  '金丹境': '一生只可结丹三次，失败则跌落山巅境。',
   '元婴境': '地仙之基，识海之内如有稚童居住。',
   '玉璞境': '炼气大成，返璞归真，肉身趋于圆满。',
   '仙人境': '超脱凡俗，逍遥天地，掌握不朽之力。',
@@ -7481,11 +7484,11 @@ var MAX_STAGE = 42; // 十四境 × 三阶
 
 function loadRealmNames() {
   try {
-    var saved = JSON.parse(localStorage.getItem('xinmo_realms_v2') || 'null');
+    var saved = JSON.parse(localStorage.getItem('xinmo_realms_v3') || 'null');
     if (saved && saved.length === REALM_NAMES.length) REALM_NAMES = saved;
   } catch(e) {}
 }
-function saveRealmNames() { localStorage.setItem('xinmo_realms_v2', JSON.stringify(REALM_NAMES)); }
+function saveRealmNames() { localStorage.setItem('xinmo_realms_v3', JSON.stringify(REALM_NAMES)); }
 function toggleRealmEditor() {
   if (xmSheet.isOpen() && xmSheet.currentFormId() === 'realmEditorHome') { xmSheet.close(); return; }
   document.getElementById('realmNamesInputHome').value = REALM_NAMES.join('\n');
@@ -7580,7 +7583,7 @@ function getRealmInfo() {
     enlightenStreak: gameState.enlightenStreak || 0
   };
 }
-// 下一阶的名字（凡人 → 铜皮境·前期；同境内递进；跨境进下一境前期）
+// 下一阶的名字（凡人 → 泥胚境·前期；同境内递进；跨境进下一境前期）
 function getNextStageName(info) {
   var nextStage = Math.min(info.stage + 1, MAX_STAGE);
   if (nextStage <= 0) return REALM_NAMES[0] + ' · 前期';
@@ -9955,9 +9958,9 @@ var ELEMENT_COLORS = {
 
 // ========== 赛季周目系统配置 ==========
 var SEASON_RANKS = [
-  { name: '铜皮境', minScore: 0,   stones: 60,  seal: 0, color: '#8a7350' },
-  { name: '柳筋境', minScore: 100, stones: 120, seal: 0, color: '#4CAF50' },
-  { name: '洞府境', minScore: 250, stones: 220, seal: 1, color: '#FF9800' },
+  { name: '泥胚境', minScore: 0,   stones: 60,  seal: 0, color: '#8a7350' },
+  { name: '水银境', minScore: 100, stones: 120, seal: 0, color: '#4CAF50' },
+  { name: '山巅境', minScore: 250, stones: 220, seal: 1, color: '#FF9800' },
   { name: '金丹境', minScore: 500, stones: 400, seal: 1, color: '#E91E63' },
   { name: '元婴境', minScore: 900, stones: 700, seal: 1, color: '#9C27B0' },
 ];
@@ -10072,7 +10075,7 @@ function settleWeek() {
 function exchangeZhoumuSeal() {
   var has = gameState.zhoumuSeals || 0;
   if (has < ZHOUMU_SEAL_NEED) {
-    showToast('周目印不足：已 ' + has + ' / ' + ZHOUMU_SEAL_NEED + ' 枚（洞府境及以上周结算各得 1 枚）', 'error');
+    showToast('周目印不足：已 ' + has + ' / ' + ZHOUMU_SEAL_NEED + ' 枚（山巅境及以上周结算各得 1 枚）', 'error');
     return;
   }
   gameState.zhoumuSeals = has - ZHOUMU_SEAL_NEED;
@@ -10243,7 +10246,7 @@ function renderSeasonPanel() {
   html += '<div><b style="color:var(--gold-light);">每日证道</b>：每次 +3分（每日1次）</div>';
   html += '<div><b style="color:var(--gold-light);">副本通关</b>：每个副本 +8分（每天最多2个副本=16分，需副本内每只凶兽至少赢1次）</div>';
   html += '<div><b style="color:var(--gold-light);">挑战「念」</b>：击败一层 +2分（每天从第1层开始，全装备挑战）</div>';
-  html += '<div style="margin-top:4px;color:var(--text-dim);">段位：铜皮0 / 柳筋100 / 洞府250 / 金丹500 / 元婴900</div>';
+  html += '<div style="margin-top:4px;color:var(--text-dim);">段位：泥胚0 / 水银100 / 山巅250 / 金丹500 / 元婴900</div>';
   html += '<div style="color:var(--text-dim);">周日24点结算，按段位发碎片，金丹境以上额外掉落赛季法宝</div>';
   html += '</div>';
   el.innerHTML = html;
@@ -10329,7 +10332,7 @@ function renderZhoumu() {
           '<div class="zm-rank-body">' +
             '<div class="zm-score">本周积分 <b>' + score + '</b> / ' + (nextRank ? nextRank.minScore : SEASON_RANKS[SEASON_RANKS.length-1].minScore) + '</div>' +
             '<div class="zm-bar"><i style="width:' + progress + '%"></i></div>' +
-            '<div class="zm-hint">周结算可领 <b style="color:#a8382f">' + rank.stones + ' 灵石</b>' + (rank.seal ? ' · 周目印 ×1' : '') + '（洞府境及以上才有印）</div>' +
+            '<div class="zm-hint">周结算可领 <b style="color:#a8382f">' + rank.stones + ' 灵石</b>' + (rank.seal ? ' · 周目印 ×1' : '') + '（山巅境及以上才有印）</div>' +
           '</div></div></div>';
 
   /* ===== 修士 ===== */
@@ -10353,7 +10356,7 @@ function renderZhoumu() {
     sealCells += '<div class="zm-seal' + (si < seals ? ' on' : '') + '">印</div>';
   }
   h += '<div class="zm-sec"><div class="zm-head"><span class="zm-t">周目印</span>' +
-        '<span class="zm-note">洞府境及以上 · 每周结算得 1 枚</span></div>' +
+        '<span class="zm-note">山巅境及以上 · 每周结算得 1 枚</span></div>' +
         '<div class="zm-seal-row">' + '<div class="zm-seals">' + sealCells + '</div>' +
         '<button class="zm-btn' + (seals >= ZHOUMU_SEAL_NEED ? '' : ' dim') + '" onclick="exchangeZhoumuSeal()">' +
         (seals >= ZHOUMU_SEAL_NEED ? '四印合一 · 换「轮回」' : '已 ' + seals + ' / ' + ZHOUMU_SEAL_NEED + ' 枚') + '</button>' +
@@ -10432,8 +10435,8 @@ function renderZhoumu() {
         '<span class="zm-acc-arrow">▼</span></div>' +
        '<div class="zm-rules" id="zmRules">' +
         '<span class="ln"><b>积分来源</b>：击败凶兽 1/2/3/4/5 分 · 每专注 30 分钟 +1 分 · 每日证道 +3 分 · 副本通关 +8 分（日限 2 个）· 破「念」一层 +2 分</span>' +
-        '<span class="ln"><b>段位阈值</b>：铜皮 0 / 柳筋 100 / 洞府 250 / 金丹 500 / 元婴 900</span>' +
-        '<span class="ln"><b>周结算</b>：铜皮 60 / 柳筋 120 / 洞府 220 / 金丹 400 / 元婴 700 <span class="em">灵石</span>；洞府及以上另得 <span class="em">周目印 ×1</span></span>' +
+        '<span class="ln"><b>段位阈值</b>：泥胚 0 / 水银 100 / 山巅 250 / 金丹 500 / 元婴 900</span>' +
+        '<span class="ln"><b>周结算</b>：泥胚 60 / 水银 120 / 山巅 220 / 金丹 400 / 元婴 700 <span class="em">灵石</span>；山巅及以上另得 <span class="em">周目印 ×1</span></span>' +
         '<span class="ln"><b>周目印</b>：集 4 枚换赛季法宝「轮回」，四周目一轮回正好一轮</span>' +
         '<span class="ln"><b>周目难度</b>：1周目 ×1.0 / 2周目 ×1.15 / 3周目 ×1.30 / 4周目 ×1.45，直接进共用战力公式（凶兽、擂台、宗门、副本同一套）</span>' +
         '<span class="ln"><b>轮回</b>：每周目=1周，4周目=1月，下月回 1 周目；法宝、神兽、碎片、称号、灵石、周目印全部保留</span>' +
@@ -14614,11 +14617,11 @@ function deleteCurrentGroup() {
   };
 
   var REALMS = [
-    { realm: '铜皮境', sub: '前期', tier: 1, rounds: 2, reqFocus: 10, contrib: 60, place: '山门洒扫' },
-    { realm: '草根境', sub: '中期', tier: 3, rounds: 3, reqFocus: 20, contrib: 120, place: '外院演武' },
-    { realm: '柳筋境', sub: '后期', tier: 4, rounds: 3, reqFocus: 35, contrib: 190, place: '内门试剑' },
-    { realm: '骨气境', sub: '后期', tier: 6, rounds: 4, reqFocus: 55, contrib: 300, place: '嫡传问心' },
-    { realm: '洞府境', sub: '后期', tier: 8, rounds: 5, reqFocus: 80, contrib: 480, place: '大殿朝宗' }
+    { realm: '泥胚境', sub: '前期', tier: 1, rounds: 2, reqFocus: 10, contrib: 60, place: '山门洒扫' },
+    { realm: '木胎境', sub: '中期', tier: 3, rounds: 3, reqFocus: 20, contrib: 120, place: '外院演武' },
+    { realm: '水银境', sub: '后期', tier: 4, rounds: 3, reqFocus: 35, contrib: 190, place: '内门试剑' },
+    { realm: '金身境', sub: '后期', tier: 6, rounds: 4, reqFocus: 55, contrib: 300, place: '嫡传问心' },
+    { realm: '山巅境', sub: '后期', tier: 8, rounds: 5, reqFocus: 80, contrib: 480, place: '大殿朝宗' }
   ];
 
   var DIFF = {
@@ -14727,17 +14730,32 @@ function deleteCurrentGroup() {
     return four;
   }
 
-  // 老存档兼容：旧格式 realm 可能是「铜皮境·后期」「金丹 前期」「铸炉·中期」等合并/脏字符串；
+  // 老存档兼容：旧格式 realm 可能是「泥胚境·后期」「金丹 前期」「远游·中期」等合并/脏字符串；
   // 模糊归位到 REALM_NAMES / SUB_STAGES，关卡不丢；归位行打 _autoFixed 标记供界面展示。
   function normalizeRealmRow(row) {
     if (!row) return row;
     var rawR = String(row.realm == null ? '' : row.realm).trim();
     var rawS = String(row.sub == null ? '' : row.sub).trim();
+    var rawROrig = rawR, rawSOrig = rawS;   // 保留改名前的原始串，供 _rawRealm/_rawSub 对账
     var realms = (typeof REALM_NAMES !== 'undefined') ? REALM_NAMES : [];
     var subs = (typeof SUB_STAGES !== 'undefined') ? SUB_STAGES : [];
     // 1) 先从整串（realm 或 sub）里提取子境关键字：前期/中期/后期
     var subHit = '';
     subs.forEach(function (sn) { if (rawR.indexOf(sn) >= 0 || rawS.indexOf(sn) >= 0) subHit = sn; });
+    // 1.5) 旧境界名先翻成新名（2027-01-02 改名：铜皮→泥胚 等六境），老存档与旧编排行不丢关
+    if (typeof REALM_ALIASES !== 'undefined') {
+      // 老档里可能只写「铸炉」不写「境」，键要同时试带境/去境两种写法
+      var aliasOf = function (k) {
+        if (!k) return null;
+        return REALM_ALIASES[k] || REALM_ALIASES[k.replace(/境$/, '')] || REALM_ALIASES[k.replace(/境$/, '') + '境'] || null;
+      };
+      var aliasKey = rawR.split(/[·/／\s\-]+/).filter(Boolean)[0] || rawR;
+      var hitR = aliasOf(aliasKey);
+      if (hitR) rawR = hitR + rawR.slice(aliasKey.length);
+      var aliasSubKey = rawS.split(/[·/／\s\-]+/).filter(Boolean)[0] || rawS;
+      var hitS = aliasOf(aliasSubKey);
+      if (hitS) rawS = hitS + rawS.slice(aliasSubKey.length);
+    }
     // 2) 拆境界串：分隔符 · ／ 空格 全角空格 / -
     var realmToken = rawR.split(/[·/／\s\-]+/).filter(Boolean)[0] || rawR;
     // 3) 境界模糊匹配：精确 → 双向包含 → 去「境」后包含
@@ -14757,8 +14775,8 @@ function deleteCurrentGroup() {
     var finalRealm = realmMatch || realms[0] || realmToken;
     var finalSub = subHit || (subs.indexOf(rawS) >= 0 ? rawS : '') || subs[0] || rawS;
     row._autoFixed = (realms.length > 0 && (rawR !== finalRealm || rawS !== finalSub));
-    row._rawRealm = rawR;
-    row._rawSub = rawS;
+    row._rawRealm = rawROrig;
+    row._rawSub = rawSOrig;
     row.realm = finalRealm;
     row.sub = finalSub;
     return row;
@@ -15762,7 +15780,7 @@ function deleteCurrentGroup() {
     if (!help) return;
     var G = 'style="color:var(--gold-light);font-weight:600;"';
     var rows = [
-      ['一、闯关', '每宗 4~5 关，由低到高依次是宗门杂役（铜皮境·前期）→外院弟子（草根境·中期）→内门弟子（柳筋境·后期）→嫡传弟子（骨气境·后期）→长老·宗主连战（洞府境·后期）。打赢上一关才解锁下一关；末关为双人连战，连战不回气血、灵力每战回满。'],
+      ['一、闯关', '每宗 4~5 关，由低到高依次是宗门杂役（泥胚境·前期）→外院弟子（木胎境·中期）→内门弟子（水银境·后期）→嫡传弟子（金身境·后期）→长老·宗主连战（山巅境·后期）。打赢上一关才解锁下一关；末关为双人连战，连战不回气血、灵力每战回满。'],
       ['二、门槛', '每关有「今日专注」门槛（10/20/35/55/80 分钟），未达标不能开打，门槛可在编排里改。'],
       ['三、星级', '取胜得一星；剩余气血 ≥25% 得二星；剩余气血 ≥50% 且达成目标回合得三星。三星后可花 1 枚宗门令「扫荡」，直接领贡献、不进战斗。'],
       ['四、难度', '问道 ×0.82 / 斩道 ×1.00 / 逆天 ×1.42；逆天贡献 ×1.6，每个宗门单独记难度。'],
@@ -19551,7 +19569,7 @@ function wmInjectEntry() {
   var EL_NAME = { light:'光', dark:'暗', fire:'火', water:'水', electric:'电', wood:'木',
                   ice:'冰', thunder:'雷', wind:'风', earth:'土', none:'灵' };
 
-  /* 法宝栏槽位上限：2 + floor(境界阶数/9)。凡人 2、铸炉境起 3、龙门境起 4、仙人境起 5。
+  /* 法宝栏槽位上限：2 + floor(境界阶数/9)。凡人 2、远游境起 3、龙门境起 4、仙人境起 5。
      境界阶数取自全局 getRealmInfo().stage；异常时回落凡人档 2。 */
   function fabaoSlotLimit(){
     try {
@@ -21434,7 +21452,7 @@ function wmInjectEntry() {
   }
   function log(type, text) { try { addLog(type, text); } catch (e) {} }
 
-  var TIER_NAMES = ['草根', '柳筋', '骨气', '铸炉', '洞府', '观海', '龙门', '金丹', '元婴', '仙人'];
+  var TIER_NAMES = ['木胎', '水银', '金身', '远游', '山巅', '观海', '龙门', '金丹', '元婴', '仙人'];
 
   /* ==========================================================
      2 · 敌人技能池
@@ -23653,7 +23671,7 @@ function wmInjectEntry() {
       var wl = tianWeekLeft();
       if (wl <= 0) { showToast('天品本周已购满（本周 ' + shopWeek().tian + '/1），下周再来', 'error'); return; }
       var seals = gameState.zhoumuSeals || 0;
-      if (seals < 1) { showToast('天品需周目印 ×1（现有 ' + seals + '）· 周目殿洞府境后每周结算得一枚', 'error'); return; }
+      if (seals < 1) { showToast('天品需周目印 ×1（现有 ' + seals + '）· 周目殿山巅境后每周结算得一枚', 'error'); return; }
     }
     if (bought >= limit) { showToast('今日已售罄，明日补货', 'error'); return; }
     var cur = it.cur || 'ling';
